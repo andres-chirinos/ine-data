@@ -1,0 +1,29 @@
+{
+  "total_manifiesto": 120,
+  "archivos_catalogo": 120,
+  "procesables": 115,
+  "formularios_excluidos": 1,
+  "duplicados_excluidos": 0,
+  "otros_excluidos": 4,
+  "motivos_exclusion": {
+    "diccionario de base de datos, sin series": 4,
+    "formulario o plantilla": 1
+  },
+  "familias": {
+    "agropecuaria_produccion": 3,
+    "atencion_usuario": 2,
+    "comercio_exterior": 7,
+    "construccion_vivienda": 7,
+    "cuentas_nacionales_pib": 6,
+    "demografia_salud_educacion": 9,
+    "empleo_remuneraciones": 37,
+    "encuestas_sociales": 9,
+    "hidrocarburos_mineria": 5,
+    "industria_manufacturera": 4,
+    "matrices_insumo_producto": 2,
+    "medio_ambiente_clima": 6,
+    "precios_ipc": 8,
+    "transporte_comunicaciones": 5,
+    "turismo_servicios": 5
+  }
+}

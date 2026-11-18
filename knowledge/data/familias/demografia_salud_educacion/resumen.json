@@ -1,0 +1,10 @@
+{
+  "familia": "demografia_salud_educacion",
+  "archivos_entrada": 9,
+  "hojas_ok": 9,
+  "filas": 6961,
+  "series": 526,
+  "errores": 0,
+  "formato": "csv",
+  "size_bytes": 3092086
+}

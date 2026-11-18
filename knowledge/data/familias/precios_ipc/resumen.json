@@ -1,0 +1,10 @@
+{
+  "familia": "precios_ipc",
+  "archivos_entrada": 8,
+  "hojas_ok": 42,
+  "filas": 335644,
+  "series": 6225,
+  "errores": 0,
+  "formato": "parquet",
+  "size_bytes": 1070351
+}

@@ -1,0 +1,10 @@
+{
+  "familia": "comercio_exterior",
+  "archivos_entrada": 7,
+  "hojas_ok": 23,
+  "filas": 182459,
+  "series": 1085,
+  "errores": 0,
+  "formato": "parquet",
+  "size_bytes": 1650377
+}

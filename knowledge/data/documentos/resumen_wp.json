@@ -1,0 +1,298 @@
+{
+  "generated_at": "2026-11-18T19:44:21Z",
+  "base_url": "https://www.ine.gob.bo",
+  "outdir": "/home/andreschirinos/Proyectos/ine-data/knowledge/data/documentos",
+  "config": {
+    "max_posts": 200,
+    "max_files": 120,
+    "resume": false,
+    "dry_run": false,
+    "delay": 0.15
+  },
+  "wp_crawl": {
+    "pages_scanned": 463,
+    "posts_scanned": 200,
+    "total_items_scanned": 663,
+    "failed_wp_items": [
+      {
+        "endpoint": "pages",
+        "offset": 464,
+        "status": 500
+      }
+    ]
+  },
+  "catalogo": {
+    "total_links": 2378,
+    "unique_urls": 2273,
+    "by_origen_tipo": {
+      "nextcloud": 1734,
+      "wp_file_download": 644
+    },
+    "by_extension_hint": {
+      "(sin_ext_url)": 1734,
+      ".pdf": 519,
+      ".doc": 3,
+      ".xlsx": 116,
+      ".docx": 3,
+      ".3gp": 1,
+      ".xls": 2
+    },
+    "unique_page_slugs_with_links": 229
+  },
+  "descargas": {
+    "total_in_manifest": 120,
+    "newly_downloaded": 120,
+    "resumed_skipped": 0,
+    "non_tabular_skipped": 332,
+    "download_errors": 23,
+    "total_bytes": 42438809,
+    "by_extension": {
+      ".xls": 9,
+      ".xlsx": 111
+    },
+    "by_origen_tipo": {
+      "nextcloud": 115,
+      "wp_file_download": 5
+    },
+    "covered_page_slugs_count": 120,
+    "covered_page_slugs": [
+      "agricultura-cuadros-estadisticos",
+      "atencion-al-usuario",
+      "avicultura-cuadros-estadisticos",
+      "bases-de-datos-exportaciones",
+      "bases-de-datos-importaciones",
+      "bolivia-4",
+      "bolivia-7",
+      "bolivia-area-rural-poblacion-por-mes-segun-condicion-de-actividad-y-sexo",
+      "bolivia-area-rural-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo",
+      "bolivia-area-rural-principales-indicadores-de-empleo-por-mes-segun-sexo",
+      "bolivia-area-rural-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "bolivia-area-urbana-poblacion-por-mes-segun-condicion-de-actividad-y-sexo",
+      "bolivia-area-urbana-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo",
+      "bolivia-area-urbana-principales-indicadores-de-empleo-por-mes-segun-grupo-de-departamentos",
+      "bolivia-area-urbana-principales-indicadores-de-empleo-por-mes-segun-sexo",
+      "bolivia-area-urbana-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "bolivia-area-urbana-tasa-de-desocupacion-desestacionalizada",
+      "bolivia-poblacion-por-mes-segun-condicion-de-actividad-y-sexo",
+      "bolivia-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo-2015-2019-p",
+      "bolivia-principales-indicadores-de-empleo-por-mes-segun-grupo-de-departamentos",
+      "bolivia-principales-indicadores-de-empleo-por-mes-segun-sexo",
+      "bolivia-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "censos-y-proyecciones-de-poblacion-sociales",
+      "ciudades",
+      "ciudades-2",
+      "ciudades-y-conurbaciones",
+      "clima-y-atmosfera",
+      "cochabamba-3",
+      "cochabamba-area-urbana-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo",
+      "cochabamba-area-urbana-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "cochabamba-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "costos-de-contruccion",
+      "costos-de-contruccion-general",
+      "costos-de-contruccion-no-residencial",
+      "costos-de-contruccion-residencial",
+      "cuadro-de-cuentas-economicas-integradas",
+      "cuadros-estadisticos",
+      "cuadros-estadisticos-exportaciones",
+      "cuadros-estadisticos-h",
+      "cuadros-estadisticos-i",
+      "cuadros-estadisticos-ipm",
+      "cuadros-estadisticos-ipp",
+      "cuadros-estadisticos-m",
+      "cuadros-estadisticos-privado",
+      "cuadros-estadisticos-publico",
+      "cuadros-estadisticos-s",
+      "cuadros-estadisticos-t",
+      "cuadros-estadisticos-tel",
+      "cuentas-consolidadas-de-la-nacion",
+      "educacion-regular",
+      "encuesta-de-demografia-y-salud",
+      "encuesta-de-hogares",
+      "encuesta-de-hogares-educacion",
+      "encuesta-de-hogares-seguridad",
+      "encuesta-de-hogares-seguridad-social",
+      "encuesta-de-hogares-tics",
+      "encuesta-violencia-mujeres",
+      "encuestas-de-hogares",
+      "encuestas-de-hogares-salud",
+      "encuestas-de-hogares-sociales",
+      "encuestas-de-hogares-vivienda",
+      "enna-cuadros-estadisticos",
+      "estadisticas-coyunturales-cuadros-estadisticos",
+      "estadisticas-de-flujo-de-viajeros-cuadros-estadisticos",
+      "estadisticas-de-flujo-de-visitantes-cuadros-estadisticos",
+      "estadisticas-de-turismo-interno-encuesta-de-hogares-2019-cuadros-estadisticos",
+      "estadisticas-derivadas",
+      "estadisticas-estructurales-cuadros-estadisticos",
+      "estadisticas-hoteleras-cuadros-estadisticos",
+      "eventos-adversos-de-origen-natural-cuadros-estadisticos",
+      "exportaciones-ritex",
+      "ganaderia-cuadros-estadisticos",
+      "gasto-de-turismo-receptor-y-emisor-cuadros-estadisticos",
+      "hidrocarburo-cuadros-estadisticos",
+      "importaciones-bases-de-datos",
+      "importaciones-cuadros-estadisticos",
+      "indicadores-de-comercio-exterior",
+      "indicadores-derivados",
+      "indice-global-de-actividad-economica-igae",
+      "informacion-estadistica",
+      "infraestructura-vial-cuadros-estadisticos",
+      "la-paz-3",
+      "la-paz-area-urbana-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo",
+      "la-paz-area-urbana-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "la-paz-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "longitud-de-caminos-cuadros-estadisticos",
+      "materiales-de-contruccion-general",
+      "matrices-de-formacion-bruta-de-capital-fijo",
+      "matrices-de-insumo-producto",
+      "mineria-cuadros-estadisticos",
+      "mypes-cuadros-estadisticos",
+      "nacional",
+      "nacional-2",
+      "nacional-3",
+      "oferta-final-y-demanda-final",
+      "oferta-total-y-demanda-total",
+      "otros-departamentos-area-urbana-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo",
+      "otros-departamentos-area-urbana-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "otros-departamentos-principales-indicadores-de-empleo-por-trimestre-segun-sexo",
+      "parque-automotor-cuadros-estadisticos",
+      "participacion-politica-registro-administrativos",
+      "permisos-de-construccion-cuadros-estadisticos",
+      "precios-internacionales-cuadros-estadisticos",
+      "procedimientos-administrativos",
+      "produccion-venta-y-consumo-de-cemento-cuadros-estadisticos",
+      "producto-interno-bruto-departamental",
+      "recursos-forestales-cuadros-estadisticos",
+      "recursos-hidricos-cuadros-estadisticos",
+      "registros-administrativos-salud",
+      "registros-administrativos-seguridad",
+      "registros-administrativos-seguridad-social",
+      "registros-administrativos-sociales",
+      "registros-ambientales-cuadros-estadisticos",
+      "residuos-solidos-cuadros-estadisticos",
+      "resto-de-bolivia-3",
+      "salario-minimo-nacional-cuadros-estadisticos",
+      "salarios-renumeraciones-y-empleo-de-los-asalariados-en-el-sector-privado-cuadros-estadisticos",
+      "salarios-renumeraciones-y-empleo-sector-publico-cuadros-estadisticos",
+      "saldo-comercial-cuadros-estadisticos",
+      "santa-cruz-3"
+    ],
+    "errors": [
+      {
+        "url": "https://www.ine.gob.bo/index.php/descarga/215/agricultura/45712/bolivia-produccion-ano-agricola-por-departamento-1984-2019.xlsx",
+        "page_slug": "agricultura",
+        "error": "HTTP 404 on HEAD"
+      },
+      {
+        "url": "https://www.ine.gob.bo/index.php/descarga/215/agricultura/45713/bolivia-rendimiento-ano-agricola-por-departamento-1984-2019.xlsx",
+        "page_slug": "agricultura",
+        "error": "HTTP 404 on HEAD"
+      },
+      {
+        "url": "https://www.ine.gob.bo/index.php/descarga/215/agricultura/45714/bolivia-superficie-ano-agricola-por-departamento-1984-2019.xlsx",
+        "page_slug": "agricultura",
+        "error": "HTTP 404 on HEAD"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/UQXLwUQacaTzxmN/download",
+        "page_slug": "boletines-estadisticos-ece",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/crWvZ2vCBDazztQ/download",
+        "page_slug": "boletines-estadisticos-ece",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/rvV2wez4riGXRma/download",
+        "page_slug": "boletines-estadisticos-ece",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/33VfWg5IngvtTPn/download",
+        "page_slug": "exportaciones-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/f3HIgngNFt8knR4/download",
+        "page_slug": "exportaciones-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/FMdUmBaUn2g8dXI/download",
+        "page_slug": "formulario-de-consulta",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/EQWHKoe6PwALOLX/download",
+        "page_slug": "formulario-de-consulta",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/XDdRbfyaBCfiTSV/download",
+        "page_slug": "formulario-de-consulta",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/btEHH7qYAVcXKXc/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/hTwtnRg9Tpzl8zs/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/Ej4oEklHokG3B7g/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/2GwuYZhyvxBhQ2x/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/cneYxEfNB4SDiA0/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/kVFwHBl1tyYK8bm/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/l9QCtiGegQwR6MK/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/QCSxYgFLwfAmLYQ/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/7XqCHF4wMRUN0Dm/download",
+        "page_slug": "precios-internacionales-boletines-estadisticos",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/gCHhRbeBPiJbTpD/download",
+        "page_slug": "salarios-remuneraciones-y-empleo-de-los-asalariados-en-el-sector-privado-publicaciones",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/CfV10Fhrrq2zF0i/download",
+        "page_slug": "salarios-remuneraciones-y-empleo-de-los-asalariados-en-el-sector-privado-publicaciones",
+        "error": "HTTP 503 on GET"
+      },
+      {
+        "url": "https://nube.ine.gob.bo/index.php/s/F9Xbom8qyEExm4U/download",
+        "page_slug": "salarios-remuneraciones-y-empleo-de-los-asalariados-en-el-sector-privado-publicaciones",
+        "error": "HTTP 503 on GET"
+      }
+    ]
+  }
+}

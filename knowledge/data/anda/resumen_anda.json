@@ -1,0 +1,1042 @@
+{
+  "generated_at": "2026-11-18T19:41:18.360861+00:00",
+  "total_estudios": 121,
+  "por_form_model": {
+    "remote": 11,
+    "data_na": 64,
+    "public": 45,
+    "licensed": 1
+  },
+  "por_estado_acceso": {
+    "libre_redatam": 4,
+    "pedible_solicitud_ine": 62,
+    "pedible_login_publico": 24,
+    "libre_directo": 30,
+    "pedible_licencia": 1
+  },
+  "por_repositoryid": {
+    "CENSOS": 7,
+    "ENCUESTAS": 71,
+    "central": 2,
+    "REGISTROS_ESTADISTICOS": 32,
+    "ESTADISTICAS_AGREGADAS": 4,
+    "INDICADORES": 5
+  },
+  "totales": {
+    "total_archivos_datos": 656,
+    "total_variables": 42246,
+    "total_materiales_relacionados": 805,
+    "total_bases_bitacora_ine": 55,
+    "bases_bitacora_emparejadas_anda": 31,
+    "bases_bitacora_sin_anda": 24,
+    "estudios_con_politica_acceso_ddi": 121,
+    "estudios_libres": 34,
+    "estudios_pedibles": 87
+  },
+  "estudios_libres": [
+    {
+      "id": "229",
+      "idno": "BOL-INE-CA-2013",
+      "title": "CENSO AGROPECUARIO, 2013",
+      "form_model": "remote",
+      "estado_acceso": "libre_redatam",
+      "vitacora_match": "",
+      "link_da": "https://redatam.ine.gob.bo/binbol/RpWebEngine.exe/Portal?BASE=CNA2013"
+    },
+    {
+      "id": "8",
+      "idno": "BOL-INE-CPV-2012",
+      "title": "CENSO DE POBLACIÓN Y VIVIENDA 2012",
+      "form_model": "remote",
+      "estado_acceso": "libre_redatam",
+      "vitacora_match": "",
+      "link_da": "http://datos.ine.gob.bo/binbol/RpWebEngine.exe/Portal?BASE=CPV2012COM&lang=ESP"
+    },
+    {
+      "id": "132",
+      "idno": "BOL-INE-CPV-2024",
+      "title": "CENSO DE POBLACIÓN Y VIVIENDA 2024",
+      "form_model": "remote",
+      "estado_acceso": "libre_redatam",
+      "vitacora_match": "",
+      "link_da": "https://redatam.ine.gob.bo/binbol/RpWebEngine.exe/Portal?BASE=PHCCEN24ESPV1"
+    },
+    {
+      "id": "10",
+      "idno": "BOL-INE-CNPV-2001",
+      "title": "CENSO NACIONAL DE POBLACIÓN Y VIVIENDA 2001",
+      "form_model": "remote",
+      "estado_acceso": "libre_redatam",
+      "vitacora_match": "",
+      "link_da": "http://datos.ine.gob.bo/binbol/RpWebEngine.exe/Portal?BASE=CPV2001COM&lang=ESP"
+    },
+    {
+      "id": "230",
+      "idno": "BOL-INE-EA-2015",
+      "title": "ENCUESTA AGROPECUARIA,2015",
+      "form_model": "data_na",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta Agropecuaria 2015 [36;67]",
+      "link_da": ""
+    },
+    {
+      "id": "82",
+      "idno": "BOL-INE-ECE-2015-2019",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre IV 2015 - II 2019",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta Continua de Empleo 4t. 2015 a 4t. 2017 [44;42]",
+      "link_da": ""
+    },
+    {
+      "id": "18",
+      "idno": "BOL-1998-DHS-v01-M",
+      "title": "ENCUESTA DE DEMOGRAFÍA Y SALUD 1998",
+      "form_model": "remote",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta Nacional de Demográfia y Salud 1998 [3;3]",
+      "link_da": "https://dhsprogram.com/data/dataset/Bolivia_Standard-DHS_1998.cfm?flag=0"
+    },
+    {
+      "id": "28",
+      "idno": "BOL-INE-EDSA-2016",
+      "title": "ENCUESTA DE DEMOGRAFÍA Y SALUD 2016",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Demografía y Salud 2016 [38;36]",
+      "link_da": ""
+    },
+    {
+      "id": "119",
+      "idno": "BOL-INE-EDSA-2023",
+      "title": "ENCUESTA DE DEMOGRAFÍA Y SALUD 2023, Demography and Health Survey 2023",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Demografía y Salud 2023 [56;54]",
+      "link_da": ""
+    },
+    {
+      "id": "51",
+      "idno": "BOL-INE-EH-2012",
+      "title": "ENCUESTA DE HOGARES 2012",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2012 (Factor de Expansión 2014) [32;32] | Encuesta de Hogares 2012 (Factor de Expansión 2001) [28;28]",
+      "link_da": ""
+    },
+    {
+      "id": "39",
+      "idno": "BOL-INE-EH-2013",
+      "title": "ENCUESTA DE HOGARES 2013",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2013 (Factor de Expansión 2014) [33;33] | Encuesta de Hogares 2013 (Factor de Expansión 2001) [29;29]",
+      "link_da": ""
+    },
+    {
+      "id": "38",
+      "idno": "BOL-INE-EH-2014-V4",
+      "title": "ENCUESTA DE HOGARES 2014",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2014 (Factor de Expansión 2014) [34;34] | Encuesta de Hogares 2014 (Factor de Expansión 2001) [30;30]",
+      "link_da": ""
+    },
+    {
+      "id": "53",
+      "idno": "BOL-INE-EH-2015",
+      "title": "ENCUESTA DE HOGARES 2015",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2015 [35;35]",
+      "link_da": ""
+    },
+    {
+      "id": "54",
+      "idno": "BOL-INE-EH-2016",
+      "title": "ENCUESTA DE HOGARES 2016",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2016 [41;39]",
+      "link_da": ""
+    },
+    {
+      "id": "55",
+      "idno": "BOL-INE-EH-2017-V5",
+      "title": "ENCUESTA DE HOGARES 2017",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2017 [43;41]",
+      "link_da": ""
+    },
+    {
+      "id": "78",
+      "idno": "BOL-INE-EH-2018-V5",
+      "title": "ENCUESTA DE HOGARES 2018",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2018 [45;43]",
+      "link_da": ""
+    },
+    {
+      "id": "84",
+      "idno": "BOL-INE-EH-2019-V1",
+      "title": "ENCUESTA DE HOGARES 2019",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2019 [52;49]",
+      "link_da": ""
+    },
+    {
+      "id": "88",
+      "idno": "BOL-INE-EH-2020-V2",
+      "title": "ENCUESTA DE HOGARES 2020",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2020 [53;51]",
+      "link_da": ""
+    },
+    {
+      "id": "93",
+      "idno": "BOL-INE-EH-2021",
+      "title": "ENCUESTA DE HOGARES 2021, EH 2021",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2021 [54;52]",
+      "link_da": ""
+    },
+    {
+      "id": "106",
+      "idno": "BOL-INE-EH-2022",
+      "title": "ENCUESTA DE HOGARES 2022, EH 2022",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2022 [55;53]",
+      "link_da": ""
+    },
+    {
+      "id": "108",
+      "idno": "BOL-INE-EH-2023",
+      "title": "ENCUESTA DE HOGARES 2023, EH 2023",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2023 [57;55]",
+      "link_da": ""
+    },
+    {
+      "id": "163",
+      "idno": "BOL-INE-EH-2024",
+      "title": "ENCUESTA DE HOGARES 2024, EH 2024",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2024 [58;56]",
+      "link_da": ""
+    },
+    {
+      "id": "256",
+      "idno": "BOL-INE-EH-2025",
+      "title": "ENCUESTA DE HOGARES 2025, EH 2025",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Hogares 2025 [59;57]",
+      "link_da": ""
+    },
+    {
+      "id": "56",
+      "idno": "BOL-INE-ENNA-2016",
+      "title": "ENCUESTA DE NIÑAS, NIÑOS Y ADOLESCENTES QUE REALIZAN ACTIVIDAD LABORAL O TRABAJAN 2016, ENNA-2016",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Niñas, Niños y Adolescentes que Realizan una Actividad Laboral o Trabajan 2016 [50;48]",
+      "link_da": ""
+    },
+    {
+      "id": "255",
+      "idno": "BOL-INE-ENNA-2019",
+      "title": "ENCUESTA DE NIÑAS, NIÑOS Y ADOLESCENTES QUE REALIZAN ACTIVIDAD LABORAL O TRABAJAN 2019, ENNA 2019",
+      "form_model": "licensed",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Niñas, Niños y Adolescentes que Realizan una Actividad Laboral o Trabajan 2019 [51;50]",
+      "link_da": ""
+    },
+    {
+      "id": "71",
+      "idno": "BOL-INE-EPF-2015-2016-V6",
+      "title": "ENCUESTA DE PRESUPUESTOS FAMILIARES 2015-2016",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Presupuestos Familiares 2015 - 2016 [42;40]",
+      "link_da": ""
+    },
+    {
+      "id": "99",
+      "idno": "IDD-BOL-INE-EPCVcM2016",
+      "title": "Encuesta de Prevalencia y Características de la Violencia contra las Mujeres 2016",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta de Prevalencia y características de la Violencia contra las Mujeres 2016 [40;38]",
+      "link_da": ""
+    },
+    {
+      "id": "183",
+      "idno": "BOL-INE-ENA-2008",
+      "title": "ENCUESTA NACIONAL AGROPECUARIA,2008",
+      "form_model": "data_na",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta Nacional Agropecuaria 2008 [37;68]",
+      "link_da": ""
+    },
+    {
+      "id": "13",
+      "idno": "BOL-1989-DHS-v01-M",
+      "title": "ENCUESTA NACIONAL DE DEMOGRAFÍA Y SALUD 1989",
+      "form_model": "remote",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta Nacional de Demográfia y Salud 1989 [1;1]",
+      "link_da": "https://dhsprogram.com/data/dataset/Bolivia_Standard-DHS_1989.cfm?flag=0"
+    },
+    {
+      "id": "17",
+      "idno": "BOL-1994-DHS-v01-M",
+      "title": "ENCUESTA NACIONAL DE DEMOGRAFÍA Y SALUD 1993-1994",
+      "form_model": "remote",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta Nacional de Demográfia y Salud 1994 [2;2]",
+      "link_da": "https://dhsprogram.com/data/dataset/Bolivia_Standard-DHS_1994.cfm?flag=0"
+    },
+    {
+      "id": "19",
+      "idno": "BOL-INE-ENDSA-2003",
+      "title": "ENCUESTA NACIONAL DE DEMOGRAFÍA Y SALUD 2003",
+      "form_model": "remote",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Encuesta Nacional de Demográfia y Salud 2003 [20;20]",
+      "link_da": "www.measuredhs.com"
+    },
+    {
+      "id": "211",
+      "idno": "BOL-INE-EXP",
+      "title": "ESTADÍSTICAS BÁSICAS DE EXPORTACIONES",
+      "form_model": "remote",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "",
+      "link_da": "https://www.ine.gob.bo/index.php/estadisticas-economicas/comercio-exterior/bases-de-datos-exportaciones/"
+    },
+    {
+      "id": "212",
+      "idno": "BOL-INE-IMP",
+      "title": "ESTADÍSTICAS DE IMPORTACIÓN DE MERCANCÍAS",
+      "form_model": "remote",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "",
+      "link_da": "https://www.ine.gob.bo/index.php/estadisticas-economicas/comercio-exterior/importaciones-bases-de-datos/"
+    },
+    {
+      "id": "33",
+      "idno": "BOL-INE-OCAFH-2016",
+      "title": "OPERATIVO DE CONSUMO DE ALIMENTOS FUERA DEL HOGAR 2016",
+      "form_model": "public",
+      "estado_acceso": "libre_directo",
+      "vitacora_match": "Operativo de consumo de alimentos fuera del hogar 2016 [39;37]",
+      "link_da": ""
+    }
+  ],
+  "estudios_pedibles": [
+    {
+      "id": "141",
+      "idno": "BOL-INE-CNA-1984",
+      "title": "CENSO NACIONAL AGROPECUARIO,1984",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 10 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/141"
+    },
+    {
+      "id": "46",
+      "idno": "BOL-INE-CNPV-1976",
+      "title": "CENSO NACIONAL DE POBLACIÓN Y VIVIENDA 1976",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 23 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/46"
+    },
+    {
+      "id": "47",
+      "idno": "BOL-INE-CNPV-1992",
+      "title": "CENSO NACIONAL DE POBLACIÓN Y VIVIENDA 1992",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 22 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/47"
+    },
+    {
+      "id": "180",
+      "idno": "BOL-INE-EEH-2009",
+      "title": "ENCUESTA A ESTABLECIMIENTOS DE HOSPEDAJE, 2009",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 4 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/180"
+    },
+    {
+      "id": "252",
+      "idno": "BOL-INE-EAIMCS-2017-2018",
+      "title": "ENCUESTA A LA INDUSTRIA MANUFACTURERA, COMERCIO Y SERVICIOS, 2017-2018",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/252/get-microdata"
+    },
+    {
+      "id": "197",
+      "idno": "BOL-INE-MYPES-2007",
+      "title": "ENCUESTA A LAS MICRO Y PEQUEÑAS EMPRESAS, 2007",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/197"
+    },
+    {
+      "id": "198",
+      "idno": "BOL-INE-MYPES-2010",
+      "title": "ENCUESTA A LAS MICRO Y PEQUEÑAS EMPRESAS, 2010",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/198"
+    },
+    {
+      "id": "187",
+      "idno": "BOL-INE-EAEE-2004",
+      "title": "ENCUESTA AMPLIADA A ESTABLECIMIENTOS ECONOMICOS, 2004",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 10 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/187"
+    },
+    {
+      "id": "192",
+      "idno": "BOL-INE-EAIMCS-2010",
+      "title": "ENCUESTA ANUAL A LA INDUSTRIA MANUFACTURERA COMERCIO Y SERVICIOS, 2010",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 5 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/192"
+    },
+    {
+      "id": "188",
+      "idno": "BOL-INE-EAIM-2000",
+      "title": "ENCUESTA ANUAL A LA INDUSTRIA MANUFACTURERA, 2000",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/188"
+    },
+    {
+      "id": "189",
+      "idno": "BOL-INE-EAIM-2001",
+      "title": "ENCUESTA ANUAL A LA INDUSTRIA MANUFACTURERA, 2001",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/189"
+    },
+    {
+      "id": "190",
+      "idno": "BOL-INE-EAIM-2006-2007",
+      "title": "ENCUESTA ANUAL A LA INDUSTRIA MANUFACTURERA, 2006-2007",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/190"
+    },
+    {
+      "id": "191",
+      "idno": "BOL-INE-EAIM-2012-2014",
+      "title": "ENCUESTA ANUAL A LA INDUSTRIA MANUFACTURERA, 2012",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/191"
+    },
+    {
+      "id": "96",
+      "idno": "BOL-INE-ECE-1T2022",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre I 2022",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/96/get-microdata"
+    },
+    {
+      "id": "103",
+      "idno": "BOL-INE-ECE-1T2023",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre I 2023",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/103/get-microdata"
+    },
+    {
+      "id": "109",
+      "idno": "BOL-INE-ECE-1T2024",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre I 2024",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/109/get-microdata"
+    },
+    {
+      "id": "131",
+      "idno": "BOL-INE-ECE-1T2025",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre I 2025",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/131/get-microdata"
+    },
+    {
+      "id": "258",
+      "idno": "BOL-INE-ECE-1T2026",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre I 2026",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/258/get-microdata"
+    },
+    {
+      "id": "91",
+      "idno": "BOL-INE-ECE-2T2021",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre II 2021",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/91/get-microdata"
+    },
+    {
+      "id": "97",
+      "idno": "BOL-INE-ECE-2T2022",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre II 2022",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/97/get-microdata"
+    },
+    {
+      "id": "104",
+      "idno": "BOL-INE-ECE-2T2023",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre II 2023",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/104/get-microdata"
+    },
+    {
+      "id": "110",
+      "idno": "BOL-INE-ECE-2T2024",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre II 2024",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/110/get-microdata"
+    },
+    {
+      "id": "170",
+      "idno": "BOL-INE-ECE-2T2025",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre II 2025",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/170/get-microdata"
+    },
+    {
+      "id": "94",
+      "idno": "BOL-INE-ECE-3T2021",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre III 2021",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/94/get-microdata"
+    },
+    {
+      "id": "100",
+      "idno": "BOL-INE-ECE-3T2022",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre III 2022",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/100/get-microdata"
+    },
+    {
+      "id": "105",
+      "idno": "BOL-INE-ECE-3T2023",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre III 2023",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/105/get-microdata"
+    },
+    {
+      "id": "254",
+      "idno": "BOL-INE-ECE-3T2025",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre III 2025",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/254/get-microdata"
+    },
+    {
+      "id": "231",
+      "idno": "BOL-INE-ECE-TIII-2024",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, TRIMESTRE III-2024",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/231/get-microdata"
+    },
+    {
+      "id": "95",
+      "idno": "BOL-INE-ECE-4T2021",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre IV 2021",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/95/get-microdata"
+    },
+    {
+      "id": "101",
+      "idno": "BOL-INE-ECE-4T2022",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre IV 2022",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/101/get-microdata"
+    },
+    {
+      "id": "107",
+      "idno": "BOL-INE-ECE-4T2023",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre IV 2023",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/107/get-microdata"
+    },
+    {
+      "id": "257",
+      "idno": "BOL-INE-ECE-4T2025",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, Trimestre IV 2025",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/257/get-microdata"
+    },
+    {
+      "id": "232",
+      "idno": "BOL-INE-ECE-TIV-2024",
+      "title": "ENCUESTA CONTINUA DE EMPLEO, TRIMESTRE IV-2024",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/232/get-microdata"
+    },
+    {
+      "id": "181",
+      "idno": "BOL-INE-EET-2009",
+      "title": "ENCUESTA DE EMPLEO TURÍSTICO, 2009",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/181"
+    },
+    {
+      "id": "182",
+      "idno": "BOL-INE-EGTRE-2007",
+      "title": "ENCUESTA GASTO DEL TURISMO RECEPTOR Y EMISOR, 2007",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/182"
+    },
+    {
+      "id": "201",
+      "idno": "BOL-INE-EGTRE-2010",
+      "title": "ENCUESTA GASTO DEL TURISMO RECEPTOR Y EMISOR, 2010",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 4 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/201"
+    },
+    {
+      "id": "20",
+      "idno": "BOL-2008-DHS-v01",
+      "title": "ENCUESTA NACIONAL DE DEMOGRAFÍA Y SALUD 2008",
+      "form_model": "remote",
+      "estado_acceso": "pedible_licencia",
+      "accion_acceso": "Requiere registro gratuito y solicitud de acceso en DHS Program: https://dhsprogram.com/data/dataset/Bolivia_Standard-DHS_2008.cfm?flag=0"
+    },
+    {
+      "id": "21",
+      "idno": "BOL-INE-ENUCHCH-2009-2010",
+      "title": "ENCUESTA NACIONAL DE USO Y CONSUMO DE LA HOJA DE COCA EN HOGARES 2009-2010",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 5 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/21"
+    },
+    {
+      "id": "186",
+      "idno": "BOL-INE-EOPETUR-2009",
+      "title": "ENCUESTA SOBRE AGENCIAS DE VIAJES Y OPERADORES DE TURISMO,2009",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/186"
+    },
+    {
+      "id": "26",
+      "idno": "BOL-INE-EMCC-2018",
+      "title": "ENCUESTA TRIMESTRAL A LA MINERÍA CHICA Y COOPERATIVAS MINERAS",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 7 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/26"
+    },
+    {
+      "id": "224",
+      "idno": "BOL-INE-EMYPES-2018",
+      "title": "ENCUESTA TRIMESTRAL A LAS MICROS Y PEQUEÑAS UNIDADES ECONÓMICAS, 2018",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/224/get-microdata"
+    },
+    {
+      "id": "185",
+      "idno": "BOL-INE-EOEI-1997-2025",
+      "title": "ENCUESTA TRIMESTRAL DE OPINIÓN EMPRESARIAL A LA INDUSTRIA MANUFACTURERA, 1997-2025",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/185"
+    },
+    {
+      "id": "184",
+      "idno": "BOL-INE-EOEC-2002-2017",
+      "title": "ENCUESTA TRIMESTRAL DE OPINIÓN EMPRESARIAL AL COMERCIO, 2002-2017.",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/184"
+    },
+    {
+      "id": "171",
+      "idno": "BOL-INE-EASPPG",
+      "title": "ESTADISTICA DE AVICULTURA CRIA Y SUBPRODUCTO DE POLLOS PARRILLEROS DE GRANJA",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/171"
+    },
+    {
+      "id": "165",
+      "idno": "BOL-INE-EPCB",
+      "title": "ESTADÍSTICA DE PRODUCCIÓN DE CARNE BOVINA",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/165"
+    },
+    {
+      "id": "207",
+      "idno": "BOL-INE-EPES",
+      "title": "ESTADÍSTICAS PECUARIAS POR ESPECIE",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/207"
+    },
+    {
+      "id": "206",
+      "idno": "BOL-INE-EAGRI",
+      "title": "ESTADÍSTICAS AGRÍCOLAS",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/206"
+    },
+    {
+      "id": "218",
+      "idno": "BOL-INE-SCB",
+      "title": "ESTADÍSTICAS BÁSICAS DE SALDO COMERCIAL DE BIENES",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/218"
+    },
+    {
+      "id": "209",
+      "idno": "BOL-INE-CyNR",
+      "title": "ESTADÍSTICAS DE CAUDALES Y NIVELES DE RÍOS",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/209"
+    },
+    {
+      "id": "210",
+      "idno": "BOL-INE-EAON",
+      "title": "ESTADÍSTICAS DE EVENTOS ADVERSOS DE ORIGEN NATURAL",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/210"
+    },
+    {
+      "id": "200",
+      "idno": "BOL-INE-EFLUVI",
+      "title": "ESTADÍSTICAS DE FLUJO DE VIAJEROS Y VISITANTES INTERNACIONALES",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/200"
+    },
+    {
+      "id": "176",
+      "idno": "BOL-INE-EGTURE",
+      "title": "ESTADÍSTICAS DE GASTO TURÍSTICO RECEPTOR Y EMISOR",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/176"
+    },
+    {
+      "id": "149",
+      "idno": "BOL-INE-EIPVEH",
+      "title": "ESTADÍSTICAS DE LLEGADAS Y PERNOCTACIONES DE VISITANTES A ESTABLECIMIENTOS DE HOSPEDAJE",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/149"
+    },
+    {
+      "id": "66",
+      "idno": "BOL-INE-LONGC-1991-2016",
+      "title": "ESTADÍSTICAS DE LONGITUD DE CAMINOS, 1991-2016",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 14 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/66"
+    },
+    {
+      "id": "239",
+      "idno": "BOL-INE-MET",
+      "title": "ESTADÍSTICAS DE METEOROLOGÍA",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 4 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/239"
+    },
+    {
+      "id": "215",
+      "idno": "BOL-INE-PCONS",
+      "title": "ESTADÍSTICAS DE PERMISOS DE CONSTRUCCIÓN",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/215"
+    },
+    {
+      "id": "179",
+      "idno": "BOL-INE-EPLB",
+      "title": "ESTADÍSTICAS DE PRODUCCIÓN DE LECHE CRUDA BOVINA",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/179/get-microdata"
+    },
+    {
+      "id": "240",
+      "idno": "BOL-INE-RRS",
+      "title": "ESTADÍSTICAS DE RECOLECCIÓN DE RESIDUOS SÓLIDOS",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/240"
+    },
+    {
+      "id": "237",
+      "idno": "BOL-INE-RF",
+      "title": "ESTADÍSTICAS DE RECURSOS FORESTALES",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/237"
+    },
+    {
+      "id": "208",
+      "idno": "BOL-INE-ESUBPCBPC",
+      "title": "ESTADÍSTICAS DE SUBPRODUCTOS GANADEROS: PRODUCCIÓN DE CARNE BOVINA, CARNE DE CERDO, CUERO, FIBRAS Y LANA.",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/208"
+    },
+    {
+      "id": "221",
+      "idno": "BOL-INE-TyS",
+      "title": "ESTADÍSTICAS DE TIERRA Y SUELOS PARA USO FORESTAL",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/221"
+    },
+    {
+      "id": "205",
+      "idno": "BOL-INE-EPARQAUTO",
+      "title": "ESTADÍSTICAS DEL PARQUE AUTOMOTOR",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/205"
+    },
+    {
+      "id": "58",
+      "idno": "BOL-INE-PARQAUTO-2014-2016",
+      "title": "ESTADISTICAS DEL PARQUE AUTOMOTOR, 2014-2016",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/58"
+    },
+    {
+      "id": "98",
+      "idno": "BOL-INE-REGEDU-SIE-EF-2023",
+      "title": "ESTADÍSTICAS E INDICADORES DE EDUCACIÓN REGULAR, 2011-2021",
+      "form_model": "public",
+      "estado_acceso": "pedible_login_publico",
+      "accion_acceso": "Crear cuenta gratuita en ANDA y descargar microdatos en: https://anda.ine.gob.bo/index.php/auth/login/?destination=catalog/98/get-microdata"
+    },
+    {
+      "id": "202",
+      "idno": "BOL-INE-EIH-B90",
+      "title": "ESTADÍSTICAS E INDICADORES DE HIDROCARBUROS (Base 1990=100)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/202"
+    },
+    {
+      "id": "11",
+      "idno": "BOL-INE-EIH-1990-2017",
+      "title": "ESTADISTICAS E INDICADORES DE HIDROCARBUROS 1990-2017",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/11"
+    },
+    {
+      "id": "219",
+      "idno": "BOL-INE-SESPRIV",
+      "title": "ESTADÍSTICAS E INDICADORES DE SALARIOS, REMUNERACIONES Y EMPLEO DEL SECTOR PRIVADO",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 6 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/219"
+    },
+    {
+      "id": "220",
+      "idno": "BOL-INE-SESPUB-B95",
+      "title": "ESTADÍSTICAS E INDICADORES DE SALARIOS, REMUNERACIONES Y EMPLEO DEL SECTOR PÚBLICO (BASE: 1995=100)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/220"
+    },
+    {
+      "id": "199",
+      "idno": "BOL-INE-SERBAS-B90",
+      "title": "ESTADÍSTICAS E INDICADORES DE SERVICIOS BÁSICOS (BASE=1990)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/199"
+    },
+    {
+      "id": "204",
+      "idno": "BOL-INE-EITELCOM-B90",
+      "title": "ESTADÍSTICAS E INDICADORES DE TELECOMUNICACIONES, (BASE:1990=100)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/204"
+    },
+    {
+      "id": "40",
+      "idno": "BOL-INE-TELECOM-2014-2016",
+      "title": "ESTADÍSTICAS E INDICADORES DE TELECOMUNICACIONES, 2014-2016",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 2 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/40"
+    },
+    {
+      "id": "178",
+      "idno": "BOL-INE-EITPCH-B90",
+      "title": "ESTADÍSTICAS E INDICADORES DE TRANSPORTE DE PASAJEROS, CARGA E HIDROCARBUROS, (BASE 1990=100)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/178"
+    },
+    {
+      "id": "177",
+      "idno": "BOL-INE-EITFL",
+      "title": "ESTADÍSTICAS E INDICADORES DE TRANSPORTE FLUVIAL Y LACUSTRE",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/177"
+    },
+    {
+      "id": "203",
+      "idno": "BOL-INE-EISM-B90",
+      "title": "ESTADÍSTICAS E INDICADORES DEL SECTOR MINERO (BASE:1990=100)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/203"
+    },
+    {
+      "id": "68",
+      "idno": "BOL-INE-PRODAZ-1958-2016",
+      "title": "ESTADÍSTICAS PRODUCCIÓN DE AZÚCAR, 1958-2016",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 0 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/68"
+    },
+    {
+      "id": "222",
+      "idno": "BOL-INE-IND-COMEX",
+      "title": "INDICADORES DE COMERCIO EXTERIOR",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 5 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/222"
+    },
+    {
+      "id": "194",
+      "idno": "BOL-INE-ICEB",
+      "title": "INDICADORES DE COMPETITIVIDAD DEL COMERCIO EXTERIOR DE BOLIVIA",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 1 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/194"
+    },
+    {
+      "id": "196",
+      "idno": "BOL-INE-IPVIM",
+      "title": "INDICADORES DE PRODUCCIÓN Y VENTAS DE LA INDUSTRIA MANUFACTURERA",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/196"
+    },
+    {
+      "id": "195",
+      "idno": "BOL-INE-IPC-B90",
+      "title": "ÍNDICE DE PRECIOS AL CONSUMIDOR (BASE 1991=100)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/195"
+    },
+    {
+      "id": "225",
+      "idno": "BOL-INE-IPC-B07",
+      "title": "ÍNDICE DE PRECIOS AL CONSUMIDOR (BASE 2007=100)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 7 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/225"
+    },
+    {
+      "id": "226",
+      "idno": "BOL-INE-IPC-B16",
+      "title": "ÍNDICE DE PRECIOS AL CONSUMIDOR (BASE=2016)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 10 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/226"
+    },
+    {
+      "id": "227",
+      "idno": "BOL-INE-IPM-B16",
+      "title": "ÍNDICE DE PRECIOS AL POR MAYOR (BASE 2016)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 7 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/227"
+    },
+    {
+      "id": "228",
+      "idno": "BOL-INE-IPP-B16",
+      "title": "INDICE DE PRECIOS PRODUCTOR (BASE 2016)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 7 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/228"
+    },
+    {
+      "id": "193",
+      "idno": "BOL-INE-ICC-B02",
+      "title": "ÍNDICE DEL COSTO DE LA CONSTRUCCIÓN, (BASE=2002)",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 4 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/193"
+    },
+    {
+      "id": "65",
+      "idno": "BOL-INE-ISM-1990-2017",
+      "title": "INDICES DEL SECTOR MINERO 1990-2017, Informes de Producción del Sector Minero 1990-2017",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/65"
+    },
+    {
+      "id": "60",
+      "idno": "BOL-INE-PPEUT-2019",
+      "title": "PRUEBA PILOTO DE LA ENCUESTA DE USO DEL TIEMPO 2019",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 6 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/60"
+    },
+    {
+      "id": "57",
+      "idno": "BOL-INE-TCO-2009-2018",
+      "title": "TIPO DE CAMBIO OFICIAL,2009-2018",
+      "form_model": "data_na",
+      "estado_acceso": "pedible_solicitud_ine",
+      "accion_acceso": "Microdatos no disponibles en linea en ANDA (solicitud formal al INE); metadatos DDI, diccionario y 3 material(es) relacionados de descarga libre en https://anda.ine.gob.bo/index.php/catalog/57"
+    }
+  ]
+}

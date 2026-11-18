@@ -1,0 +1,10 @@
+{
+  "familia": "cuentas_nacionales_pib",
+  "archivos_entrada": 6,
+  "hojas_ok": 6,
+  "filas": 2578,
+  "series": 405,
+  "errores": 0,
+  "formato": "csv",
+  "size_bytes": 1266017
+}

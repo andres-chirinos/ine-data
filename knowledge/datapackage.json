@@ -1,0 +1,1782 @@
+{
+  "name": "ine_bolivia_estadisticas",
+  "title": "Estadísticas Oficiales y Catálogo ANDA del INE Bolivia",
+  "description": "Catálogo ANDA de microdatos y documentación DDI, inventario WordPress de documentos públicos y 15 familias tabulares normalizadas del INE Bolivia con linaje completo hacia respaldos permanentes.",
+  "version": "1.0.0",
+  "keywords": [
+    "ine",
+    "bolivia",
+    "estadisticas",
+    "anda",
+    "microdatos",
+    "familias-tabulares",
+    "series-temporales"
+  ],
+  "license": "NOASSERTION",
+  "spatial": {
+    "country": "BO"
+  },
+  "sources": [
+    {
+      "title": "Catálogo ANDA del INE Bolivia",
+      "path": "https://anda.ine.gob.bo/index.php"
+    },
+    {
+      "title": "Portal WordPress y Nextcloud del INE Bolivia",
+      "path": "https://www.ine.gob.bo/"
+    },
+    {
+      "title": "Bitácora de descarga libre de microdatos INE",
+      "path": "https://www.ine.gob.bo/wp-integrate/vitacora_es/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "anda_estudios",
+      "path": "data/anda/estudios.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 482557,
+      "hash": "sha256:67a61ec0cba5371af7c67f7a4bfbbe43ab55706d3b4cbdb1bb5b64cb9c9af2cb",
+      "rows": 121,
+      "columns": 21,
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "idno",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "repositoryid",
+            "type": "string"
+          },
+          {
+            "name": "year_start",
+            "type": "string"
+          },
+          {
+            "name": "year_end",
+            "type": "string"
+          },
+          {
+            "name": "form_model",
+            "type": "string"
+          },
+          {
+            "name": "estado_acceso",
+            "type": "string"
+          },
+          {
+            "name": "accion_acceso",
+            "type": "string"
+          },
+          {
+            "name": "link_da",
+            "type": "string"
+          },
+          {
+            "name": "vitacora_match",
+            "type": "string"
+          },
+          {
+            "name": "n_archivos_datos",
+            "type": "string"
+          },
+          {
+            "name": "n_variables",
+            "type": "string"
+          },
+          {
+            "name": "n_materiales",
+            "type": "string"
+          },
+          {
+            "name": "url_ficha",
+            "type": "string"
+          },
+          {
+            "name": "url_ddi_json",
+            "type": "string"
+          },
+          {
+            "name": "url_get_microdata",
+            "type": "string"
+          },
+          {
+            "name": "cobertura",
+            "type": "string"
+          },
+          {
+            "name": "unidad_analisis",
+            "type": "string"
+          },
+          {
+            "name": "productor",
+            "type": "string"
+          },
+          {
+            "name": "resumen",
+            "type": "string"
+          }
+        ]
+      },
+      "lineage": {
+        "sources": [
+          {
+            "name": "API de búsqueda ANDA INE",
+            "url": "https://anda.ine.gob.bo/index.php/api/catalog/search",
+            "format": "json"
+          },
+          {
+            "name": "Metadatos DDI JSON ANDA INE",
+            "url": "https://anda.ine.gob.bo/index.php/metadata/export",
+            "format": "json"
+          },
+          {
+            "name": "Bitácora de microdatos INE",
+            "url": "https://www.ine.gob.bo/wp-integrate/vitacora_es/",
+            "format": "html"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_anda_scraper.py",
+            "type": "python",
+            "hash": "sha256:ce5ec7656b74adf4ff6c5803a680ef2a9247d6e7b6a7a3a8320e4cecf64bc0d3",
+            "description": "Consulta el catálogo ANDA, metadatos DDI JSON, materiales relacionados y bitácoras INE."
+          }
+        ]
+      }
+    },
+    {
+      "name": "anda_materiales_relacionados",
+      "path": "data/anda/materiales_relacionados.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 179169,
+      "hash": "sha256:68817fe68f4e6375dcd2cce3dc1e5f018847296a9c71a40d49cab7bf13335fdb",
+      "rows": 805,
+      "columns": 9,
+      "schema": {
+        "fields": [
+          {
+            "name": "study_id",
+            "type": "string"
+          },
+          {
+            "name": "idno",
+            "type": "string"
+          },
+          {
+            "name": "study_title",
+            "type": "string"
+          },
+          {
+            "name": "material_id",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "section",
+            "type": "string"
+          },
+          {
+            "name": "format_hint",
+            "type": "string"
+          },
+          {
+            "name": "size_hint",
+            "type": "string"
+          },
+          {
+            "name": "download_url",
+            "type": "string"
+          }
+        ]
+      },
+      "lineage": {
+        "sources": [
+          {
+            "name": "Fichas y materiales relacionados ANDA INE",
+            "url": "https://anda.ine.gob.bo/index.php/catalog",
+            "format": "html"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_anda_scraper.py",
+            "type": "python",
+            "hash": "sha256:ce5ec7656b74adf4ff6c5803a680ef2a9247d6e7b6a7a3a8320e4cecf64bc0d3",
+            "description": "Consulta el catálogo ANDA, metadatos DDI JSON, materiales relacionados y bitácoras INE."
+          }
+        ]
+      }
+    },
+    {
+      "name": "anda_bitacora_microdatos",
+      "path": "data/anda/bitacora_microdatos_ine.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 6650,
+      "hash": "sha256:b7b58350b69133939652f92990f4dc7a9558d018b2f7cc59fc84848d328213db",
+      "rows": 55,
+      "columns": 6,
+      "schema": {
+        "fields": [
+          {
+            "name": "source_url",
+            "type": "string"
+          },
+          {
+            "name": "option_value",
+            "type": "string"
+          },
+          {
+            "name": "nombre_base",
+            "type": "string"
+          },
+          {
+            "name": "anio",
+            "type": "string"
+          },
+          {
+            "name": "matched_anda_id",
+            "type": "string"
+          },
+          {
+            "name": "matched_anda_idno",
+            "type": "string"
+          }
+        ]
+      },
+      "lineage": {
+        "sources": [
+          {
+            "name": "Bitácora de descarga libre INE",
+            "url": "https://www.ine.gob.bo/wp-integrate/vitacora_es/",
+            "format": "html"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_anda_scraper.py",
+            "type": "python",
+            "hash": "sha256:ce5ec7656b74adf4ff6c5803a680ef2a9247d6e7b6a7a3a8320e4cecf64bc0d3",
+            "description": "Consulta el catálogo ANDA, metadatos DDI JSON, materiales relacionados y bitácoras INE."
+          }
+        ]
+      }
+    },
+    {
+      "name": "wp_catalogo_documentos",
+      "path": "data/documentos/catalogo_wp.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 843349,
+      "hash": "sha256:de17da2e9aced540be6b73989f870669f05ef39abca6f67d26c8d40a0d7f73ad",
+      "rows": 2378,
+      "columns": 10,
+      "schema": {
+        "fields": [
+          {
+            "name": "url",
+            "type": "string"
+          },
+          {
+            "name": "origen_tipo",
+            "type": "string"
+          },
+          {
+            "name": "page_id",
+            "type": "string"
+          },
+          {
+            "name": "page_slug",
+            "type": "string"
+          },
+          {
+            "name": "page_title",
+            "type": "string"
+          },
+          {
+            "name": "page_url",
+            "type": "string"
+          },
+          {
+            "name": "link_text",
+            "type": "string"
+          },
+          {
+            "name": "categoria_slug",
+            "type": "string"
+          },
+          {
+            "name": "filename_hint",
+            "type": "string"
+          },
+          {
+            "name": "extension_hint",
+            "type": "string"
+          }
+        ]
+      },
+      "lineage": {
+        "sources": [
+          {
+            "name": "WordPress REST API INE (pages y posts)",
+            "url": "https://www.ine.gob.bo/wp-json/wp/v2",
+            "format": "json"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_wp_scraper.py",
+            "type": "python",
+            "hash": "sha256:4e9f5f99e33d4e6f7da0cd68253ad8c6bc8d83e726edc2b985550a89127cafdd",
+            "description": "Rastrea páginas y entradas WordPress del INE, cataloga enlaces y descarga tabulares."
+          }
+        ]
+      }
+    },
+    {
+      "name": "familias_catalogo",
+      "path": "data/familias_catalogo.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 38848,
+      "hash": "sha256:8f64dfa1b603c32cdbf5af3b4ca95eb75a6b47683f7c970a05757323e3a4f206",
+      "rows": 120,
+      "columns": 14,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string"
+          },
+          {
+            "name": "procesar",
+            "type": "string"
+          },
+          {
+            "name": "es_formulario",
+            "type": "string"
+          },
+          {
+            "name": "motivo",
+            "type": "string"
+          },
+          {
+            "name": "archivo",
+            "type": "string"
+          },
+          {
+            "name": "relpath",
+            "type": "string"
+          },
+          {
+            "name": "extension",
+            "type": "string"
+          },
+          {
+            "name": "size_bytes",
+            "type": "string"
+          },
+          {
+            "name": "publicacion",
+            "type": "string"
+          },
+          {
+            "name": "requiere_conversion",
+            "type": "string"
+          },
+          {
+            "name": "duplicado",
+            "type": "string"
+          },
+          {
+            "name": "sha256",
+            "type": "string"
+          },
+          {
+            "name": "status_descarga",
+            "type": "string"
+          },
+          {
+            "name": "page_slug",
+            "type": "string"
+          }
+        ]
+      },
+      "lineage": {
+        "sources": [
+          {
+            "name": "ine_bolivia_estadisticas:wp_catalogo_documentos",
+            "dataset": "ine_bolivia_estadisticas",
+            "resource": "wp_catalogo_documentos",
+            "format": "csv"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica los documentos del manifiesto en 15 familias temáticas y genera el catálogo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "familias_resumen",
+      "path": "data/familias_resumen.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 766,
+      "hash": "sha256:6f77a8ae208b1cc8d96aa28e59ec0cbb565b605443b3d35de7443db666206349",
+      "lineage": {
+        "sources": [
+          {
+            "name": "ine_bolivia_estadisticas:familias_catalogo",
+            "dataset": "ine_bolivia_estadisticas",
+            "resource": "familias_catalogo",
+            "format": "csv"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica los documentos del manifiesto en 15 familias temáticas y genera el catálogo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_agropecuaria_produccion",
+      "path": "data/familias/agropecuaria_produccion/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 14867581,
+      "hash": "sha256:f1d28ec020bbc48ea91425c155c313302177badc1058828807fa0a2d7f06839d",
+      "rows": 34684,
+      "series": 829,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/agricultura-cuadros-estadisticos/Bolivia - Produccion Año Agricola por Departamento, 1984 - 2025.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/929f2b6450ca2851befe4c3d6e93ce76c6257545c8e50f29b39abc7327a2a5e1.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:929f2b6450ca2851befe4c3d6e93ce76c6257545c8e50f29b39abc7327a2a5e1",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/sDryAo3LRxEvQcr/download"
+          },
+          {
+            "name": "crudos/avicultura-cuadros-estadisticos/1. Bolivia - Cargas de Pollitos BB A Granjas registradas por departamento segun Año y Mes 2019 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/0e0c06baba3829cc7caeee011860d8794dd93f880625f4fa1eb7aedc5234a519.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:0e0c06baba3829cc7caeee011860d8794dd93f880625f4fa1eb7aedc5234a519",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/mYtBMlCLMg2CTvu/download"
+          },
+          {
+            "name": "crudos/ganaderia-cuadros-estadisticos/Bolivia - Hato Ganado Bovino por Departamento Edad y Sexo, 1984 - 2025.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/b71dd3f2399f5ca6e85939b87b83787b9a3b6a35ec45413e70377cb4b393bde5.xls",
+            "format": "xls",
+            "hash": "sha256:b71dd3f2399f5ca6e85939b87b83787b9a3b6a35ec45413e70377cb4b393bde5",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/atQAJrU99CFq4dM/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "agropecuaria_produccion"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "agropecuaria_produccion"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_atencion_usuario",
+      "path": "data/familias/atencion_usuario/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 1109637,
+      "hash": "sha256:4a155d5c571d402df785c809d196cec81501f7aeecf2d448226c14543f0a1665",
+      "rows": 2304,
+      "series": 2304,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/atencion-al-usuario/Reporte Atenciones 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/ce9e4b7ac59d092e0ad0018b24344aa2249570a7270c2f198433f8cb8d4ad6e8.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:ce9e4b7ac59d092e0ad0018b24344aa2249570a7270c2f198433f8cb8d4ad6e8",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/9LSGbF9qnUzBWhQ/download"
+          },
+          {
+            "name": "crudos/informacion-estadistica/Reporte Atenciones 2022.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/a523377a3606fa29457471a27cfecbf1be6b67fa0002e72beaf1b03e4ccd1cf1.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:a523377a3606fa29457471a27cfecbf1be6b67fa0002e72beaf1b03e4ccd1cf1",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/vm8san2SjGNnnzH/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "atencion_usuario"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "atencion_usuario"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_comercio_exterior",
+      "path": "data/familias/comercio_exterior/datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1650377,
+      "hash": "sha256:816a42582b51f38a94bc6faf86f870e9165f9869ac9405f157e772437ca79132",
+      "rows": 182459,
+      "series": 1085,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/cuadros-estadisticos-exportaciones/Bolivia - Exportaciones segun Actividad Economica y Producto por Año y Mes, 1992 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/f280aaae3a57d806290a771e8254364b5926dd5ecdb2856e43d1e4d0f18578fa.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:f280aaae3a57d806290a771e8254364b5926dd5ecdb2856e43d1e4d0f18578fa",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/yJT9Q8KKyvhG4pi/download"
+          },
+          {
+            "name": "crudos/cuadros-estadisticos/Bolivia - Índice De Valor Unitario De Importaciones, Según La Clasificación De Uso o Destino Económico (CUODE), 1980 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/addbda37fc9e169d84804005cedfed26997dd008a692bd29a894c9567fcc90eb.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:addbda37fc9e169d84804005cedfed26997dd008a692bd29a894c9567fcc90eb",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/TgvidYlPAkiuIiq/download"
+          },
+          {
+            "name": "crudos/importaciones-cuadros-estadisticos/Bolivia - Importaciones por Año y Mes 1992 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/676c4083a4d9f857429cd123d649fc2d9a62537f5f2b959ee53087068345dc89.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:676c4083a4d9f857429cd123d649fc2d9a62537f5f2b959ee53087068345dc89",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/jYn9F8zMaAiAj3C/download"
+          },
+          {
+            "name": "crudos/indicadores-de-comercio-exterior/Bolivia - Índice De Valor Unitario De Exportaciones, Según Productos Tradicionales y No Tradicionales, 1980 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/1b4d20335f0efa3228dcc90e2223c48ac5f866f73a0adabe100149397e142d71.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:1b4d20335f0efa3228dcc90e2223c48ac5f866f73a0adabe100149397e142d71",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/jl2H4wPveRKGo1k/download"
+          },
+          {
+            "name": "crudos/indicadores-derivados/Bolivia - Indice de Terminos de Intercambio, 1981 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/ab70e110865565543042dd55d1121396edc6d7f939a16c4b2897991cb9c2bd18.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:ab70e110865565543042dd55d1121396edc6d7f939a16c4b2897991cb9c2bd18",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/L9cueJrEcSTCZjy/download"
+          },
+          {
+            "name": "crudos/precios-internacionales-cuadros-estadisticos/Precios Internacionales de Principales Productos del Comercio Mundial (Commodities) 1980 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/c43c3aa55f5b1974f298edb5ad639a94e422e4145c0b30224bf72721f9466c24.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:c43c3aa55f5b1974f298edb5ad639a94e422e4145c0b30224bf72721f9466c24",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/leG0IixvaACJ1eX/download"
+          },
+          {
+            "name": "crudos/saldo-comercial-cuadros-estadisticos/Bolivia - Comercio Exterior segun Año y Mes, 1992 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/6ad3d9c625b33a26d023b86517ea3b51f9643eb8ca539d1a6289d1d2f2d79b70.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:6ad3d9c625b33a26d023b86517ea3b51f9643eb8ca539d1a6289d1d2f2d79b70",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/YmNagUYOHcty0fZ/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "comercio_exterior"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "comercio_exterior"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_construccion_vivienda",
+      "path": "data/familias/construccion_vivienda/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 13588627,
+      "hash": "sha256:d8298b3dd52f04f4dc391301372406ce8029740d5d21dc195ffa26e01345211d",
+      "rows": 23897,
+      "series": 339,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/costos-de-contruccion-general/00_Nal_Bolivia_ICC_General_Fase_Componente_Indice_General_Var_mensual_Acumulado_12_meses.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/6b8706aca0bdca39987301a8c9c5cf7309ecd573877419610602e59c8046b722.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:6b8706aca0bdca39987301a8c9c5cf7309ecd573877419610602e59c8046b722",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/youLddsyLKYmUoQ/download"
+          },
+          {
+            "name": "crudos/costos-de-contruccion-no-residencial/00_Nal_Bolivia_ICC_No_Residencial_Fase_Componente_Indice_General_Var_mensual_Acumulado_12_meses.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/a55c647963991ecec5dbe96bff364f26ba575d03ae5c4a53debdbccad553a624.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:a55c647963991ecec5dbe96bff364f26ba575d03ae5c4a53debdbccad553a624",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/ded0kWPfRabUrbq/download"
+          },
+          {
+            "name": "crudos/costos-de-contruccion-residencial/00_Nal_Bolivia_ICC_Residencial_Fase_Componente_Indice_General_Var_mensual_Acumulado_12_meses.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/e9bfc3ebe910e3cea5b5e8ab7665bb1a3cc7ba479bff52501b2c93e622856d35.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:e9bfc3ebe910e3cea5b5e8ab7665bb1a3cc7ba479bff52501b2c93e622856d35",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/GTVHxXcPO6SqPl5/download"
+          },
+          {
+            "name": "crudos/costos-de-contruccion/01_Costo_de_la_construcción_Chuquisaca.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/2ddfd410e4b39e673a30830ab3ac921c19d42c5479d1b8f21ea70cafddefaf70.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:2ddfd410e4b39e673a30830ab3ac921c19d42c5479d1b8f21ea70cafddefaf70",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/WjhfWig32U8rTfi/download"
+          },
+          {
+            "name": "crudos/materiales-de-contruccion-general/01_IPMC_Nal_Bolivia_Indicegeneral_Var_Mensual_12_Meses_Acumulado.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/0a7dca22be3398814fabc0d7340b4070caf0708a328eced591a7b535849d8e3e.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:0a7dca22be3398814fabc0d7340b4070caf0708a328eced591a7b535849d8e3e",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/AqQUa9H344926zj/download"
+          },
+          {
+            "name": "crudos/permisos-de-construccion-cuadros-estadisticos/1. Bolivia - Superficie registrada en Permisos de Construcción desagregada por Tipo de Trámite según año y mes, 2008 - 2026.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/62dfdc4ff0c85f146a409b8ba167ecb770ec51cdce5f10da5caac7b78461e6fd.xls",
+            "format": "xls",
+            "hash": "sha256:62dfdc4ff0c85f146a409b8ba167ecb770ec51cdce5f10da5caac7b78461e6fd",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/Ys6tEPQpLWYR4ba/download"
+          },
+          {
+            "name": "crudos/produccion-venta-y-consumo-de-cemento-cuadros-estadisticos/1. Bolivia - Produccion de Cemento por Departamento segun Año y Mes 1991 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/c3dfe75864ab5cef20ad3d44fe8e34a6ddfa108cbe0ecc8e9af42b2ab4c8f6cf.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:c3dfe75864ab5cef20ad3d44fe8e34a6ddfa108cbe0ecc8e9af42b2ab4c8f6cf",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/KO5oEVNveSsP3Qm/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "construccion_vivienda"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "construccion_vivienda"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_cuentas_nacionales_pib",
+      "path": "data/familias/cuentas_nacionales_pib/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 1266017,
+      "hash": "sha256:424fa64902e1ed6a2e7b793bf602c99ba336a4582859d15439c318fe6b52a5bf",
+      "rows": 2578,
+      "series": 405,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/cuadro-de-cuentas-economicas-integradas/CEC 2014.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/54d73674b0a9812323725f0afa7eb58e3fa2ad5c06286ee356057f24189220d5.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:54d73674b0a9812323725f0afa7eb58e3fa2ad5c06286ee356057f24189220d5",
+            "description": "Original: https://www.ine.gob.bo/index.php/descarga/306/cuentas-economicas-integradas/44536/cuadro-economico-de-conjunto-2014.xlsx"
+          },
+          {
+            "name": "crudos/cuentas-consolidadas-de-la-nacion/0101.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/5afb7f5a19fb69328fdb3d11b2f613d151261b2a97d4568f58123b3c6fb95842.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:5afb7f5a19fb69328fdb3d11b2f613d151261b2a97d4568f58123b3c6fb95842",
+            "description": "Original: https://www.ine.gob.bo/index.php/descarga/516/cuentas-consolidadas/46411/bolivia-cuenta-del-producto-y-gasto-interno-bruto-segun-componente-1998-2016.xlsx"
+          },
+          {
+            "name": "crudos/indice-global-de-actividad-economica-igae/01.01.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/bfa003483c72044eecc92d20ffd9cc548e358e5a587c3dd4d4981ed36e0941ad.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:bfa003483c72044eecc92d20ffd9cc548e358e5a587c3dd4d4981ed36e0941ad",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/lhzNu4ISQEuXS1M/download"
+          },
+          {
+            "name": "crudos/oferta-final-y-demanda-final/03.01.01.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/88b5a16eb7dd87ed4238d3eb7c076dfcd7bd1595f309f440452d39abeacde7b7.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:88b5a16eb7dd87ed4238d3eb7c076dfcd7bd1595f309f440452d39abeacde7b7",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/Ei5NQkw6YJdR3cF/download"
+          },
+          {
+            "name": "crudos/oferta-total-y-demanda-total/04.01.01.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/fbd8d14f7c785b0b09cde5f233d7fab5470e8f2f96a2b1991066ac572652d089.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:fbd8d14f7c785b0b09cde5f233d7fab5470e8f2f96a2b1991066ac572652d089",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/Phx2rtsowB2yPTe/download"
+          },
+          {
+            "name": "crudos/producto-interno-bruto-departamental/010101.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/bb9ae5570780003f604a4419f0d61940506cdbd170306cc19f03ab93fa21b423.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:bb9ae5570780003f604a4419f0d61940506cdbd170306cc19f03ab93fa21b423",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/hHU8psn75hWR8fV/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "cuentas_nacionales_pib"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "cuentas_nacionales_pib"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_demografia_salud_educacion",
+      "path": "data/familias/demografia_salud_educacion/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 3092086,
+      "hash": "sha256:160a55887420ef7bf7bb890f509431297f656c48e090736e05e02dd296c1b210",
+      "rows": 6961,
+      "series": 526,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/censos-y-proyecciones-de-poblacion-sociales/PC2010100.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/33a9ff6c910a34e90d8e706ef32342766f55af7ad0f7f595f3f4d2309ffa3f6c.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:33a9ff6c910a34e90d8e706ef32342766f55af7ad0f7f595f3f4d2309ffa3f6c",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/4HGAf9gp5E6k68z/download"
+          },
+          {
+            "name": "crudos/educacion-regular/3020201.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/8dc5e4c62824b7c3b4bd6ac6f0da0c9934cafbb91a156e867b6929857e17fcd8.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:8dc5e4c62824b7c3b4bd6ac6f0da0c9934cafbb91a156e867b6929857e17fcd8",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/RYXY5KqRMX5ubmu/download"
+          },
+          {
+            "name": "crudos/encuesta-de-demografia-y-salud/3010301.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/433d8301c955bd9197855738f1f265fc5195d468357effe6def0d97cb5c68d3d.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:433d8301c955bd9197855738f1f265fc5195d468357effe6def0d97cb5c68d3d",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/xo0uyg6RwvcnTBJ/download"
+          },
+          {
+            "name": "crudos/encuesta-de-hogares-educacion/3020104.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/62ee31fcef9711d60fc2c67014bf8021e1de9b0de0c47417e95c0d8ae9b0ea67.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:62ee31fcef9711d60fc2c67014bf8021e1de9b0de0c47417e95c0d8ae9b0ea67",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/7glyCeGM8VOs2i7/download"
+          },
+          {
+            "name": "crudos/encuesta-de-hogares-seguridad-social/3050301.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/d056c4460584e611afc4a5bf26dfc9aa31e941e7f4625b96ba1306842d3d72a8.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:d056c4460584e611afc4a5bf26dfc9aa31e941e7f4625b96ba1306842d3d72a8",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/MvEVt0xd2pfoJue/download"
+          },
+          {
+            "name": "crudos/encuestas-de-hogares-salud/3010201.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/165f15b8fb5e4b11bdacafa6f946f79fc223c471d6433df9954a01baffc01bc2.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:165f15b8fb5e4b11bdacafa6f946f79fc223c471d6433df9954a01baffc01bc2",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/3M0gcwHSk0X7cfd/download"
+          },
+          {
+            "name": "crudos/registros-administrativos-salud/3010101.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/966993d935406c298b664c6781810cab8aa68fb5f346df7b3210bc7cdc697dc9.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:966993d935406c298b664c6781810cab8aa68fb5f346df7b3210bc7cdc697dc9",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/KIXBafmyFJta8Wv/download"
+          },
+          {
+            "name": "crudos/registros-administrativos-seguridad-social/3050201.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/6d752583514300a0f6af9b49200153a2a2e3586a77976bcd6e53e6a1b7706e2f.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:6d752583514300a0f6af9b49200153a2a2e3586a77976bcd6e53e6a1b7706e2f",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/xASD5rBC0WW1GFV/download"
+          },
+          {
+            "name": "crudos/registros-administrativos-sociales/3090101.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/10129074ff3b901546761fd84195dd5542c388cf8e43730f5892a1476c2cc0d6.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:10129074ff3b901546761fd84195dd5542c388cf8e43730f5892a1476c2cc0d6",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/O3dIChXeEIUBKsw/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "demografia_salud_educacion"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "demografia_salud_educacion"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_empleo_remuneraciones",
+      "path": "data/familias/empleo_remuneraciones/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 38423457,
+      "hash": "sha256:a32301eed04e7e86ec2b6fc5e6ebd5b9e7af5ce1f7d6ce3af7708efeeac41c9c",
+      "rows": 68077,
+      "series": 1011,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/bolivia-4/3.05.02.08.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/44ae39dde0d06b045195315155d2993d60b9549468fbc46ee2de941864f46f8e.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:44ae39dde0d06b045195315155d2993d60b9549468fbc46ee2de941864f46f8e",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/4hn7geW9raWc65M/download"
+          },
+          {
+            "name": "crudos/bolivia-7/3.05.02.02.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/ce797750a2e8658152cc22998fccbdfebe0046d788c78676c1e76dfe10a70e51.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:ce797750a2e8658152cc22998fccbdfebe0046d788c78676c1e76dfe10a70e51",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/Ksky8JKg5yQguTQ/download"
+          },
+          {
+            "name": "crudos/bolivia-area-rural-poblacion-por-mes-segun-condicion-de-actividad-y-sexo/3.05.01.03.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/831c3dd541527425706211257ef9b8d5568d6e0194cad1e87b49e57c2e621f2f.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:831c3dd541527425706211257ef9b8d5568d6e0194cad1e87b49e57c2e621f2f",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/hgTfE6Ua2v6pFZQ/download"
+          },
+          {
+            "name": "crudos/bolivia-area-rural-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo/3.05.01.09.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/199fa0e775a1d7dd456edeb3deb369e026d8f7cdff97bd08f3ae0cf40a78d3df.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:199fa0e775a1d7dd456edeb3deb369e026d8f7cdff97bd08f3ae0cf40a78d3df",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/GmJmH75fcupS3cL/download"
+          },
+          {
+            "name": "crudos/bolivia-area-rural-principales-indicadores-de-empleo-por-mes-segun-sexo/3.05.01.06.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/a144bf313d12ce3136ecd9f5abace67012d4f79f543aca08e1613409dbdf59a3.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:a144bf313d12ce3136ecd9f5abace67012d4f79f543aca08e1613409dbdf59a3",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/D5nEKnskfQDIvps/download"
+          },
+          {
+            "name": "crudos/bolivia-area-rural-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.01.12.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/8890a5c1d63697caa8d87d79de3c3f64fe8046ea13efb22eb971ab19bf47bd5a.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:8890a5c1d63697caa8d87d79de3c3f64fe8046ea13efb22eb971ab19bf47bd5a",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/E5Mah6Xqb92ZFRB/download"
+          },
+          {
+            "name": "crudos/bolivia-area-urbana-poblacion-por-mes-segun-condicion-de-actividad-y-sexo/3.05.01.02.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/6029d3668018083beb5f3946fb0d7a49b25dca02eed5b06fb4f161b48b95c351.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:6029d3668018083beb5f3946fb0d7a49b25dca02eed5b06fb4f161b48b95c351",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/ogXh3nVAULLpj6X/download"
+          },
+          {
+            "name": "crudos/bolivia-area-urbana-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo/3.05.01.08.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/2cade5c0066568254b96b519bf43b62f744675f10b94ec6574414afaa916ddea.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:2cade5c0066568254b96b519bf43b62f744675f10b94ec6574414afaa916ddea",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/wgTtlXIXzFr9l5y/download"
+          },
+          {
+            "name": "crudos/bolivia-area-urbana-principales-indicadores-de-empleo-por-mes-segun-grupo-de-departamentos/3.05.04.04.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/6335fd13fd17463d8d74b2fa9b426508431df4c35e1417d6a88b63a57d93a66e.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:6335fd13fd17463d8d74b2fa9b426508431df4c35e1417d6a88b63a57d93a66e",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/R0O3amCVdLxEhwl/download"
+          },
+          {
+            "name": "crudos/bolivia-area-urbana-principales-indicadores-de-empleo-por-mes-segun-sexo/3.05.01.05.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/28b13d84462d869817e4e28ff74b6b4d5495553eddb8f836922107ca407fdd3d.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:28b13d84462d869817e4e28ff74b6b4d5495553eddb8f836922107ca407fdd3d",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/gYrqPEzraaEDirg/download"
+          },
+          {
+            "name": "crudos/bolivia-area-urbana-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.01.11.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/9a7d8c0096224f2e7d56914f11ac71856b9745acb0dcd4207a9bc94de7074dee.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:9a7d8c0096224f2e7d56914f11ac71856b9745acb0dcd4207a9bc94de7074dee",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/PKrWH5Qphd8OlFR/download"
+          },
+          {
+            "name": "crudos/bolivia-area-urbana-tasa-de-desocupacion-desestacionalizada/3.05.01.13.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/1da96f2f4d7ca65d0bef9e98967dd11d1bc3c7bdba20a0e2ab513a62477e8e59.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:1da96f2f4d7ca65d0bef9e98967dd11d1bc3c7bdba20a0e2ab513a62477e8e59",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/5TvMscznkP1SxvQ/download"
+          },
+          {
+            "name": "crudos/bolivia-poblacion-por-mes-segun-condicion-de-actividad-y-sexo/3.05.01.01.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/984216a67ec3ff0558f6e25ca0c96bbd4d27623e04a6dcdd637b11a8da9293a5.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:984216a67ec3ff0558f6e25ca0c96bbd4d27623e04a6dcdd637b11a8da9293a5",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/t1BXNMXqRC8AY41/download"
+          },
+          {
+            "name": "crudos/bolivia-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo-2015-2019-p/3.05.01.07.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/6efdf05c0b831af58588c9dba588cc271dd69e0d7d46ae4e49a78c4b8b467546.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:6efdf05c0b831af58588c9dba588cc271dd69e0d7d46ae4e49a78c4b8b467546",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/TtxZNbReTQv6mWA/download"
+          },
+          {
+            "name": "crudos/bolivia-principales-indicadores-de-empleo-por-mes-segun-grupo-de-departamentos/3.05.04.03.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/eafd9104550240bd808c0e0f77cd7e53a9c36c31ee69c2d43039d43bfee40022.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:eafd9104550240bd808c0e0f77cd7e53a9c36c31ee69c2d43039d43bfee40022",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/5Ynsp1FNH73vaKv/download"
+          },
+          {
+            "name": "crudos/bolivia-principales-indicadores-de-empleo-por-mes-segun-sexo/3.05.01.04.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/a6965afe0bbc11be7009c0dfa9af33e86ae020b1a0260d8eedb7742871111f64.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:a6965afe0bbc11be7009c0dfa9af33e86ae020b1a0260d8eedb7742871111f64",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/MUm3nJ7CcBGERPz/download"
+          },
+          {
+            "name": "crudos/bolivia-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.01.10.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/4d906f3a6ab0ff5fde9e8f89b97a34fc950a33390ceef1eefb8e41ba946394ef.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:4d906f3a6ab0ff5fde9e8f89b97a34fc950a33390ceef1eefb8e41ba946394ef",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/5F7TvwjVgzCVn0h/download"
+          },
+          {
+            "name": "crudos/cochabamba-3/3.05.04.26.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/5cb56e26d8a2c2812caff7ce14a8cd36d0c56501f68757713de19fe5cb088485.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:5cb56e26d8a2c2812caff7ce14a8cd36d0c56501f68757713de19fe5cb088485",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/VSD0IbIzUjAsY7M/download"
+          },
+          {
+            "name": "crudos/cochabamba-area-urbana-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo/3.05.04.10.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/ed68353a097127e4a846e4e6f4450a4205290a551290188aab2170c659f38bf2.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:ed68353a097127e4a846e4e6f4450a4205290a551290188aab2170c659f38bf2",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/enQ8h1wlbbYLXQq/download"
+          },
+          {
+            "name": "crudos/cochabamba-area-urbana-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.04.18.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/cac76c67a1befb6cdeac66b237f1aaa7e4f74f82103c61d47f0fe659db91fa63.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:cac76c67a1befb6cdeac66b237f1aaa7e4f74f82103c61d47f0fe659db91fa63",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/9hIqWSdWe4sYx77/download"
+          },
+          {
+            "name": "crudos/cochabamba-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.04.14.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/c78a357d609a3853ddb42a3dfc596b498e53bd628a341fd15ed86e584c76a448.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:c78a357d609a3853ddb42a3dfc596b498e53bd628a341fd15ed86e584c76a448",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/13OkNi9obxBVIKm/download"
+          },
+          {
+            "name": "crudos/cuadros-estadisticos-privado/1. Bolivia - Índice de Salario Medio Nominal del Sector Privado según Actividad Económica, 2018-2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/6ea979ed0e8af42e9b070cb4713aae4e887cc2165cadbfd5a432e83f57a832e7.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:6ea979ed0e8af42e9b070cb4713aae4e887cc2165cadbfd5a432e83f57a832e7",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/SC94lVvDFQug0T1/download"
+          },
+          {
+            "name": "crudos/cuadros-estadisticos-publico/1. Bolivia - Índice de Salario Medio Nominal del Sector Público según Grupo Institucional, 2017-2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/0bf2083a8943086a9da7384f5f65fa30ef5f75244d07463ac09fb91f9be1ec02.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:0bf2083a8943086a9da7384f5f65fa30ef5f75244d07463ac09fb91f9be1ec02",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/U8Vf7xb8YTktY8Q/download"
+          },
+          {
+            "name": "crudos/encuesta-de-hogares/3040101.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/8ce48d673ab0b8094e4de28f7d22b3a0fd7ee3c64e30a6935141b71572ec1c63.xls",
+            "format": "xls",
+            "hash": "sha256:8ce48d673ab0b8094e4de28f7d22b3a0fd7ee3c64e30a6935141b71572ec1c63",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/9nY0sTnKJK42cDM/download"
+          },
+          {
+            "name": "crudos/enna-cuadros-estadisticos/3.08.01.01.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/1a8c627fde248c5a4edc2722c5633e2d450410d310811ec6888983c18845cb67.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:1a8c627fde248c5a4edc2722c5633e2d450410d310811ec6888983c18845cb67",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/VJUP1fboEZKYPyp/download"
+          },
+          {
+            "name": "crudos/la-paz-3/3.05.04.25.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/8e68f98e85a4817495096c3daca5c4824e52a78500640198a7afd177d114c4fb.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:8e68f98e85a4817495096c3daca5c4824e52a78500640198a7afd177d114c4fb",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/cCeBVkNI3g7wlTN/download"
+          },
+          {
+            "name": "crudos/la-paz-area-urbana-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo/3.05.04.09.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/90665a21efb16cb55c4dc1caed94c76653372a0ff7183125f1a21191e3c436fe.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:90665a21efb16cb55c4dc1caed94c76653372a0ff7183125f1a21191e3c436fe",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/gh3xaRyt4wbIMdw/download"
+          },
+          {
+            "name": "crudos/la-paz-area-urbana-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.04.17.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/261a843e259e22aefc3c91a44a75e241b3a80585decbcfe2e5f50566fb0a754d.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:261a843e259e22aefc3c91a44a75e241b3a80585decbcfe2e5f50566fb0a754d",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/uCWkDKixEkKSVgy/download"
+          },
+          {
+            "name": "crudos/la-paz-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.04.13.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/f32ca2291336729b889e5dc1187c2ba8d5922c5442fbf322c687433e6aeb5b82.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:f32ca2291336729b889e5dc1187c2ba8d5922c5442fbf322c687433e6aeb5b82",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/mBLZ88X8Rg5Vu8Y/download"
+          },
+          {
+            "name": "crudos/otros-departamentos-area-urbana-poblacion-por-trimestre-segun-condicion-de-actividad-y-sexo/3.05.04.12.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/97d7e6ac228d6c0a15ee95c7903b9ed7008e3c182df742aab1ac996573430207.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:97d7e6ac228d6c0a15ee95c7903b9ed7008e3c182df742aab1ac996573430207",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/GjOKiuP4o9sJmbS/download"
+          },
+          {
+            "name": "crudos/otros-departamentos-area-urbana-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.04.20.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/d786631ed16ea27353217b02fe3bbad7268aa53461ae366ee8467b170cccd26f.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:d786631ed16ea27353217b02fe3bbad7268aa53461ae366ee8467b170cccd26f",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/GuJEWLvhuVeYgIB/download"
+          },
+          {
+            "name": "crudos/otros-departamentos-principales-indicadores-de-empleo-por-trimestre-segun-sexo/3.05.04.16.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/eac4070daeb346b97321c73310011a8c9a6660d31c6dc936f9f999e39f751a5e.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:eac4070daeb346b97321c73310011a8c9a6660d31c6dc936f9f999e39f751a5e",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/ybZJ8wf1N1eoMaC/download"
+          },
+          {
+            "name": "crudos/resto-de-bolivia-3/3.05.04.28.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/dec5bac82438c253d769d517043e421c984d77b8f84de85bad6a17747dd7f4c0.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:dec5bac82438c253d769d517043e421c984d77b8f84de85bad6a17747dd7f4c0",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/5wTNfffl0NDWmbX/download"
+          },
+          {
+            "name": "crudos/salario-minimo-nacional-cuadros-estadisticos/BOLIVIA - SALARIO MÍNIMO NACIONAL, 1991 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/3976c16f5537b450ebb855d550dd72538dca7723af589365550283233be621ec.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:3976c16f5537b450ebb855d550dd72538dca7723af589365550283233be621ec",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/kwlMSanGQMEGLfx/download"
+          },
+          {
+            "name": "crudos/salarios-renumeraciones-y-empleo-de-los-asalariados-en-el-sector-privado-cuadros-estadisticos/Bolivia - Indice de Empleo del Sector Privado por Grupo Ocupacional, 1996 - 2023.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/27dfc26e5e6f2c13611ef9654a443bb781204a5296056c81f8cecbeef0838e3d.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:27dfc26e5e6f2c13611ef9654a443bb781204a5296056c81f8cecbeef0838e3d",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/PtZ5soLC1otiWYv/download"
+          },
+          {
+            "name": "crudos/salarios-renumeraciones-y-empleo-sector-publico-cuadros-estadisticos/Bolivia - Indice de Empleo del Sector Publico por Grupo Ocupacional, 1996 - 2023.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/9240146b2e41adde7304011b10c1280a9caea25a25bf819011f79bb54092f788.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:9240146b2e41adde7304011b10c1280a9caea25a25bf819011f79bb54092f788",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/FNFRZQ1UWjKGoaM/download"
+          },
+          {
+            "name": "crudos/santa-cruz-3/3.05.04.27.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/f75c0cd2c885c2c84b150ecca4da5e785077eef15aecc3edc879c73362bd4d96.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:f75c0cd2c885c2c84b150ecca4da5e785077eef15aecc3edc879c73362bd4d96",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/oH5NtowpOL4sPAI/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "empleo_remuneraciones"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "empleo_remuneraciones"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_encuestas_sociales",
+      "path": "data/familias/encuestas_sociales/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 2170740,
+      "hash": "sha256:f2d71055d3933fb1ae9bfed30235687c2e37ed617d2f00c282a6076baaa44fcd",
+      "rows": 4050,
+      "series": 1069,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/encuesta-de-hogares-seguridad/3080217.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/d7aa895293d9215e2636c1ac15201b50cdb92d221b10c0e48b11a94d12413c61.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:d7aa895293d9215e2636c1ac15201b50cdb92d221b10c0e48b11a94d12413c61",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/vlYak1cuyFv2H8J/download"
+          },
+          {
+            "name": "crudos/encuesta-de-hogares-tics/3020401.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/adb9c41c6ae31b7ed1473f4829c7e209c6e6e1bbbf18e6c69d87c072fd79aa75.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:adb9c41c6ae31b7ed1473f4829c7e209c6e6e1bbbf18e6c69d87c072fd79aa75",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/XcwdNXsCJfVkr3C/download"
+          },
+          {
+            "name": "crudos/encuesta-violencia-mujeres/3080102.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/c902c7eea6c744750a8f448fefadf64cccf08673b55db4925fb953aff052ecee.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:c902c7eea6c744750a8f448fefadf64cccf08673b55db4925fb953aff052ecee",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/p1IcC1xMRC7bydA/download"
+          },
+          {
+            "name": "crudos/encuestas-de-hogares-sociales/3030301.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/692273fe01c05af718d396b7a0874207823b7edbdc699052890218945b375d32.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:692273fe01c05af718d396b7a0874207823b7edbdc699052890218945b375d32",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/68yjStOmfpg7Mpr/download"
+          },
+          {
+            "name": "crudos/encuestas-de-hogares-vivienda/3030101.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/c30bdb0394ff61311321faf4ab47a8b9ba31eaabdafff4e59a9bb1eb319f375e.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:c30bdb0394ff61311321faf4ab47a8b9ba31eaabdafff4e59a9bb1eb319f375e",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/zx19H6zT6yv0Gqq/download"
+          },
+          {
+            "name": "crudos/encuestas-de-hogares/3060105.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/76352fbd26b53615da89e41b7d67feb8af4f681c4155b0698f21f6d9d0415982.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:76352fbd26b53615da89e41b7d67feb8af4f681c4155b0698f21f6d9d0415982",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/9fxl3w1m1sM6hFm/download"
+          },
+          {
+            "name": "crudos/estadisticas-derivadas/3060301.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/2b9f709ac279b6027aea9ed3cbd35c90a5353d04653481940208c5ddd7f93b3d.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:2b9f709ac279b6027aea9ed3cbd35c90a5353d04653481940208c5ddd7f93b3d",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/28pMxdt6Wh5mXjD/download"
+          },
+          {
+            "name": "crudos/participacion-politica-registro-administrativos/3080601.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/42dad3f6de8015caef87aad8f5d3c21dde85a65e895b0b0dfe5f92482959620e.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:42dad3f6de8015caef87aad8f5d3c21dde85a65e895b0b0dfe5f92482959620e",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/8pCpYgtfP3QWNH7/download"
+          },
+          {
+            "name": "crudos/registros-administrativos-seguridad/3080201.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/9df8adb3c2549b94c3007d8a5b2e659dee5d584f592a02499e9da97dedf114c1.xls",
+            "format": "xls",
+            "hash": "sha256:9df8adb3c2549b94c3007d8a5b2e659dee5d584f592a02499e9da97dedf114c1",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/Bd3dbz8ajVJCXeP/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "encuestas_sociales"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "encuestas_sociales"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_hidrocarburos_mineria",
+      "path": "data/familias/hidrocarburos_mineria/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 5205475,
+      "hash": "sha256:e74e1a9216692d9dc7834b70afb7235c5fb3dfd651f62a6c0c5fd365b30163cb",
+      "rows": 10255,
+      "series": 116,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/cuadros-estadisticos-h/1. Bolivia - Índice de volumen de producción bruta de gas natural y de hidrocarburos liquidos, según mes 2017 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/744fa5a43176d1a68aa6d2e24381f6cd7fb5d3739a194491b9aad0811f075342.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:744fa5a43176d1a68aa6d2e24381f6cd7fb5d3739a194491b9aad0811f075342",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/GSC1ivm7XLZbB49/download"
+          },
+          {
+            "name": "crudos/cuadros-estadisticos-m/1. Bolivia - Índice de volumen de producción de minerales por tipo de mineral según mes, 2017 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/2328df5b54a86d8b398eec8dd6646f4a2ff0d8ba3a3d0ddb7acb73e77d00c459.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:2328df5b54a86d8b398eec8dd6646f4a2ff0d8ba3a3d0ddb7acb73e77d00c459",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/CGD6VkxgCFy7eAC/download"
+          },
+          {
+            "name": "crudos/cuadros-estadisticos-s/1. Bolivia_Índice de comercialización de gas natural en el mercado interno, 2017 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/3a63554960d9e0235d9e888075623e2984f7da18a21080188c42319229fd3257.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:3a63554960d9e0235d9e888075623e2984f7da18a21080188c42319229fd3257",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/pMYSzxa2CNuMHh8/download"
+          },
+          {
+            "name": "crudos/hidrocarburo-cuadros-estadisticos/1. Bolivia - Produccion de Petroleo y Gas Natural segun Año y Mes 1990 - 2025.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/8c521c83c18c71d3465f55fd09eb2d63f5955388d37c5758322d621823ac8c9e.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:8c521c83c18c71d3465f55fd09eb2d63f5955388d37c5758322d621823ac8c9e",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/Zc56MHV1Zrt0fJY/download"
+          },
+          {
+            "name": "crudos/mineria-cuadros-estadisticos/1. Bolivia - Produccion Nacional de Minerales por Tipo de Mineral segun Año y Mes 1990 - 2025.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/7d6ea1727c53f808e0aedd45bf16b789e8e1264474e98976598b3be64575b508.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:7d6ea1727c53f808e0aedd45bf16b789e8e1264474e98976598b3be64575b508",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/WmOchqUHbrnvf6I/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "hidrocarburos_mineria"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "hidrocarburos_mineria"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_industria_manufacturera",
+      "path": "data/familias/industria_manufacturera/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 558547,
+      "hash": "sha256:834692f5f4cb130a4545ead070884491ee757fb43e6567e519c3fb59f8f85180",
+      "rows": 923,
+      "series": 51,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/cuadros-estadisticos-i/1. Bolivia - Índice de volumen de producción de la industria manufacturera según trimestre, 2017 - 2026.XLSX",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/cb92056a3ce6b60f108f8f46ccf1cb0c82c6e4f9a7e7559454316b0cfa8bd4a9.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:cb92056a3ce6b60f108f8f46ccf1cb0c82c6e4f9a7e7559454316b0cfa8bd4a9",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/POWVT4ZqvMZUIBl/download"
+          },
+          {
+            "name": "crudos/estadisticas-coyunturales-cuadros-estadisticos/Bolivia - Indice de Volumen de Ventas de la Industria Manufacturera, 1990 - 2019.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/de111f793a342256e4782b379b4e10c7ac640ee06723ead2926b9392864c9d95.xls",
+            "format": "xls",
+            "hash": "sha256:de111f793a342256e4782b379b4e10c7ac640ee06723ead2926b9392864c9d95",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/mz7t2mfF0UVQcGu/download"
+          },
+          {
+            "name": "crudos/estadisticas-estructurales-cuadros-estadisticos/BOLIVIA - CONSUMO INTERMEDIO_2010, 2012, 2017.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/7f7e10abdee59ff2aba98df90480507f0d7f2fae1f2c5f1adfaf35d4b6e384a2.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:7f7e10abdee59ff2aba98df90480507f0d7f2fae1f2c5f1adfaf35d4b6e384a2",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/oSZt0IernpqNZd7/download"
+          },
+          {
+            "name": "crudos/mypes-cuadros-estadisticos/Bolivia_Número de micro y pequeñas Unidades Económicas, según actividad económica, 2007, 2010 y 2018.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/a551de71c109cbb22d8837702c8ba809b65e06c9a494f1889229ede98ff25ce7.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:a551de71c109cbb22d8837702c8ba809b65e06c9a494f1889229ede98ff25ce7",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/NrN6Lx0aznnvukl/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "industria_manufacturera"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "industria_manufacturera"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_matrices_insumo_producto",
+      "path": "data/familias/matrices_insumo_producto/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 1094179,
+      "hash": "sha256:ffb07c3b0c07fe68633ac0c3c3f06d1e8d5668f772ab0cad97519ca48d6ec2c8",
+      "rows": 2089,
+      "series": 2089,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/matrices-de-formacion-bruta-de-capital-fijo/FBKF 1988.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/0c185d889a66494801b41b64a216c530c0d07c4c6ee923fc18eb7634273bfa2c.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:0c185d889a66494801b41b64a216c530c0d07c4c6ee923fc18eb7634273bfa2c",
+            "description": "Original: https://www.ine.gob.bo/index.php/descarga/309/matrices-de-formacion-bruta-de-capital-fijo/39691/matriz-formacion-bruta-de-capital-fijo-1988.xlsx"
+          },
+          {
+            "name": "crudos/matrices-de-insumo-producto/MATRIZ DE INSUMO PRODUCTO (EN MILES DE BOLIVIANOS DE 1990)(2014).xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/7dce9db03991ed94020b16e309fd6b07035ac8f14e84c4903571a2064e62a920.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:7dce9db03991ed94020b16e309fd6b07035ac8f14e84c4903571a2064e62a920",
+            "description": "Original: https://www.ine.gob.bo/index.php/descarga/405/matrices-de-insumo-producto-constante/44573/matriz-de-insumo-producto-en-miles-de-bolivianos-de-19902014.xlsx"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "matrices_insumo_producto"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "matrices_insumo_producto"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_medio_ambiente_clima",
+      "path": "data/familias/medio_ambiente_clima/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 6090732,
+      "hash": "sha256:e38778e9451f3cf1ae2ef197d51789db2854fd1a29ec78ea7f7fbc4fdfdbee1b",
+      "rows": 13765,
+      "series": 1271,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/clima-y-atmosfera/BOLIVIA - TEMPERATURA MEDIA POR CIUDADES, SEGÚN AÑO Y MES, 1990 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/e173394922d6d2e1c244a0f72fa2c281dcd10bae717ae6b2d5d3744f4fe7bcbb.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:e173394922d6d2e1c244a0f72fa2c281dcd10bae717ae6b2d5d3744f4fe7bcbb",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/VGXL4vgllkzp7a3/download"
+          },
+          {
+            "name": "crudos/eventos-adversos-de-origen-natural-cuadros-estadisticos/BOLIVIA EVENTOS ADVERSOS DE ORIGEN NATURAL SEGÚN CATEGORÍA POR DEPARTAMENTO, 2024 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/2f7c29b33b4a09f46335286e1f5ced314bd567d9be6f3803077d31e41c1d2bfd.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:2f7c29b33b4a09f46335286e1f5ced314bd567d9be6f3803077d31e41c1d2bfd",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/DIPxosrghxlFgn9/download"
+          },
+          {
+            "name": "crudos/recursos-forestales-cuadros-estadisticos/Bolivia - No Maderables extraídos 2006 - 2024.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/a7c5e5129af7f296eced6a143b91801ebd7a2f2213e3aabbe4585eaed385e981.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:a7c5e5129af7f296eced6a143b91801ebd7a2f2213e3aabbe4585eaed385e981",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/zfsjOe4rg6hIJLc/download"
+          },
+          {
+            "name": "crudos/recursos-hidricos-cuadros-estadisticos/BOLIVIA PROMEDIO DE CAUDALES, POR PUNTO DE CONTROL Y RÍO 1998 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/c1d8de6aa13e1013809ecd94bd8d3743fd981186d3526b5b513f3f207d98579b.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:c1d8de6aa13e1013809ecd94bd8d3743fd981186d3526b5b513f3f207d98579b",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/1yQcqunPWrnLls9/download"
+          },
+          {
+            "name": "crudos/registros-ambientales-cuadros-estadisticos/1. Bolivia - Estudios de Impacto Ambiental, según Departamento 2006 - 2024.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/fe67877566497f7020608b036dcb5b722a471b79a92de5a34a21ec254f8be6fd.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:fe67877566497f7020608b036dcb5b722a471b79a92de5a34a21ec254f8be6fd",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/bEbSzVb5I2doO0q/download"
+          },
+          {
+            "name": "crudos/residuos-solidos-cuadros-estadisticos/BOLIVIA - RECOLECCIÓN DE RESIDUOS SÓLIDOS POR CIUDADES, SEGÚN AÑO Y MES, 2005 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/f19aedcf4f6d108c32418a853fc134320ebb35b4e21ed1533c84266e1bd9e593.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:f19aedcf4f6d108c32418a853fc134320ebb35b4e21ed1533c84266e1bd9e593",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/g5rkdQURLhKl37f/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "medio_ambiente_clima"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "medio_ambiente_clima"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_precios_ipc",
+      "path": "data/familias/precios_ipc/datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1070351,
+      "hash": "sha256:fed45315470df46ff8b00f747297ae89f469d133ac4edfea1f74c2219b597dec",
+      "rows": 335644,
+      "series": 6225,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/ciudades-2/PRECIOSPROMEDIO91.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/5d97e429d898b6ae69d7b075350a9bdce6739569991c85171b7e4215198dafb7.xls",
+            "format": "xls",
+            "hash": "sha256:5d97e429d898b6ae69d7b075350a9bdce6739569991c85171b7e4215198dafb7",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/uD9Zjy5qac68Ggx/download"
+          },
+          {
+            "name": "crudos/ciudades-y-conurbaciones/Ciu-2026_10_1_Precios_Promedio.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/6dc327998e7ba4751dfb79a55472a989f8336c48b8f9d3de73f1d0ba65cb3965.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:6dc327998e7ba4751dfb79a55472a989f8336c48b8f9d3de73f1d0ba65cb3965",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/s1zCUfAYKKYRIXF/download"
+          },
+          {
+            "name": "crudos/ciudades/PRECIOSPROMEDIO.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/3dfb58bc135f315a77e8e41df18cfb47fa5677c23a5085a3b767f88126ab5d7a.xls",
+            "format": "xls",
+            "hash": "sha256:3dfb58bc135f315a77e8e41df18cfb47fa5677c23a5085a3b767f88126ab5d7a",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/Jg1shpJgrhLIACe/download"
+          },
+          {
+            "name": "crudos/cuadros-estadisticos-ipm/IPM-2026_10_1_Bolivia_Indice_General_Var_Mensual_12_Meses_Acumulado.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/0512035e2434f941a2cdd3184a909404459e21f0b0ae70040a4eb4bd8b7452f4.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:0512035e2434f941a2cdd3184a909404459e21f0b0ae70040a4eb4bd8b7452f4",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/Ibab4gVND48S1NR/download"
+          },
+          {
+            "name": "crudos/cuadros-estadisticos-ipp/IPP-2026_09_1_Bolivia_Indice_General_Var_Mensual_12_Meses_Acumulado.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/472b3d7d83ae4b9a7c0826b30a21e8ed2f670deb736c7ad16fc1ec28974e0052.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:472b3d7d83ae4b9a7c0826b30a21e8ed2f670deb736c7ad16fc1ec28974e0052",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/XpQCVPwxwembp56/download"
+          },
+          {
+            "name": "crudos/nacional-2/INDGRAL-VAR%.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/632e30748324f8518054b27e8efca71737f6629c547cd41b2374cd33a36a94cf.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:632e30748324f8518054b27e8efca71737f6629c547cd41b2374cd33a36a94cf",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/kVGgyqtobYRsZwv/download"
+          },
+          {
+            "name": "crudos/nacional-3/INDGENERAL.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/a4157d1668a9801ad764607bba36f6459c58b1d13db58f06260956f0baec14d3.xls",
+            "format": "xls",
+            "hash": "sha256:a4157d1668a9801ad764607bba36f6459c58b1d13db58f06260956f0baec14d3",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/LzucAyViXN7ikbL/download"
+          },
+          {
+            "name": "crudos/nacional/Nal-2026_10_1_Bolivia_Indicegeneral_Var_Mensual_12_Meses_Acumulado.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/87bbcbb15e358f0811e6917c0e0de266548143d27177bc21b8fc7fbb8585d5c9.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:87bbcbb15e358f0811e6917c0e0de266548143d27177bc21b8fc7fbb8585d5c9",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/rV7RtYuD0wPGmib/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "precios_ipc"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "precios_ipc"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_transporte_comunicaciones",
+      "path": "data/familias/transporte_comunicaciones/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 2852734,
+      "hash": "sha256:1152c89e6f7b7f36467533766901993b012a86136e20d70773d404efff7046b4",
+      "rows": 6052,
+      "series": 152,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/cuadros-estadisticos-t/1. Bolivia - Índice general de transporte por modalidad según mes, 2017 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/d8357320d3014f77f4f8558cbed48e98841fcd5908fb03e5ad3b8e2cb13f3111.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:d8357320d3014f77f4f8558cbed48e98841fcd5908fb03e5ad3b8e2cb13f3111",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/WrlzgqwMRFOA6py/download"
+          },
+          {
+            "name": "crudos/cuadros-estadisticos-tel/1. Bolivia - Índice de telecomunicaciones por tipo de servicio según mes, 2017 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/614cb92ab11e4c10a2090f4749774175171a430654b0b2cfdf34c26adeebd6aa.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:614cb92ab11e4c10a2090f4749774175171a430654b0b2cfdf34c26adeebd6aa",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/nF373mFl0aPwEoa/download"
+          },
+          {
+            "name": "crudos/infraestructura-vial-cuadros-estadisticos/1. Bolivia - Longitud Ferroviaria 2014 - 2025.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/acc42ed5aa2d73acb8916d09769a2d8747b6ab023fb49a093b64e8593490b795.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:acc42ed5aa2d73acb8916d09769a2d8747b6ab023fb49a093b64e8593490b795",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/IAhPAQerokcuSMx/download"
+          },
+          {
+            "name": "crudos/longitud-de-caminos-cuadros-estadisticos/1. Bolivia - Longitud de Caminos según Red y Rodadura 2000 - 2025.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/193744a6154b748ebd2d3f6ab8e4508882d4b78e62d151abc7145616ca2495ff.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:193744a6154b748ebd2d3f6ab8e4508882d4b78e62d151abc7145616ca2495ff",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/ILvEB1FUgJ7O6B0/download"
+          },
+          {
+            "name": "crudos/parque-automotor-cuadros-estadisticos/1.1 Bolivia Parque Automotor según Departamento y Tipo de Servicio, 2003 - 2025.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/ac09177ae78b36ab7b5da48e27778ace6df7651573124da508a44e0185f977f7.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:ac09177ae78b36ab7b5da48e27778ace6df7651573124da508a44e0185f977f7",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/w8kgTAQaj0mkXrz/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "transporte_comunicaciones"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "transporte_comunicaciones"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "familia_turismo_servicios",
+      "path": "data/familias/turismo_servicios/datos.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 4398227,
+      "hash": "sha256:799593bae4cdde7c11c2db53e72d2c7d2f257f1cdbb1568b3aa00498a9fb3f3f",
+      "rows": 7227,
+      "series": 95,
+      "lineage": {
+        "sources": [
+          {
+            "name": "crudos/estadisticas-de-flujo-de-viajeros-cuadros-estadisticos/1.Bolivia-Llegada de Viajeros Internacionales Por Modo de Transporte y Tipo de Viajero Según Año y Mes 2008-2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/bd28605ad68bc26dedd22dabdd969052602a727a0c82467fbecc7d111dc039be.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:bd28605ad68bc26dedd22dabdd969052602a727a0c82467fbecc7d111dc039be",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/xCFk5987qwAB1P0/download"
+          },
+          {
+            "name": "crudos/estadisticas-de-flujo-de-visitantes-cuadros-estadisticos/1.Bolivia-Llegada de Visitantes Internacionales, Por Modo de Transporte y Tipo de Visitante Según Año y Mes 2008 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/8a2424896cd67f53d2068b0aed971b1a98c49df185c12418e8910919228843e5.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:8a2424896cd67f53d2068b0aed971b1a98c49df185c12418e8910919228843e5",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/gkCjJ0Qtk3pV6Ip/download"
+          },
+          {
+            "name": "crudos/estadisticas-de-turismo-interno-encuesta-de-hogares-2019-cuadros-estadisticos/1. Bolivia - Estadía Medía, Gasto Medio Diario y gasto Medio de Viaje por Turismo Interno, 2019.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/f6995e12079407565024681e42bf7261810ec2b5fd86be50040f6fd0d9be0ded.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:f6995e12079407565024681e42bf7261810ec2b5fd86be50040f6fd0d9be0ded",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/EYm4lyQUzKgf1cX/download"
+          },
+          {
+            "name": "crudos/estadisticas-hoteleras-cuadros-estadisticos/1. Bolivia - Ingreso de Visitantes a Establecimientos de Hospedaje Por Mes y Año Según Ciudad y Tipo de Visitante 2020 - 2026.xlsx",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/7f22ceb1614835dbbbb821e689728a7b4f170de2833328b8557d251cd4ef5660.xlsx",
+            "format": "xlsx",
+            "hash": "sha256:7f22ceb1614835dbbbb821e689728a7b4f170de2833328b8557d251cd4ef5660",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/WapyrcthNzS8fIp/download"
+          },
+          {
+            "name": "crudos/gasto-de-turismo-receptor-y-emisor-cuadros-estadisticos/1.Bolivia-Gasto Turístico de Visitantes Extranjeros en Bolivia, Según Tipo de Gasto por Año, 2008 - 2025.xls",
+            "url": "https://archive.org/download/ine-documentos-respaldo-20261118/576803a08dcab63cb6966db9623d117e7ce712099700983a0f466e22c54d6e61.xls",
+            "format": "xls",
+            "hash": "sha256:576803a08dcab63cb6966db9623d117e7ce712099700983a0f466e22c54d6e61",
+            "description": "Original: https://nube.ine.gob.bo/index.php/s/RICV5ycF6dLvJtH/download"
+          }
+        ],
+        "transformations": [
+          {
+            "tool": "ine_families.py",
+            "type": "python",
+            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
+            "params": {
+              "familia": "turismo_servicios"
+            }
+          },
+          {
+            "tool": "ine_tidy_families.py",
+            "type": "python",
+            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
+            "params": {
+              "familia": "turismo_servicios"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

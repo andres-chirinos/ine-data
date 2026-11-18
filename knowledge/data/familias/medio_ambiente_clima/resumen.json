@@ -1,0 +1,10 @@
+{
+  "familia": "medio_ambiente_clima",
+  "archivos_entrada": 6,
+  "hojas_ok": 6,
+  "filas": 13765,
+  "series": 1271,
+  "errores": 0,
+  "formato": "csv",
+  "size_bytes": 6090732
+}

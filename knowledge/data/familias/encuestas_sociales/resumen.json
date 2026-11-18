@@ -1,0 +1,10 @@
+{
+  "familia": "encuestas_sociales",
+  "archivos_entrada": 9,
+  "hojas_ok": 10,
+  "filas": 4050,
+  "series": 1069,
+  "errores": 0,
+  "formato": "csv",
+  "size_bytes": 2170740
+}

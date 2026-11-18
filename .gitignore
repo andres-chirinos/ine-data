@@ -1,0 +1,6 @@
+*.har
+.env
+__pycache__/
+.ruff_cache/
+knowledge/data/documentos/crudos/
+knowledge/data/familias/.cache/
