@@ -1,0 +1,46 @@
+name: Validar Bundle ODKN
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-odkn:
+    name: Conformidad estricta OKF v0.3 y ODKN v0.3/v0.4
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar CLI ODKN de referencia
+        run: |
+          git clone --depth 1 https://github.com/andres-chirinos/odkn.git /tmp/odkn-ref
+          pip install -e /tmp/odkn-ref/usecases/odkn/python
+
+      - name: Validar conformidad estricta OKF v0.3
+        run: python3 /tmp/odkn-ref/skills/okf-generate/scripts/validate.py --strict knowledge
+
+      - name: Validar conformidad estricta ODKN v0.3/v0.4
+        run: |
+          OUT=$(odkn validate knowledge --json)
+          echo "$OUT"
+          test "$OUT" = "[]"
+
+      - name: Validar contratos de Variables y Crosswalks
+        run: |
+          OUT=$(odkn check-crosswalk knowledge --json)
+          echo "$OUT"
+          test "$OUT" = "[]"
