@@ -1,0 +1,53 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "serie_id",
+      "type": "string",
+      "description": "Identificador único de serie temporal (FAMILIA__SLUG_SERIE).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "familia",
+      "type": "string",
+      "description": "Familia temática a la que pertenece la serie.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "serie",
+      "type": "string",
+      "description": "Etiqueta jerárquica completa de la serie."
+    },
+    {
+      "name": "unidad",
+      "type": "string",
+      "description": "Unidad de medida inferida (puede estar vacía si el cuadro origen no la declara)."
+    },
+    {
+      "name": "primera_fecha",
+      "type": "date",
+      "description": "Primera fecha ISO 8601 observada en la serie."
+    },
+    {
+      "name": "ultima_fecha",
+      "type": "date",
+      "description": "Última fecha ISO 8601 observada en la serie."
+    },
+    {
+      "name": "n_observaciones",
+      "type": "integer",
+      "description": "Cantidad total de observaciones de la serie."
+    },
+    {
+      "name": "n_archivos",
+      "type": "integer",
+      "description": "Cantidad de archivos crudos que aportan observaciones a la serie."
+    },
+    {
+      "name": "publicacion_ultima",
+      "type": "date",
+      "description": "Fecha de la publicación más reciente incorporada."
+    }
+  ],
+  "primaryKey": ["serie_id"]
+}

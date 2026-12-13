@@ -4,9 +4,9 @@ Automatización reproducible en seis etapas: scraping ANDA, rastreo WordPress/Ne
 
 ## Conceptos
 
-* [ine_anda_scraper.py: catálogo ANDA (121 estudios DDI), materiales y cruce con bitácoras INE.](ine_anda_scraper.md)
-* [ine_wp_scraper.py: rastreo WordPress REST API y descarga round-robin de 120 hojas tabulares.](ine_wp_scraper.md)
-* [ine_families.py: clasificación documental en 15 familias temáticas y exclusiones.](ine_families.md)
-* [ine_tidy_families.py: conversión XLS y normalización a paneles tidy en CSV y Parquet.](ine_tidy_families.md)
-* [ine_archive.py: respaldo permanente en Internet Archive y limpieza de crudos locales.](ine_archive.md)
-* [ine_lineage.py: construcción de datapackage.json y validación del grafo con datamesh-sdk.](ine_lineage.md)
+* [ine_anda_scraper.py — catálogo ANDA y bitácoras INE](ine_anda_scraper.md) - Extrae los 121 estudios de ANDA (metadatos DDI JSON, diccionario y materiales relacionados), cruza las bitácoras libres de microdatos del INE y clasifica el acceso.
+* [ine_wp_scraper.py — rastreo WordPress y descarga tabular](ine_wp_scraper.md) - Rastrea páginas y entradas de www.ine.gob.bo vía WordPress REST API, cataloga enlaces Nextcloud/WP File Download y descarga 120 hojas tabulares en round-robin.
+* [ine_families.py — clasificación documental en familias INE](ine_families.md) - Clasifica los 120 documentos descargados del INE en 15 familias temáticas, excluye formularios y diccionarios sin series y genera familias_catalogo.csv.
+* [ine_tidy_families.py — normalización tidy de familias INE](ine_tidy_families.md) - Convierte hojas XLS antiguas con LibreOffice, detecta layouts long/wide/category con unpivotr y genera 15 paneles tidy en CSV o Parquet (<45 MB).
+* [ine_archive.py — archivo permanente y limpieza de crudos INE](ine_archive.md) - Sube o verifica los 120 documentos crudos del INE en Internet Archive (ítem ine-documentos-respaldo-20261118) o Wayback Machine, valida SHA-256 y limpia binarios locales.
+* [ine_lineage.py — linaje completo en datapackage.json con datamesh-sdk](ine_lineage.md) - Construye datapackage.json con metadatos, recursos de ANDA, catálogo WordPress, familias y linaje estricto hacia respaldos permanentes validado por datamesh-sdk.

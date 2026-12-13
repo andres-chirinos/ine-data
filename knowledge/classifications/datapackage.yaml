@@ -1,0 +1,13 @@
+name: ine-bolivia-classifications
+title: Clasificaciones Controladas del Bundle INE Bolivia
+resources:
+  - name: estados_acceso_anda
+    path: estados_acceso_anda.csv
+    format: csv
+    mediatype: text/csv
+    schema: classification.schema.json
+  - name: familias_tematicas
+    path: familias_tematicas.csv
+    format: csv
+    mediatype: text/csv
+    schema: classification.schema.json

@@ -1,0 +1,6 @@
+code,label,parent_code,valid_from,valid_to,notes
+libre_directo,Libre descarga directa,libre,2026-11-18,,"Descarga libre sin solicitud ni cuenta mediante bitácora INE (vitacora_es/), enlace externo directo o materiales en ANDA (30 estudios)."
+libre_redatam,Libre consulta en Redatam,libre,2026-11-18,,"Consulta y tabulación en línea sin cuenta mediante portales Redatam del INE (4 censos)."
+pedible_login_publico,Pedible con cuenta pública ANDA,pedible,2026-11-18,,"form_model=public en ANDA: requiere crear cuenta gratuita y aceptar términos de uso (24 estudios)."
+pedible_solicitud_ine,Pedible por solicitud formal al INE,pedible,2026-11-18,,"form_model=data_na: microdatos no publicados en línea; requiere solicitud formal dirigida al INE (62 estudios)."
+pedible_licencia,Pedible bajo licencia externa,pedible,2026-11-18,,"Microdatos sujetos a registro y autorización externa (p. ej. DHS Program para BOL-2008-DHS-v01; 1 estudio)."

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "classifications/familias_tematicas",
+  "resources": [
+    {
+      "id": "familias-tematicas-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/familias_tematicas.csv",
+      "contract_ref": "classifications/classification.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 65536
+    }
+  ]
+}

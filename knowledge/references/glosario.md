@@ -7,6 +7,7 @@ tags:
 - ine
 - anda
 - bolivia
+- "TLP:CLEAR"
 generated:
   by: process:ine_lineage.py/1.0
   at: '2026-11-18T21:30:00Z'
@@ -19,13 +20,23 @@ sources:
 - id: anda-ine
   resource: https://anda.ine.gob.bo/index.php
   title: Catálogo ANDA del INE Bolivia
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
 - id: portal-ine
   resource: https://www.ine.gob.bo/
   title: Portal web del INE Bolivia
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
+x-odkn:
+  labels:
+    pref_label:
+      es: Glosario estadístico e institucional del INE
+      en: INE Bolivia statistical and institutional glossary
+  relations:
+  - predicate: skos:related
+    path: /datasets/catalogo_anda_ine.md
+  - predicate: skos:related
+    path: /datasets/familias_documentos_ine.md
 ---
 
 # Glosario estadístico e institucional del INE
@@ -34,10 +45,10 @@ sources:
 
 | Término | Significado |
 | :--- | :--- |
-| `ANDA` | Archivo Nacional de Datos; catálogo NADA del INE para documentar censos, encuestas y registros con estándar DDI. |
+| `ANDA` | Archivo Nacional de Datos; catálogo NADA del INE para documentar censos, encuestas y registros con estándar DDI.[^anda-ine] |
 | `DDI` | Data Documentation Initiative; estándar XML/JSON de metadatos estadísticos utilizado en `/metadata/export/<id>/json`. |
 | `Redatam` | Sistema CELADE de consulta y procesamiento en línea de microdatos censales (`redatam.ine.gob.bo` y `datos.ine.gob.bo`). |
-| `Bitácora INE` | Módulo `wp-integrate/vitacora_es/` del portal web del INE que permite descarga directa de bases de encuestas sin cuenta. |
+| `Bitácora INE` | Módulo `wp-integrate/vitacora_es/` del portal web del INE que permite descarga directa de bases de encuestas sin cuenta.[^portal-ine] |
 | `libre_directo` | Estudio cuyos microdatos pueden descargarse libremente sin solicitud formal (por bitácora INE o enlace directo). |
 | `libre_redatam` | Censo consultable libremente en línea mediante portal Redatam sin creación de cuenta. |
 | `pedible_login_publico` | Estudio en ANDA con `form_model=public` que exige registro gratuito de usuario en ANDA. |
@@ -68,3 +79,6 @@ sources:
 * **Fechas normalizadas:** `fecha` en las familias tabulares usa formato ISO 8601 (`AAAA-MM-DD`); los meses se representan con el primer día del mes y los trimestres con el último día del trimestre (`03-31`, `06-30`, `09-30`, `12-31`).
 * **Identificador estable de serie:** `serie_id` combina la familia en mayúsculas con el slug de la etiqueta jerárquica (`FAMILIA__SLUG_SERIE`).
 * **Parquet por volumen:** las familias cuyo CSV supera 45 MiB (`comercio_exterior` y `precios_ipc`) se almacenan en `datos.parquet` con compresión Zstandard (`zstd`).
+
+[^anda-ine]: Catálogo ANDA del INE Bolivia (`anda.ine.gob.bo`).
+[^portal-ine]: Portal web del INE Bolivia (`www.ine.gob.bo`).

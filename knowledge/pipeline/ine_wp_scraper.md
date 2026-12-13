@@ -2,6 +2,7 @@
 type: Software Pipeline
 title: ine_wp_scraper.py — rastreo WordPress y descarga tabular
 description: Rastrea páginas y entradas de www.ine.gob.bo vía WordPress REST API, cataloga enlaces Nextcloud/WP File Download y descarga 120 hojas tabulares en round-robin.
+resource: /pipeline/scripts/02_wordpress/ine_wp_scraper.py
 tags:
 - python
 - scraping
@@ -9,6 +10,7 @@ tags:
 - nextcloud
 - raw
 - ine
+- "TLP:CLEAR"
 generated:
   by: process:ine_wp_scraper.py/1.0
   at: '2026-11-18T19:44:21Z'
@@ -21,20 +23,35 @@ sources:
 - id: wp-api-ine
   resource: https://www.ine.gob.bo/wp-json/wp/v2
   title: WordPress REST API v2 del INE Bolivia
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
-resource: scripts/02_wordpress/ine_wp_scraper.py
 executor:
-  resource: scripts/02_wordpress/ine_wp_scraper.py
+  resource: /pipeline/scripts/02_wordpress/ine_wp_scraper.py
 attester:
-  resource: scripts/02_wordpress/ine_wp_scraper.py
+  resource: /pipeline/scripts/02_wordpress/ine_wp_scraper.py
+x-odkn:
+  labels:
+    pref_label:
+      es: Etapa 02 — ine_wp_scraper.py
+      en: Stage 02 — ine_wp_scraper.py
+  lineage:
+  - relation: prov:used
+    path: /api/ine_wordpress_api.md
+    engine: python
+    job: ine_wp_scraper.py
+    repository: https://github.com/andres-chirinos/ine-data
+  relations:
+  - predicate: skos:related
+    path: /resources/wp_catalogo.md
+  - predicate: skos:related
+    path: /datasets/familias_documentos_ine.md
 ---
 
 # ine_wp_scraper.py — rastreo WordPress y descarga tabular
 
 ## Description & Domain Context
 
-Etapa 02 del flujo. Recorre la REST API de WordPress del INE (`pages` y `posts`), extrae enlaces hacia Nextcloud (`nube.ine.gob.bo`), WP File Download (`/index.php/descarga/...`) y `wp-content/uploads`, escribe el catálogo completo en [catalogo_wp.csv](../resources/wp_catalogo.md) y descarga hojas de cálculo (`.xlsx`, `.xls`, `.ods`, `.csv`) mediante selección **round-robin por `page_slug`** para maximizar cobertura temática dentro de `--max-files`.
+Etapa 02 del flujo. Recorre la REST API de WordPress del INE (`pages` y `posts`),[^wp-api-ine] extrae enlaces hacia Nextcloud (`nube.ine.gob.bo`), WP File Download (`/index.php/descarga/...`) y `wp-content/uploads`, escribe el catálogo completo en [catalogo_wp.csv](../resources/wp_catalogo.md) y descarga hojas de cálculo (`.xlsx`, `.xls`, `.ods`, `.csv`) mediante selección **round-robin por `page_slug`** para maximizar cobertura temática dentro de `--max-files`.
 
 * **Script:** [scripts/02_wordpress/ine_wp_scraper.py](scripts/02_wordpress/ine_wp_scraper.py)
 * **SHA-256:** `sha256:4e9f5f99e33d4e6f7da0cd68253ad8c6bc8d83e726edc2b985550a89127cafdd`
@@ -76,3 +93,5 @@ python3 knowledge/pipeline/scripts/02_wordpress/ine_wp_scraper.py --resume --max
 * **Resultados de la corrida:** 463 páginas y 200 entradas escaneadas (1 fallo en `pages` `offset=464`), 2.378 enlaces catalogados y 120 archivos tabulares descargados en 120 `page_slug` distintos (111 `.xlsx` y 9 `.xls`, 42.438.809 bytes; 115 de Nextcloud y 5 de WP File Download).
 * **Descartes y errores:** omitió 332 enlaces no tabulares (PDF/HTML/ZIP) y registró 23 errores HTTP (`404`/`503`) durante la ronda de descarga.
 * **Sin binarios crudos en git:** los crudos descargados en `crudos/` se archivan en la etapa 05 y luego se eliminan del repositorio.
+
+[^wp-api-ine]: WordPress REST API v2 del INE Bolivia (`www.ine.gob.bo/wp-json/wp/v2`).

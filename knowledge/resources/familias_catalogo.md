@@ -2,12 +2,14 @@
 type: Tabular Resource
 title: familias_catalogo.csv — clasificación documental en familias INE
 description: Una fila por cada uno de los 120 archivos descargados del portal INE, con su familia temática asignada, estado de procesamiento y metadatos de descarga.
+resource: /data/familias_catalogo.csv
 tags:
 - csv
 - catalogo
 - familias
 - clasificacion
 - ine
+- "TLP:CLEAR"
 generated:
   by: process:ine_families.py/1.0
   at: '2026-11-18T20:26:00Z'
@@ -20,16 +22,52 @@ sources:
 - id: portal-ine
   resource: https://www.ine.gob.bo/
   title: Portal web del Instituto Nacional de Estadística (INE)
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
-resource: ../data/familias_catalogo.csv
+- id: contrato-dp
+  resource: /datasets/datapackage.yaml
+  title: Data Package Frictionless v2.0 del bundle INE Bolivia
+x-odkn:
+  labels:
+    pref_label:
+      es: familias_catalogo.csv — catálogo clasificado de archivos INE
+      en: familias_catalogo.csv — classified INE files catalog
+  metadata:
+  - path: /datasets/datapackage.yaml
+    sha256: e8eaf38d249b0c383cfa4f21fd005778330a04092eaa1407378da4c337d0af65
+    standard: datapackage/2.0
+    format: yaml
+  contracts:
+  - path: /datasets/familias_catalogo.schema.json
+    sha256: 63e166c876483cc5b78a2eb767f72142861b4b8f3e7b469c532f7497d5b33d7e
+    standard: tableschema/2.0
+    format: json
+  distributions:
+  - path: /data/familias_catalogo.csv
+    sha256: 8f64dfa1b603c32cdbf5af3b4ca95eb75a6b47683f7c970a05757323e3a4f206
+    byte_size: 38848
+    media_type: text/csv
+    format: csv
+  lineage:
+  - relation: prov:wasDerivedFrom
+    path: /resources/wp_catalogo.md
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/ine_families.md
+    engine: python
+    job: ine_families.py
+    repository: https://github.com/andres-chirinos/ine-data
+  relations:
+  - predicate: skos:broader
+    path: /datasets/familias_documentos_ine.md
+  - predicate: skos:related
+    path: /variables/familia.md
 ---
 
 # familias_catalogo.csv
 
 ## Description & Domain Context
 
-Catálogo clasificado de entrada para la normalización tabular por familias. Evalúa los **120 archivos** de `manifiesto.csv`: marca **115 como procesables** en **15 familias temáticas**, excluye **1 formulario/plantilla** (`FORMATO-INFORME-MENSUAL-EVENTUAL-2023.xlsx`) y excluye **4 diccionarios de base de datos** sin series temporales (`DICCIONARIO BD-*`). Se publica de forma idéntica en `data/familias_catalogo.csv` y `data/familias/catalogo.csv`.
+Catálogo clasificado de entrada para la normalización tabular por familias.[^portal-ine] Evalúa los **120 archivos** de `manifiesto.csv`: marca **115 como procesables** en **15 familias temáticas**, excluye **1 formulario/plantilla** (`FORMATO-INFORME-MENSUAL-EVENTUAL-2023.xlsx`) y excluye **4 diccionarios de base de datos** sin series temporales (`DICCIONARIO BD-*`). Se publica de forma idéntica en `data/familias_catalogo.csv` y `data/familias/catalogo.csv`, y su contrato físico vive en [familias_catalogo.schema.json](../datasets/familias_catalogo.schema.json).[^contrato-dp]
 
 * **Filas:** 120
 * **Columnas:** 14
@@ -40,7 +78,7 @@ Catálogo clasificado de entrada para la normalización tabular por familias. Ev
 
 | Columna | Tipo | Descripción |
 | :--- | :--- | :--- |
-| `familia` | string | Familia temática asignada (`empleo_remuneraciones`, `precios_ipc`, etc.); vacía para formularios. |
+| `familia` | string | Familia temática asignada ([Variable `familia`](../variables/familia.md)); vacía para formularios. |
 | `procesar` | string | `si` o `no`. |
 | `es_formulario` | string | `si` para formularios o plantillas administrativas. |
 | `motivo` | string | Motivo de exclusión cuando `procesar = no`. |
@@ -72,3 +110,6 @@ ORDER BY archivos DESC;
 
 * [familias_catalogo.csv](../data/familias_catalogo.csv)
 * Precauciones sobre clasificación heurística en [limitaciones](../references/limitaciones.md).
+
+[^portal-ine]: Portal institucional del INE Bolivia (`www.ine.gob.bo`).
+[^contrato-dp]: Descriptor Frictionless `datasets/datapackage.yaml` y `familias_catalogo.schema.json`.

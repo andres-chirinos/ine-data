@@ -1,0 +1,54 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "study_id",
+      "type": "string",
+      "description": "Identificador del estudio padre en ANDA (estudios.csv:id).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "idno",
+      "type": "string",
+      "description": "Código canónico DDI del estudio."
+    },
+    {
+      "name": "study_title",
+      "type": "string",
+      "description": "Título del estudio padre."
+    },
+    {
+      "name": "material_id",
+      "type": "string",
+      "description": "Identificador numérico único del material en ANDA.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Título descriptivo del documento o recurso."
+    },
+    {
+      "name": "section",
+      "type": "string",
+      "description": "Sección temática (Documentación técnica, Otros materiales, Cuestionarios, Reportes)."
+    },
+    {
+      "name": "format_hint",
+      "type": "string",
+      "description": "Formato inferido (PDF, ZIP, RAR, XLSX, XLS, DOCX, SPS, PNG, DOC)."
+    },
+    {
+      "name": "size_hint",
+      "type": "string",
+      "description": "Tamaño reportado en la interfaz de ANDA."
+    },
+    {
+      "name": "download_url",
+      "type": "string",
+      "format": "uri",
+      "description": "Enlace directo de descarga en ANDA."
+    }
+  ],
+  "primaryKey": ["study_id", "material_id"]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "resources/wp_catalogo",
+  "resources": [
+    {
+      "id": "wp-catalogo-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/documentos/catalogo_wp.csv",
+      "contract_ref": "datasets/wp_catalogo.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1686698
+    }
+  ]
+}

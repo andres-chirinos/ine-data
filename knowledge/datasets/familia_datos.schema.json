@@ -1,0 +1,74 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "familia",
+      "type": "string",
+      "description": "Slug de la familia temática INE.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "archivo",
+      "type": "string",
+      "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "hoja",
+      "type": "string",
+      "description": "Nombre de la hoja de cálculo origen."
+    },
+    {
+      "name": "serie_id",
+      "type": "string",
+      "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "serie",
+      "type": "string",
+      "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+    },
+    {
+      "name": "fecha",
+      "type": "date",
+      "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+    },
+    {
+      "name": "periodo",
+      "type": "string",
+      "description": "Etiqueta de período o categoría original del cuadro."
+    },
+    {
+      "name": "valor",
+      "type": "number",
+      "description": "Valor numérico normalizado de la observación."
+    },
+    {
+      "name": "unidad",
+      "type": "string",
+      "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+    },
+    {
+      "name": "publicacion",
+      "type": "date",
+      "description": "Fecha de publicación inferida del archivo origen."
+    },
+    {
+      "name": "metodo",
+      "type": "string",
+      "description": "Estrategia de extracción inferida por unpivotr.",
+      "constraints": { "enum": ["long", "wide", "category"] }
+    },
+    {
+      "name": "fila",
+      "type": "integer",
+      "description": "Índice de fila origen en la hoja de cálculo."
+    },
+    {
+      "name": "columna",
+      "type": "integer",
+      "description": "Índice de columna origen en la hoja de cálculo."
+    }
+  ]
+}

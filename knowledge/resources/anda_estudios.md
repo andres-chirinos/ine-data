@@ -2,12 +2,14 @@
 type: Tabular Resource
 title: estudios.csv — catálogo de estudios ANDA del INE
 description: Inventario de los 121 estudios de ANDA del INE Bolivia con clasificación de acceso a microdatos, conteo de variables, materiales y enlace con bitácoras libres.
+resource: /data/anda/estudios.csv
 tags:
 - csv
 - anda
 - microdatos
 - ddi
 - ine
+- "TLP:CLEAR"
 generated:
   by: process:ine_anda_scraper.py/1.0
   at: '2026-11-18T19:41:18Z'
@@ -20,16 +22,52 @@ sources:
 - id: anda-ine
   resource: https://anda.ine.gob.bo/index.php/api/catalog/search
   title: API de búsqueda del catálogo ANDA INE
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
-resource: ../data/anda/estudios.csv
+- id: contrato-dp
+  resource: /datasets/datapackage.yaml
+  title: Data Package Frictionless v2.0 del bundle INE Bolivia
+x-odkn:
+  labels:
+    pref_label:
+      es: estudios.csv — catálogo ANDA INE
+      en: estudios.csv — INE ANDA studies catalog
+  metadata:
+  - path: /datasets/datapackage.yaml
+    sha256: e8eaf38d249b0c383cfa4f21fd005778330a04092eaa1407378da4c337d0af65
+    standard: datapackage/2.0
+    format: yaml
+  contracts:
+  - path: /datasets/anda_estudios.schema.json
+    sha256: 5ef13df2c10102dbe5b1e802785323caa7b9ebd57f23bd5106c3d5ff1a8c8da7
+    standard: tableschema/2.0
+    format: json
+  distributions:
+  - path: /data/anda/estudios.csv
+    sha256: 67a61ec0cba5371af7c67f7a4bfbbe43ab55706d3b4cbdb1bb5b64cb9c9af2cb
+    byte_size: 482557
+    media_type: text/csv
+    format: csv
+  lineage:
+  - relation: prov:wasDerivedFrom
+    ref: https://anda.ine.gob.bo/index.php/api/catalog/search
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/ine_anda_scraper.md
+    engine: python
+    job: ine_anda_scraper.py
+    repository: https://github.com/andres-chirinos/ine-data
+  relations:
+  - predicate: skos:broader
+    path: /datasets/catalogo_anda_ine.md
+  - predicate: skos:related
+    path: /variables/estado_acceso.md
 ---
 
 # estudios.csv
 
 ## Description & Domain Context
 
-Tabla maestra de los **121 estudios** publicados en el Archivo Nacional de Datos (ANDA) del INE Bolivia (`censos`, `encuestas`, `registros estadísticos`, `estadísticas agregadas` e `indicadores`). Cruza los metadatos DDI JSON y el sondeo de `/get-microdata` con las bitácoras públicas de descarga del portal web del INE.
+Tabla maestra de los **121 estudios** publicados en el Archivo Nacional de Datos (ANDA) del INE Bolivia (`censos`, `encuestas`, `registros estadísticos`, `estadísticas agregadas` e `indicadores`).[^anda-ine] Cruza los metadatos DDI JSON y el sondeo de `/get-microdata` con las bitácoras públicas de descarga del portal web del INE. El contrato físico de sus 21 columnas vive en [anda_estudios.schema.json](../datasets/anda_estudios.schema.json).[^contrato-dp]
 
 * **Filas:** 121
 * **Columnas:** 21
@@ -47,7 +85,7 @@ Tabla maestra de los **121 estudios** publicados en el Archivo Nacional de Datos
 | `year_start` | integer | Año de inicio del operativo (`0` si no especificado en ANDA). |
 | `year_end` | integer | Año de cierre del operativo (`0` si no especificado en ANDA). |
 | `form_model` | string | Modelo de acceso declarado en ANDA (`data_na`, `public`, `remote`, `licensed`). |
-| `estado_acceso` | string | Clasificación normalizada (`libre_directo`, `libre_redatam`, `pedible_login_publico`, `pedible_solicitud_ine`, `pedible_licencia`). |
+| `estado_acceso` | string | Clasificación normalizada ([Variable `estado_acceso`](../variables/estado_acceso.md)). |
 | `accion_acceso` | string | Instrucción accionable con la URL exacta de descarga o solicitud. |
 | `link_da` | string | Enlace externo directo reportado en ANDA o detectado en `get-microdata`. |
 | `vitacora_match` | string | Coincidencias emparejadas en `bitacora_microdatos_ine.csv`. |
@@ -76,3 +114,6 @@ ORDER BY estudios DESC;
 
 * Archivo físico: [estudios.csv](../data/anda/estudios.csv)
 * Revisa las [limitaciones de emparejamiento y cobertura](../references/limitaciones.md) antes de automatizar solicitudes.
+
+[^anda-ine]: API de búsqueda del catálogo ANDA INE (`anda.ine.gob.bo`).
+[^contrato-dp]: Descriptor Frictionless `datasets/datapackage.yaml` y `anda_estudios.schema.json`.
