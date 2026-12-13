@@ -2,12 +2,14 @@
 type: Software Pipeline
 title: ine_archive.py — archivo permanente y limpieza de crudos INE
 description: Sube o verifica los 120 documentos crudos del INE en Internet Archive (ítem ine-documentos-respaldo-20261118) o Wayback Machine, valida SHA-256 y limpia binarios locales.
+resource: /pipeline/scripts/05_archivo/ine_archive.py
 tags:
 - python
 - internet-archive
 - wayback
 - procedencia
 - ine
+- "TLP:CLEAR"
 generated:
   by: process:ine_archive.py/1.0
   at: '2026-11-18T22:00:00Z'
@@ -20,18 +22,33 @@ sources:
 - id: ia-respaldo-ine
   resource: https://archive.org/details/ine-documentos-respaldo-20261118
   title: Internet Archive — respaldo de documentos crudos INE Bolivia
-  author: ine-data
+  author: team:ine-data
   last_modified: '2026-11-18T00:00:00Z'
 - id: wayback
   resource: https://web.archive.org/
   title: Internet Archive — Wayback Machine
-  author: Internet Archive
+  author: org:internet-archive
   last_modified: '2026-11-18T00:00:00Z'
-resource: scripts/05_archivo/ine_archive.py
 executor:
-  resource: scripts/05_archivo/ine_archive.py
+  resource: /pipeline/scripts/05_archivo/ine_archive.py
 attester:
-  resource: scripts/05_archivo/ine_archive.py
+  resource: /pipeline/scripts/05_archivo/ine_archive.py
+x-odkn:
+  labels:
+    pref_label:
+      es: Etapa 05 — ine_archive.py
+      en: Stage 05 — ine_archive.py
+  lineage:
+  - relation: prov:used
+    path: /pipeline/ine_wp_scraper.md
+    engine: python
+    job: ine_archive.py
+    repository: https://github.com/andres-chirinos/ine-data
+  relations:
+  - predicate: skos:related
+    path: /references/fuentes.md
+  - predicate: skos:related
+    path: /pipeline/ine_lineage.md
 ---
 
 # ine_archive.py — archivo permanente y limpieza de crudos INE
@@ -40,7 +57,7 @@ attester:
 
 Etapa 05 del flujo. Lee `knowledge/data/documentos/manifiesto.csv` (producido por [ine_wp_scraper.py](ine_wp_scraper.md)) y asigna a cada uno de los **120 documentos descargados** un enlace permanente verificable en `knowledge/data/documentos/archivo.csv`.
 
-Por defecto (`--modo s3`) verifica localmente el SHA-256 de cada archivo en `crudos/` y lo sube vía la API S3 de Internet Archive al ítem público `ine-documentos-respaldo-20261118` bajo la clave `<sha256><ext>` (`https://archive.org/download/ine-documentos-respaldo-20261118/<sha256><ext>`), validando `Content-MD5` y `ETag`, y reconfirmando opcionalmente por descarga remota con `--verify`. También soporta modos `wayback` e `hibrido`. Tras confirmar **120/120** registros con `status=archivado`, `--limpiar-crudos` elimina `knowledge/data/documentos/crudos/` y `knowledge/data/familias/.cache/`.
+Por defecto (`--modo s3`) verifica localmente el SHA-256 de cada archivo en `crudos/` y lo sube vía la API S3 de Internet Archive al ítem público `ine-documentos-respaldo-20261118` bajo la clave `<sha256><ext>` (`https://archive.org/download/ine-documentos-respaldo-20261118/<sha256><ext>`),[^ia-respaldo-ine] validando `Content-MD5` y `ETag`, y reconfirmando opcionalmente por descarga remota con `--verify`. También soporta modos `wayback` e `hibrido`.[^wayback] Tras confirmar **120/120** registros con `status=archivado`, `--limpiar-crudos` elimina `knowledge/data/documentos/crudos/` y `knowledge/data/familias/.cache/`.
 
 * **Script:** [scripts/05_archivo/ine_archive.py](scripts/05_archivo/ine_archive.py)
 * **SHA-256:** `sha256:c4a6218ede683548b2b6738cd86ec315ed65164d939cc7ab228aaa1a84e80965`
@@ -90,3 +107,6 @@ python3 knowledge/pipeline/scripts/05_archivo/ine_archive.py --verify --limpiar-
 * **1:1 y deduplicado:** `archivo.csv` se reescribe de forma atómica preservando exactamente el orden y la cardinalidad de `manifiesto.csv` (120 filas únicas).
 * **Bloqueo de seguridad:** `--limpiar-crudos` rehúsa borrar `crudos/` o `.cache/` si cualquier fila carece de `status=archivado` o de puntero permanente válido.
 * **Estado actual:** 120 de 120 archivos respaldados en `ine-documentos-respaldo-20261118`, verificados por SHA-256, y crudos locales eliminados del repositorio.
+
+[^ia-respaldo-ine]: Ítem público `ine-documentos-respaldo-20261118` en Internet Archive.
+[^wayback]: Internet Archive Wayback Machine (`web.archive.org`).

@@ -2,6 +2,7 @@
 type: Software Pipeline
 title: ine_anda_scraper.py — catálogo ANDA y bitácoras INE
 description: Extrae los 121 estudios de ANDA (metadatos DDI JSON, diccionario y materiales relacionados), cruza las bitácoras libres de microdatos del INE y clasifica el acceso.
+resource: /pipeline/scripts/01_anda/ine_anda_scraper.py
 tags:
 - python
 - scraping
@@ -9,6 +10,7 @@ tags:
 - ddi
 - microdatos
 - ine
+- "TLP:CLEAR"
 generated:
   by: process:ine_anda_scraper.py/1.0
   at: '2026-11-18T19:41:18Z'
@@ -21,25 +23,42 @@ sources:
 - id: anda-ine
   resource: https://anda.ine.gob.bo/index.php
   title: Catálogo ANDA del INE Bolivia
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
 - id: vitacora-ine
   resource: https://www.ine.gob.bo/wp-integrate/vitacora_es/
   title: Bitácora de descarga libre INE
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
-resource: scripts/01_anda/ine_anda_scraper.py
 executor:
-  resource: scripts/01_anda/ine_anda_scraper.py
+  resource: /pipeline/scripts/01_anda/ine_anda_scraper.py
 attester:
-  resource: scripts/01_anda/ine_anda_scraper.py
+  resource: /pipeline/scripts/01_anda/ine_anda_scraper.py
+x-odkn:
+  labels:
+    pref_label:
+      es: Etapa 01 — ine_anda_scraper.py
+      en: Stage 01 — ine_anda_scraper.py
+  lineage:
+  - relation: prov:used
+    path: /api/anda_nada_api.md
+    engine: python
+    job: ine_anda_scraper.py
+    repository: https://github.com/andres-chirinos/ine-data
+  relations:
+  - predicate: skos:related
+    path: /datasets/catalogo_anda_ine.md
+  - predicate: skos:related
+    path: /resources/anda_estudios.md
+  - predicate: skos:related
+    path: /resources/anda_materiales.md
 ---
 
 # ine_anda_scraper.py — catálogo ANDA y bitácoras INE
 
 ## Description & Domain Context
 
-Etapa 01 del flujo. Consulta la API de búsqueda de `anda.ine.gob.bo`, descarga el DDI JSON, el conteo de variables/archivos y los materiales relacionados de cada uno de los **121 estudios**, sondea `/get-microdata` sin redirección y cruza todo el catálogo contra las **55 bases** publicadas en las bitácoras libres (`wp-integrate/vitacora_es/` y `vitacora/`).
+Etapa 01 del flujo. Consulta la API de búsqueda de `anda.ine.gob.bo`, descarga el DDI JSON, el conteo de variables/archivos y los materiales relacionados de cada uno de los **121 estudios**,[^anda-ine] sondea `/get-microdata` sin redirección y cruza todo el catálogo contra las **55 bases** publicadas en las bitácoras libres (`wp-integrate/vitacora_es/` y `vitacora/`).[^vitacora-ine]
 
 * **Script:** [scripts/01_anda/ine_anda_scraper.py](scripts/01_anda/ine_anda_scraper.py)
 * **SHA-256:** `sha256:ce5ec7656b74adf4ff6c5803a680ef2a9247d6e7b6a7a3a8320e4cecf64bc0d3`
@@ -80,3 +99,6 @@ python3 knowledge/pipeline/scripts/01_anda/ine_anda_scraper.py --limit 5 --dry-r
 
 * **Cruce heurístico bitácora ↔ ANDA:** empareja familia de encuesta (`eh`, `edsa`, `ece`, `epf`, `enna`, `ea`, `ena`, `epcvcm`, `ocafh`) y rango de años ignorando años de factores de expansión entre paréntesis; emparejó 31 de 55 entradas de bitácora.
 * **Tolerancia SSL:** desactiva verificación de cadena TLS por certificados intermedios incompletos del dominio `.gob.bo`.
+
+[^anda-ine]: Catálogo ANDA del INE Bolivia (`anda.ine.gob.bo`).
+[^vitacora-ine]: Bitácora de descarga libre de microdatos INE (`wp-integrate/vitacora_es/`).

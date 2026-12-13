@@ -1,7 +1,8 @@
 ---
-type: dcat:Dataset
+type: Dataset
 title: Catálogo ANDA del INE Bolivia (121 estudios DDI)
 description: Inventario completo de los 121 estudios del Archivo Nacional de Datos (ANDA) del INE Bolivia clasificados según acceso libre directo, Redatam, cuenta pública, solicitud formal o licencia externa.
+resource: /data/anda/estudios.csv
 tags:
 - ine
 - anda
@@ -9,6 +10,7 @@ tags:
 - censos
 - encuestas
 - ddi
+- "TLP:CLEAR"
 generated:
   by: process:ine_anda_scraper.py/1.0
   at: '2026-11-18T19:41:18Z'
@@ -21,28 +23,117 @@ sources:
 - id: anda-ine
   resource: https://anda.ine.gob.bo/index.php
   title: Catálogo ANDA del INE Bolivia
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
 - id: vitacora-ine
   resource: https://www.ine.gob.bo/wp-integrate/vitacora_es/
   title: Bitácoras de descarga libre de microdatos INE
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
-id: catalogo_anda_ine
-conformsTo: https://openknowledge.org/okf/v0.2
-spatial:
-  country: BO
-temporal:
-  start: '1976-01-01T00:00:00Z'
-  end: '2026-12-31T00:00:00Z'
-license: NOASSERTION
+- id: contrato-dp
+  resource: /datasets/datapackage.yaml
+  title: Data Package Frictionless v2.0 del bundle INE Bolivia
+x-odkn:
+  labels:
+    pref_label:
+      es: Catálogo ANDA del INE Bolivia
+      en: INE Bolivia ANDA Microdata Catalog
+    alt_label:
+      es:
+      - Archivo Nacional de Datos Bolivia
+      - Catálogo de encuestas y censos INE
+      en:
+      - Bolivia National Data Archive Catalog
+  coverage:
+    temporal:
+      start: '1976-01-01'
+      end: '2026-12-31'
+    spatial_bbox:
+    - -69.64
+    - -22.9
+    - -57.45
+    - -9.67
+  metadata:
+  - path: /datasets/datapackage.yaml
+    sha256: e8eaf38d249b0c383cfa4f21fd005778330a04092eaa1407378da4c337d0af65
+    standard: datapackage/2.0
+    format: yaml
+    license: NOASSERTION
+    publisher:
+      name: Instituto Nacional de Estadística (INE)
+      ref: https://www.ine.gob.bo/
+  - path: /datapackage.json
+    sha256: a5bf981049e85709154e58eb8553fa49983ca27b1edde5c6d31fc6c3ef7e99a9
+    standard: datapackage/2.0
+    format: json
+    license: NOASSERTION
+  contracts:
+  - path: /datasets/anda_estudios.schema.json
+    sha256: 5ef13df2c10102dbe5b1e802785323caa7b9ebd57f23bd5106c3d5ff1a8c8da7
+    standard: tableschema/2.0
+    format: json
+    title: Table Schema v2.0 de estudios.csv (21 columnas)
+  - path: /datasets/anda_materiales.schema.json
+    sha256: 2f66ff28246e0fce90d394bc9a35e9f3657a913411b8bd43b1b7eccb6d214ed0
+    standard: tableschema/2.0
+    format: json
+    title: Table Schema v2.0 de materiales_relacionados.csv (9 columnas)
+  - path: /datasets/anda_bitacora.schema.json
+    sha256: 92de3492ca7b607c88b1f807fad769af1dacabc0f341cd5543849bff5481a6b9
+    standard: tableschema/2.0
+    format: json
+    title: Table Schema v2.0 de bitacora_microdatos_ine.csv (6 columnas)
+  distributions:
+  - path: /data/anda/estudios.csv
+    sha256: 67a61ec0cba5371af7c67f7a4bfbbe43ab55706d3b4cbdb1bb5b64cb9c9af2cb
+    byte_size: 482557
+    media_type: text/csv
+    format: csv
+    title: Catálogo de 121 estudios DDI del INE
+  - path: /data/anda/materiales_relacionados.csv
+    sha256: 68817fe68f4e6375dcd2cce3dc1e5f018847296a9c71a40d49cab7bf13335fdb
+    byte_size: 179169
+    media_type: text/csv
+    format: csv
+    title: Inventario de 805 materiales relacionados en ANDA
+  - path: /data/anda/bitacora_microdatos_ine.csv
+    sha256: b7b58350b69133939652f92990f4dc7a9558d018b2f7cc59fc84848d328213db
+    byte_size: 6650
+    media_type: text/csv
+    format: csv
+    title: Cruce de 55 bases en bitácoras públicas INE
+  lineage:
+  - relation: prov:wasDerivedFrom
+    ref: https://anda.ine.gob.bo/index.php/api/catalog/search
+    title: API de búsqueda ANDA INE
+  - relation: prov:wasDerivedFrom
+    ref: https://www.ine.gob.bo/wp-integrate/vitacora_es/
+    title: Bitácoras de descarga libre de microdatos INE
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/ine_anda_scraper.md
+    engine: python
+    job: ine_anda_scraper.py
+    repository: https://github.com/andres-chirinos/ine-data
+  relations:
+  - predicate: dct:spatial
+    ref: wd:Q750
+  - predicate: skos:related
+    path: /resources/anda_estudios.md
+  - predicate: skos:related
+    path: /resources/anda_materiales.md
+  - predicate: skos:related
+    path: /api/anda_nada_api.md
+  - predicate: skos:related
+    path: /classifications/estados_acceso_anda.md
+  - predicate: skos:related
+    path: /rules/acceso_microdatos_anda.md
 ---
 
 # Catálogo ANDA del INE Bolivia (121 estudios DDI)
 
 ## Description & Domain Context
 
-Este dataset documenta los **121 estudios** publicados en el catálogo NADA/ANDA del INE (`anda.ine.gob.bo`), sumando **656 archivos de datos**, **42.246 variables** y **805 materiales relacionados** (cuestionarios, documentación técnica y reportes), cruzados con **55 bases** de las bitácoras públicas de descarga del portal web del INE. La extracción fue realizada por [ine_anda_scraper.py](../pipeline/ine_anda_scraper.md) sobre la [API NADA de ANDA](../api/anda_nada_api.md).
+Este dataset documenta los **121 estudios** publicados en el catálogo NADA/ANDA del INE (`anda.ine.gob.bo`),[^anda-ine] sumando **656 archivos de datos**, **42.246 variables** y **805 materiales relacionados** (cuestionarios, documentación técnica y reportes), cruzados con **55 bases** de las bitácoras públicas de descarga del portal web del INE.[^vitacora-ine] La estructura física de las tablas se formaliza en [datapackage.yaml](datapackage.yaml),[^contrato-dp] y la extracción fue realizada por [ine_anda_scraper.py](../pipeline/ine_anda_scraper.md) sobre la [API NADA de ANDA](../api/anda_nada_api.md).
 
 ### Resumen por estado de acceso y colección
 
@@ -218,4 +309,9 @@ ORDER BY variables DESC;
 
 ## Methodology, Scope & Biases
 
-Revise [fuentes y procedencia](../references/fuentes.md) y [limitaciones y advertencias](../references/limitaciones.md) respecto al emparejamiento de bitácoras y años `0-0`.
+Revise [fuentes y procedencia](../references/fuentes.md), [limitaciones y advertencias](../references/limitaciones.md) y [Reglas de Clasificación de Acceso a Microdatos ANDA](../rules/acceso_microdatos_anda.md) respecto al emparejamiento de bitácoras y años `0-0`.
+
+[^anda-ine]: Catálogo NADA/ANDA del INE Bolivia (`anda.ine.gob.bo`).
+[^vitacora-ine]: Bitácoras públicas de descarga de microdatos INE (`wp-integrate/vitacora_es/`).
+[^contrato-dp]: Descriptor Frictionless Data Package v2.0 y Table Schemas en `datasets/`.
+

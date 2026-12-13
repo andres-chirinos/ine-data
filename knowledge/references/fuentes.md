@@ -7,6 +7,7 @@ tags:
 - procedencia
 - licencia
 - internet-archive
+- "TLP:CLEAR"
 generated:
   by: process:ine_lineage.py/1.0
   at: '2026-11-18T21:30:00Z'
@@ -19,28 +20,38 @@ sources:
 - id: anda-ine
   resource: https://anda.ine.gob.bo/index.php
   title: Catálogo ANDA del INE Bolivia
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
 - id: portal-ine
   resource: https://www.ine.gob.bo/
   title: Portal web del INE Bolivia
-  author: Instituto Nacional de Estadística (INE)
+  author: org:ine-bolivia
   last_modified: '2026-11-18T00:00:00Z'
 - id: ia-respaldo
   resource: https://archive.org/details/ine-documentos-respaldo-20261118
   title: Internet Archive — respaldo de documentos crudos INE Bolivia
-  author: ine-data
+  author: team:ine-data
   last_modified: '2026-11-18T00:00:00Z'
+x-odkn:
+  labels:
+    pref_label:
+      es: Fuentes, procedencia y licencia INE Bolivia
+      en: INE Bolivia data sources, provenance, and licensing
+  relations:
+  - predicate: skos:related
+    path: /datasets/catalogo_anda_ine.md
+  - predicate: skos:related
+    path: /datasets/familias_documentos_ine.md
 ---
 
 # Fuentes, procedencia y licencia
 
 ## Fuentes primarias
 
-* **Catálogo de microdatos y DDI:** [ANDA INE](https://anda.ine.gob.bo/index.php) (`api/catalog/search`, `/metadata/export/<id>/json`, `/catalog/<id>/data-dictionary`, `/catalog/<id>/related-materials` y `/catalog/<id>/get-microdata`).
-* **Portal institucional y cuadros estadísticos:** [INE Bolivia](https://www.ine.gob.bo/) vía WordPress REST API (`wp-json/wp/v2/pages` y `posts`), enlaces a Nextcloud (`nube.ine.gob.bo`) y módulo WP File Download (`/index.php/descarga/...`).
+* **Catálogo de microdatos y DDI:** [ANDA INE](https://anda.ine.gob.bo/index.php) (`api/catalog/search`, `/metadata/export/<id>/json`, `/catalog/<id>/data-dictionary`, `/catalog/<id>/related-materials` y `/catalog/<id>/get-microdata`).[^anda-ine]
+* **Portal institucional y cuadros estadísticos:** [INE Bolivia](https://www.ine.gob.bo/) vía WordPress REST API (`wp-json/wp/v2/pages` y `posts`), enlaces a Nextcloud (`nube.ine.gob.bo`) y módulo WP File Download (`/index.php/descarga/...`).[^portal-ine]
 * **Bitácoras de descarga libre:** [`wp-integrate/vitacora_es/`](https://www.ine.gob.bo/wp-integrate/vitacora_es/) y [`wp-integrate/vitacora/`](https://www.ine.gob.bo/wp-integrate/vitacora/).
-* **Respaldo permanente de crudos:** ítem público [`ine-documentos-respaldo-20261118`](https://archive.org/details/ine-documentos-respaldo-20261118) en Internet Archive.
+* **Respaldo permanente de crudos:** ítem público [`ine-documentos-respaldo-20261118`](https://archive.org/details/ine-documentos-respaldo-20261118) en Internet Archive.[^ia-respaldo]
 
 ## Cadena de procedencia
 
@@ -58,3 +69,7 @@ El bundle declara `NOASSERTION`. Las cifras estadísticas, cuestionarios y micro
 ## Cita sugerida
 
 > Instituto Nacional de Estadística (INE) de Bolivia. *Catálogo ANDA y cuadros estadísticos publicados en ine.gob.bo*, consultado el 18/11/2026. Extraído, normalizado y trazado en el bundle `ine_bolivia_estadisticas`.
+
+[^anda-ine]: Catálogo ANDA del INE Bolivia (`anda.ine.gob.bo`).
+[^portal-ine]: Portal web institucional del INE Bolivia (`www.ine.gob.bo`).
+[^ia-respaldo]: Ítem público `ine-documentos-respaldo-20261118` en Internet Archive.

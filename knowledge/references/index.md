@@ -4,6 +4,6 @@ Glosario estadístico, fuentes de procedencia y limitaciones metodológicas para
 
 ## Conceptos
 
-* [Glosario de indicadores, acrónimos y convenciones del INE.](glosario.md)
-* [Fuentes, cadena de procedencia, licencia y cita.](fuentes.md)
-* [Limitaciones, sesgos y advertencias de uso.](limitaciones.md)
+* [Glosario estadístico e institucional del INE](glosario.md) - Definiciones de acrónimos, siglas de encuestas, unidades, formatos y convenciones usadas en este bundle del INE Bolivia.
+* [Fuentes, procedencia y licencia](fuentes.md) - Origen primario de los datos del INE Bolivia, cadena de trazabilidad, respaldo permanente en Internet Archive y términos de reutilización.
+* [Limitaciones, sesgos y advertencias de uso](limitaciones.md) - Restricciones de cobertura del rastreo WordPress, acceso a microdatos ANDA y límites heurísticos de la normalización tabular.

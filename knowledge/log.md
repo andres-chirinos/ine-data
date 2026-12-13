@@ -1,5 +1,10 @@
 # Historial de Actualizaciones
 
+## 2026-12-13
+* **Migración a OKF v0.3 y ODKN v0.3/v0.4**: actualizado `index.md` raíz con `okf_version: "0.3"` y bloque `x-odkn` (`did`, `base_uri`, `tlp_ceiling: TLP:CLEAR`, `trust_policy: gradual`, `prefixes`, `type_map`) y añadido `.gitattributes` con finales de línea LF.
+* **Contratos de Plano 0 y semántica Contract-First**: añadidos `datasets/datapackage.yaml`, siete esquemas Frictionless Table Schema v2.0 (`datasets/*.schema.json`), clasificaciones controladas (`classifications/estados_acceso_anda.csv` y `familias_tematicas.csv`), variables Contract-First (`variables/estado_acceso.md`, `familia.md`, `serie_id.md`) y reglas analíticas (`rules/acceso_microdatos_anda.md`, `unidades_heterogeneas.md`).
+* **Normalización de conceptos existentes y sidecars Capa 2/3**: migrados los 17 conceptos existentes a rutas `/`-enraizadas, actores OKF §7 válidos, citas `[^id]`, bloques `x-odkn` con digests SHA-256 reales y sidecars `.odkn/access/` + `.odkn/policy/` (L0 no autoritativos, `TLP:CLEAR`).
+
 ## 2026-11-18
 * **Creación y catálogo ANDA**: [ine_anda_scraper.py](pipeline/ine_anda_scraper.md) extrajo 121 estudios DDI, 656 archivos de datos, 42.246 variables, 805 materiales relacionados y 55 bases en bitácoras INE (`30` `libre_directo`, `4` `libre_redatam`, `24` `pedible_login_publico`, `62` `pedible_solicitud_ine`, `1` `pedible_licencia`), documentados en [catalogo_anda_ine.md](datasets/catalogo_anda_ine.md).
 * **Rastreo WordPress**: [ine_wp_scraper.py](pipeline/ine_wp_scraper.md) escaneó 463 páginas y 200 entradas del INE, inventarió 2.378 enlaces en [catalogo_wp.csv](resources/wp_catalogo.md) y descargó 120 hojas tabulares (`.xlsx`/`.xls`, 42.438.809 bytes).
