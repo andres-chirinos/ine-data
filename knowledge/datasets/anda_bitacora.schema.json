@@ -1,0 +1,38 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "source_url",
+      "type": "string",
+      "format": "uri",
+      "description": "URL del módulo wp-integrate (vitacora_es/ o vitacora/).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "option_value",
+      "type": "string",
+      "description": "Valor del atributo value en el selector HTML de la bitácora.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "nombre_base",
+      "type": "string",
+      "description": "Nombre visible de la base de microdatos en la bitácora INE."
+    },
+    {
+      "name": "anio",
+      "type": "string",
+      "description": "Año o rango de años detectado en el nombre de la base."
+    },
+    {
+      "name": "matched_anda_id",
+      "type": "string",
+      "description": "Identificador ANDA emparejado heurísticamente (vacío si sin coincidencia)."
+    },
+    {
+      "name": "matched_anda_idno",
+      "type": "string",
+      "description": "Código DDI ANDA emparejado heurísticamente."
+    }
+  ]
+}

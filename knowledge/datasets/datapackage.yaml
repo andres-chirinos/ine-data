@@ -1,0 +1,40 @@
+name: ine-bolivia-estadisticas
+title: Estadísticas Oficiales y Catálogo ANDA del INE Bolivia
+description: Descriptor Frictionless v2.0 de los esquemas tabulares del catálogo ANDA, inventario WordPress y 15 familias tabulares normalizadas del INE Bolivia.
+license: NOASSERTION
+resources:
+  - name: anda_estudios
+    path: ../data/anda/estudios.csv
+    format: csv
+    mediatype: text/csv
+    schema: anda_estudios.schema.json
+  - name: anda_materiales_relacionados
+    path: ../data/anda/materiales_relacionados.csv
+    format: csv
+    mediatype: text/csv
+    schema: anda_materiales.schema.json
+  - name: anda_bitacora_microdatos
+    path: ../data/anda/bitacora_microdatos_ine.csv
+    format: csv
+    mediatype: text/csv
+    schema: anda_bitacora.schema.json
+  - name: wp_catalogo_documentos
+    path: ../data/documentos/catalogo_wp.csv
+    format: csv
+    mediatype: text/csv
+    schema: wp_catalogo.schema.json
+  - name: familias_catalogo
+    path: ../data/familias_catalogo.csv
+    format: csv
+    mediatype: text/csv
+    schema: familias_catalogo.schema.json
+  - name: catalogo_series
+    path: ../data/familias/catalogo_series.csv
+    format: csv
+    mediatype: text/csv
+    schema: catalogo_series.schema.json
+  - name: familia_datos
+    path: ../data/familias/agropecuaria_produccion/datos.csv
+    format: csv
+    mediatype: text/csv
+    schema: familia_datos.schema.json

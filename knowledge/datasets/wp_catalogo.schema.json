@@ -1,0 +1,61 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "url",
+      "type": "string",
+      "format": "uri",
+      "description": "URL normalizada del recurso (para Nextcloud termina en /download).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "origen_tipo",
+      "type": "string",
+      "description": "Tipo de origen del enlace.",
+      "constraints": {
+        "enum": ["nextcloud", "wp_file_download", "wp_upload"]
+      }
+    },
+    {
+      "name": "page_id",
+      "type": "integer",
+      "description": "Identificador numérico de la página o entrada WordPress."
+    },
+    {
+      "name": "page_slug",
+      "type": "string",
+      "description": "Slug de la página o entrada donde aparece el enlace."
+    },
+    {
+      "name": "page_title",
+      "type": "string",
+      "description": "Título limpio de la página o entrada."
+    },
+    {
+      "name": "page_url",
+      "type": "string",
+      "format": "uri",
+      "description": "URL pública de la página o entrada origen."
+    },
+    {
+      "name": "link_text",
+      "type": "string",
+      "description": "Texto visible del enlace en HTML."
+    },
+    {
+      "name": "categoria_slug",
+      "type": "string",
+      "description": "Categoría WP File Download cuando aplica."
+    },
+    {
+      "name": "filename_hint",
+      "type": "string",
+      "description": "Nombre de archivo inferido de la URL."
+    },
+    {
+      "name": "extension_hint",
+      "type": "string",
+      "description": "Extensión inferida de filename_hint."
+    }
+  ]
+}

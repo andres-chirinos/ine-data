@@ -1,0 +1,82 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "familia",
+      "type": "string",
+      "description": "Familia temática asignada (vacía para formularios excluidos)."
+    },
+    {
+      "name": "procesar",
+      "type": "string",
+      "description": "Indica si el archivo fue procesado en la etapa tidy.",
+      "constraints": { "enum": ["si", "no"] }
+    },
+    {
+      "name": "es_formulario",
+      "type": "string",
+      "description": "Indica si corresponde a un formulario o plantilla administrativa.",
+      "constraints": { "enum": ["si", "no"] }
+    },
+    {
+      "name": "motivo",
+      "type": "string",
+      "description": "Motivo de exclusión cuando procesar = no."
+    },
+    {
+      "name": "archivo",
+      "type": "string",
+      "description": "Nombre del archivo descargado.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "relpath",
+      "type": "string",
+      "description": "Ruta relativa registrada en el manifiesto (crudos/<page_slug>/<archivo>).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "extension",
+      "type": "string",
+      "description": "Extensión en minúsculas (.xlsx o .xls)."
+    },
+    {
+      "name": "size_bytes",
+      "type": "integer",
+      "description": "Tamaño del binario crudo en bytes."
+    },
+    {
+      "name": "publicacion",
+      "type": "date",
+      "description": "Fecha de publicación o período de referencia inferido (AAAA-MM-DD)."
+    },
+    {
+      "name": "requiere_conversion",
+      "type": "string",
+      "description": "Indica si el libro .xls requirió conversión con LibreOffice.",
+      "constraints": { "enum": ["si", "no"] }
+    },
+    {
+      "name": "duplicado",
+      "type": "string",
+      "description": "Indica si es un duplicado .ods de un .xlsx en el mismo directorio.",
+      "constraints": { "enum": ["si", "no"] }
+    },
+    {
+      "name": "sha256",
+      "type": "string",
+      "description": "Digest SHA-256 hexadecimal del documento original.",
+      "constraints": { "pattern": "^[a-f0-9]{64}$" }
+    },
+    {
+      "name": "status_descarga",
+      "type": "string",
+      "description": "Estado reportado por manifiesto.csv."
+    },
+    {
+      "name": "page_slug",
+      "type": "string",
+      "description": "Slug WordPress de la página de origen."
+    }
+  ]
+}

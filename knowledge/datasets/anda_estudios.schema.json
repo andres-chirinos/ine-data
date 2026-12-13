@@ -1,0 +1,130 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Identificador numérico interno del estudio en ANDA.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "idno",
+      "type": "string",
+      "description": "Código canónico DDI del estudio (p. ej. BOL-INE-EH-2025).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Título oficial del estudio.",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "repositoryid",
+      "type": "string",
+      "description": "Colección ANDA (ENCUESTAS, REGISTROS_ESTADISTICOS, CENSOS, INDICADORES, ESTADISTICAS_AGREGADAS, central)."
+    },
+    {
+      "name": "year_start",
+      "type": "integer",
+      "description": "Año de inicio del operativo (0 si no especificado en ANDA)."
+    },
+    {
+      "name": "year_end",
+      "type": "integer",
+      "description": "Año de cierre del operativo (0 si no especificado en ANDA)."
+    },
+    {
+      "name": "form_model",
+      "type": "string",
+      "description": "Modelo de acceso declarado en ANDA.",
+      "constraints": {
+        "enum": ["data_na", "public", "remote", "licensed"]
+      }
+    },
+    {
+      "name": "estado_acceso",
+      "type": "string",
+      "description": "Clasificación normalizada de accesibilidad a microdatos.",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "libre_directo",
+          "libre_redatam",
+          "pedible_login_publico",
+          "pedible_solicitud_ine",
+          "pedible_licencia"
+        ]
+      }
+    },
+    {
+      "name": "accion_acceso",
+      "type": "string",
+      "description": "Instrucción accionable con la URL exacta de descarga o solicitud."
+    },
+    {
+      "name": "link_da",
+      "type": "string",
+      "description": "Enlace externo directo reportado en ANDA o detectado en get-microdata."
+    },
+    {
+      "name": "vitacora_match",
+      "type": "string",
+      "description": "Coincidencias emparejadas en bitacora_microdatos_ine.csv."
+    },
+    {
+      "name": "n_archivos_datos",
+      "type": "integer",
+      "description": "Número de archivos de datos documentados en /data-dictionary."
+    },
+    {
+      "name": "n_variables",
+      "type": "integer",
+      "description": "Total de variables documentadas en el diccionario DDI."
+    },
+    {
+      "name": "n_materiales",
+      "type": "integer",
+      "description": "Cantidad de materiales relacionados descargables."
+    },
+    {
+      "name": "url_ficha",
+      "type": "string",
+      "format": "uri",
+      "description": "URL de la ficha pública en ANDA."
+    },
+    {
+      "name": "url_ddi_json",
+      "type": "string",
+      "format": "uri",
+      "description": "Endpoint de exportación DDI en formato JSON."
+    },
+    {
+      "name": "url_get_microdata",
+      "type": "string",
+      "format": "uri",
+      "description": "Ruta de solicitud o acceso a microdatos en ANDA."
+    },
+    {
+      "name": "cobertura",
+      "type": "string",
+      "description": "Cobertura geográfica declarada en el DDI."
+    },
+    {
+      "name": "unidad_analisis",
+      "type": "string",
+      "description": "Unidad de observación o análisis."
+    },
+    {
+      "name": "productor",
+      "type": "string",
+      "description": "Entidad productora y rol DDI."
+    },
+    {
+      "name": "resumen",
+      "type": "string",
+      "description": "Abstract o notas metodológicas extraídas del DDI."
+    }
+  ],
+  "primaryKey": ["id"]
+}
