@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datasets/catalogo_anda_ine",
+  "resources": [
+    {
+      "id": "anda-estudios-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/anda/estudios.csv",
+      "contract_ref": "datasets/anda_estudios.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 965114
+    },
+    {
+      "id": "anda-materiales-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/anda/materiales_relacionados.csv",
+      "contract_ref": "datasets/anda_materiales.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 358338
+    },
+    {
+      "id": "anda-bitacora-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/anda/bitacora_microdatos_ine.csv",
+      "contract_ref": "datasets/anda_bitacora.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 65536
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datasets/familias_documentos_ine",
+  "resources": [
+    {
+      "id": "catalogo-series-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/catalogo_series.csv",
+      "contract_ref": "datasets/catalogo_series.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12928012
+    },
+    {
+      "id": "familias-catalogo-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias_catalogo.csv",
+      "contract_ref": "datasets/familias_catalogo.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 77696
+    },
+    {
+      "id": "familia-agropecuaria-produccion-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/agropecuaria_produccion/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 29735162
+    },
+    {
+      "id": "familia-atencion-usuario-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/atencion_usuario/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2219274
+    },
+    {
+      "id": "familia-comercio-exterior-parquet",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/comercio_exterior/datos.parquet",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 3300754
+    },
+    {
+      "id": "familia-construccion-vivienda-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/construccion_vivienda/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 27177254
+    },
+    {
+      "id": "familia-cuentas-nacionales-pib-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/cuentas_nacionales_pib/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2532034
+    },
+    {
+      "id": "familia-demografia-salud-educacion-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/demografia_salud_educacion/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6184172
+    },
+    {
+      "id": "familia-empleo-remuneraciones-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/empleo_remuneraciones/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 76846914
+    },
+    {
+      "id": "familia-encuestas-sociales-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/encuestas_sociales/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 4341480
+    },
+    {
+      "id": "familia-hidrocarburos-mineria-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/hidrocarburos_mineria/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 10410950
+    },
+    {
+      "id": "familia-industria-manufacturera-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/industria_manufacturera/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1117094
+    },
+    {
+      "id": "familia-matrices-insumo-producto-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/matrices_insumo_producto/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2188358
+    },
+    {
+      "id": "familia-medio-ambiente-clima-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/medio_ambiente_clima/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 12181464
+    },
+    {
+      "id": "familia-precios-ipc-parquet",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/precios_ipc/datos.parquet",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2140702
+    },
+    {
+      "id": "familia-transporte-comunicaciones-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/transporte_comunicaciones/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 5705468
+    },
+    {
+      "id": "familia-turismo-servicios-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias/turismo_servicios/datos.csv",
+      "contract_ref": "datasets/familia_datos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 8796454
+    }
+  ]
+}

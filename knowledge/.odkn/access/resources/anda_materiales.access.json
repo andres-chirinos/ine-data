@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "resources/anda_materiales",
+  "resources": [
+    {
+      "id": "anda-materiales-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/anda/materiales_relacionados.csv",
+      "contract_ref": "datasets/anda_materiales.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 358338
+    }
+  ]
+}
