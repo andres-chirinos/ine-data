@@ -1,4 +1,4 @@
-import boliviaGeo from '../data/bolivia-deptos.json';
+import boliviaGeoRaw from '../data/bolivia-deptos.json';
 import {
   PALETTE,
   PLOT_STYLE,
@@ -8,7 +8,10 @@ import {
   fetchJson,
   fmtInt,
   renderSortableTable,
+  rewindForD3Geo,
 } from './runtime.js';
+
+const boliviaGeo = rewindForD3Geo(boliviaGeoRaw);
 
 export async function mountTerritorio() {
   const territorio = await fetchJson('territorio.json');

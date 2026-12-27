@@ -163,6 +163,19 @@ def run_suite() -> None:
             page.goto(f"http://127.0.0.1:{port}/territorio/", wait_until="networkidle")
             page.wait_for_timeout(800)
             assert page.locator("#territorio-map-chart svg").count() >= 1
+            unique_boxes = page.evaluate(
+                """() => {
+                    const paths = [...document.querySelectorAll('#territorio-map-chart svg path')];
+                    const boxes = new Set(
+                        paths.map((p) => {
+                            const b = p.getBBox();
+                            return `${Math.round(b.x)}:${Math.round(b.y)}:${Math.round(b.width)}:${Math.round(b.height)}`;
+                        })
+                    );
+                    return boxes.size;
+                }"""
+            )
+            assert unique_boxes >= 9, f"Expected >= 9 distinct department polygons, got {unique_boxes}"
             assert page.locator("#territorio-table tbody tr").count() == 9
             page.select_option("#territorio-family-select", "precios_ipc")
             page.wait_for_timeout(600)

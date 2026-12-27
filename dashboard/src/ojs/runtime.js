@@ -341,3 +341,58 @@ export function renderSortableTable({
   el.appendChild(status);
   el.appendChild(region);
 }
+
+function ringSignedArea(ring) {
+  let area = 0;
+  for (let i = 0; i < ring.length - 1; i++) {
+    const [x1, y1] = ring[i];
+    const [x2, y2] = ring[i + 1];
+    area += x1 * y2 - x2 * y1;
+  }
+  return area / 2;
+}
+
+function rewindPolygonCoords(rings) {
+  return rings.map((ring, idx) => {
+    const copy = ring.map((pt) => [pt[0], pt[1]]);
+    const area = ringSignedArea(copy);
+    if ((idx === 0 && area > 0) || (idx > 0 && area < 0)) {
+      copy.reverse();
+    }
+    return copy;
+  });
+}
+
+function rewindGeometry(geometry) {
+  if (!geometry) return geometry;
+  if (geometry.type === 'Polygon') {
+    return { ...geometry, coordinates: rewindPolygonCoords(geometry.coordinates) };
+  }
+  if (geometry.type === 'MultiPolygon') {
+    return {
+      ...geometry,
+      coordinates: geometry.coordinates.map(rewindPolygonCoords),
+    };
+  }
+  return geometry;
+}
+
+export function rewindForD3Geo(geojson) {
+  if (!geojson || typeof geojson !== 'object') return geojson;
+  if (geojson.type === 'FeatureCollection') {
+    return {
+      ...geojson,
+      features: geojson.features.map((f) => ({
+        ...f,
+        geometry: rewindGeometry(f.geometry),
+      })),
+    };
+  }
+  if (geojson.type === 'Feature') {
+    return {
+      ...geojson,
+      geometry: rewindGeometry(geojson.geometry),
+    };
+  }
+  return rewindGeometry(geojson);
+}
