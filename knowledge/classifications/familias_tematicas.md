@@ -30,7 +30,7 @@ x-odkn:
         - "Familias estadísticas INE Bolivia"
   metadata:
     - path: /classifications/datapackage.yaml
-      sha256: 8bb777c691385549956232d26851bc5dfcb6eb7d119136d245d2d8a6432c55e5
+      sha256: ccc902e40c56551d2d86bafd2e22e1c3f0f0e9fc861c6a6af7932596cb9bda4c
       standard: datapackage/2.0
   contracts:
     - path: /classifications/classification.schema.json

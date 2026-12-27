@@ -34,7 +34,7 @@ from urllib3.util.retry import Retry
 
 BASE_WP_API = "https://www.ine.gob.bo/wp-json/wp/v2"
 BASE_SITE_URL = "https://www.ine.gob.bo"
-DEFAULT_OUTDIR = Path(__file__).resolve().parents[3] / "data" / "documentos"
+DEFAULT_OUTDIR = Path(__file__).resolve().parents[4] / "data" / "documentos"
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 ine-data-scraper/1.0"

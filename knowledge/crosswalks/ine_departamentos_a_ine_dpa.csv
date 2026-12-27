@@ -1,0 +1,14 @@
+source_code,target_code,valid_from,valid_to,cardinality,weight,rule_ref
+CHUQUISACA,01,1976-01-01,,N:1,,/rules/normalizacion_geografica_ine.md
+SUCRE,01,1976-01-01,,N:1,,/rules/normalizacion_geografica_ine.md
+LA_PAZ,02,1976-01-01,,N:1,,/rules/normalizacion_geografica_ine.md
+EL_ALTO,02,1976-01-01,,N:1,,/rules/normalizacion_geografica_ine.md
+COCHABAMBA,03,1976-01-01,,1:1,,/rules/normalizacion_geografica_ine.md
+ORURO,04,1976-01-01,,1:1,,/rules/normalizacion_geografica_ine.md
+POTOSI,05,1976-01-01,,1:1,,/rules/normalizacion_geografica_ine.md
+TARIJA,06,1976-01-01,,1:1,,/rules/normalizacion_geografica_ine.md
+SANTA_CRUZ,07,1976-01-01,,1:1,,/rules/normalizacion_geografica_ine.md
+BENI,08,1976-01-01,,N:1,,/rules/normalizacion_geografica_ine.md
+TRINIDAD,08,1976-01-01,,N:1,,/rules/normalizacion_geografica_ine.md
+PANDO,09,1976-01-01,,N:1,,/rules/normalizacion_geografica_ine.md
+COBIJA,09,1976-01-01,,N:1,,/rules/normalizacion_geografica_ine.md

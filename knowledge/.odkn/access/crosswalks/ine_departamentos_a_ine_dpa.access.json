@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "crosswalks/ine_departamentos_a_ine_dpa",
+  "resources": [
+    {
+      "id": "ine-departamentos-a-ine-dpa-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "crosswalks/ine_departamentos_a_ine_dpa.csv",
+      "contract_ref": "crosswalks/crosswalk.schema.json",
+      "connector_id": "duckdb-tabular",
+      "capabilities": [
+        "filter",
+        "projection",
+        "aggregation"
+      ],
+      "max_bytes_hint": 65536
+    }
+  ]
+}

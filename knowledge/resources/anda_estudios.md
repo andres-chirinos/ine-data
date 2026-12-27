@@ -2,7 +2,7 @@
 type: Tabular Resource
 title: estudios.csv — catálogo de estudios ANDA del INE
 description: Inventario de los 121 estudios de ANDA del INE Bolivia con clasificación de acceso a microdatos, conteo de variables, materiales y enlace con bitácoras libres.
-resource: /data/anda/estudios.csv
+resource: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/anda/estudios.csv
 tags:
 - csv
 - anda
@@ -34,7 +34,7 @@ x-odkn:
       en: estudios.csv — INE ANDA studies catalog
   metadata:
   - path: /datasets/datapackage.yaml
-    sha256: e8eaf38d249b0c383cfa4f21fd005778330a04092eaa1407378da4c337d0af65
+    sha256: 5564328eb6fdc95d379741045eb88cdf7e426e7bf8e005b110b0d242d88d690b
     standard: datapackage/2.0
     format: yaml
   contracts:
@@ -43,9 +43,9 @@ x-odkn:
     standard: tableschema/2.0
     format: json
   distributions:
-  - path: /data/anda/estudios.csv
-    sha256: 67a61ec0cba5371af7c67f7a4bfbbe43ab55706d3b4cbdb1bb5b64cb9c9af2cb
-    byte_size: 482557
+  - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/anda/estudios.csv
+    sha256: 91944aeebdcecee41ec206412ae3d1dbfdd663ae1e5dbc995f66372b78133f8f
+    byte_size: 482435
     media_type: text/csv
     format: csv
   lineage:
@@ -65,55 +65,20 @@ x-odkn:
 
 # estudios.csv
 
-## Description & Domain Context
+## Contexto y Alcance
 
-Tabla maestra de los **121 estudios** publicados en el Archivo Nacional de Datos (ANDA) del INE Bolivia (`censos`, `encuestas`, `registros estadísticos`, `estadísticas agregadas` e `indicadores`).[^anda-ine] Cruza los metadatos DDI JSON y el sondeo de `/get-microdata` con las bitácoras públicas de descarga del portal web del INE. El contrato físico de sus 21 columnas vive en [anda_estudios.schema.json](../datasets/anda_estudios.schema.json).[^contrato-dp]
+Tabla maestra de los **121 estudios** publicados en el Archivo Nacional de Datos (ANDA) del INE Bolivia (`censos`, `encuestas`, `registros estadísticos`, `estadísticas agregadas` e `indicadores`).[^anda-ine] Cruza los metadatos DDI JSON y el sondeo de `/get-microdata` con las bitácoras públicas de descarga del portal web del INE.
 
-* **Filas:** 121
-* **Columnas:** 21
-* **Tamaño:** 482.557 bytes
-* **SHA-256:** `sha256:67a61ec0cba5371af7c67f7a4bfbbe43ab55706d3b4cbdb1bb5b64cb9c9af2cb`
+## Contrato Técnico y Semántica
 
-## Data Dictionary & Semantic Anchors
+Siguiendo el principio *Contract-First DRY*, los tipos físicos, restricciones y clave primaria (`id`) de las **21 columnas** se declaran exclusivamente en [anda_estudios.schema.json](../datasets/anda_estudios.schema.json) y [datapackage.yaml](../datasets/datapackage.yaml).[^contrato-dp]
 
-| Columna | Tipo | Descripción |
-| :--- | :--- | :--- |
-| `id` | string | Identificador numérico interno del estudio en ANDA. |
-| `idno` | string | Código canónico DDI (p. ej. `BOL-INE-EH-2025`). |
-| `title` | string | Título oficial del estudio. |
-| `repositoryid` | string | Colección ANDA (`ENCUESTAS`, `REGISTROS_ESTADISTICOS`, `CENSOS`, `INDICADORES`, `ESTADISTICAS_AGREGADAS`, `central`). |
-| `year_start` | integer | Año de inicio del operativo (`0` si no especificado en ANDA). |
-| `year_end` | integer | Año de cierre del operativo (`0` si no especificado en ANDA). |
-| `form_model` | string | Modelo de acceso declarado en ANDA (`data_na`, `public`, `remote`, `licensed`). |
-| `estado_acceso` | string | Clasificación normalizada ([Variable `estado_acceso`](../variables/estado_acceso.md)). |
-| `accion_acceso` | string | Instrucción accionable con la URL exacta de descarga o solicitud. |
-| `link_da` | string | Enlace externo directo reportado en ANDA o detectado en `get-microdata`. |
-| `vitacora_match` | string | Coincidencias emparejadas en `bitacora_microdatos_ine.csv`. |
-| `n_archivos_datos` | integer | Número de archivos de datos documentados en `/data-dictionary`. |
-| `n_variables` | integer | Total de variables documentadas en el diccionario DDI. |
-| `n_materiales` | integer | Cantidad de materiales relacionados descargables. |
-| `url_ficha` | string | URL de la ficha pública en ANDA. |
-| `url_ddi_json` | string | Endpoint de exportación DDI en formato JSON. |
-| `url_get_microdata` | string | Ruta de solicitud o acceso a microdatos en ANDA. |
-| `cobertura` | string | Cobertura geográfica declarada en el DDI. |
-| `unidad_analisis` | string | Unidad de observación o análisis. |
-| `productor` | string | Entidad productora y rol DDI. |
-| `resumen` | string | Abstract o notas metodológicas extraídas del DDI. |
+* **Semántica de accesibilidad:** consulte la variable [Estado de Acceso a Microdatos](../variables/estado_acceso.md), el vocabulario [Estados de Acceso ANDA](../classifications/estados_acceso_anda.md) y [Reglas de Clasificación de Acceso](../rules/acceso_microdatos_anda.md).
+* **Distribución física en el repositorio:** `data/anda/estudios.csv` (121 filas, 482.435 bytes, UTF-8 LF).
 
-## Operational Interaction & Example Queries
+## Consulta de Ejemplo
 
-```sql
--- Conteo de estudios por estado de acceso y variables documentadas
-SELECT estado_acceso, count(*) AS estudios, sum(CAST(n_variables AS INTEGER)) AS variables
-FROM read_csv_auto('data/anda/estudios.csv')
-GROUP BY estado_acceso
-ORDER BY estudios DESC;
-```
-
-## Archivo y notas
-
-* Archivo físico: [estudios.csv](../data/anda/estudios.csv)
-* Revisa las [limitaciones de emparejamiento y cobertura](../references/limitaciones.md) antes de automatizar solicitudes.
+Ver el cómputo reproducible [Resumen de Estudios y Variables ANDA por Estado de Acceso](../computations/resumen_acceso_anda.md) y revisar las [limitaciones de emparejamiento y cobertura](../references/limitaciones.md) antes de automatizar solicitudes.
 
 [^anda-ine]: API de búsqueda del catálogo ANDA INE (`anda.ine.gob.bo`).
 [^contrato-dp]: Descriptor Frictionless `datasets/datapackage.yaml` y `anda_estudios.schema.json`.

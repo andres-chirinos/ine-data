@@ -1,0 +1,117 @@
+---
+import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
+import KpiGrid from '../../components/KpiGrid.astro';
+
+const dialogAttrs = { closedby: 'any' } as Record<string, string>;
+
+const kpis = [
+  { label: 'Estudios', value: '121', note: 'Período 1976–2025' },
+  { label: 'Libres', value: '34', note: 'Descarga directa o consulta en línea', tone: 'ok' as const },
+  { label: 'Pedibles', value: '87', note: 'Solicitud formal o cuenta gratuita', tone: 'warn' as const },
+  { label: 'Documentos', value: '805', note: 'Cuestionarios y fichas técnicas' },
+];
+---
+
+<InstitutionalLayout
+  title="Catálogo"
+  subtitle="Archivo nacional de censos, encuestas de hogares, registros estadísticos y cuestionarios públicos."
+  activeRoute="/catalogo/"
+>
+  <KpiGrid items={kpis} ariaLabel="Resumen del catálogo" />
+
+  <section class="panel" aria-labelledby="sec-colecciones">
+    <div class="panel-header">
+      <h2 id="sec-colecciones">Colecciones</h2>
+    </div>
+    <p class="panel-desc">
+      Distribución de los 121 estudios nacionales por tipo de operación estadística.
+    </p>
+    <div id="cat-collections-chart" class="ojs-chart" data-testid="cat-collections-chart"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-catalogo-explorar">
+    <div class="panel-header">
+      <h2 id="sec-catalogo-explorar">Explorar</h2>
+    </div>
+    <p class="panel-desc">
+      Alterne entre el listado de estudios y sus cuestionarios públicos; pulse una fila para abrir la ficha detallada.
+    </p>
+
+    <div class="tab-bar" role="tablist" aria-label="Vistas del catálogo">
+      <button
+        id="cat-tab-estudios"
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="true"
+        data-testid="cat-tab-estudios"
+      >
+        Estudios
+      </button>
+      <button
+        id="cat-tab-materiales"
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        data-testid="cat-tab-materiales"
+      >
+        Materiales
+      </button>
+    </div>
+
+    <div class="ojs-controls">
+      <div class="ojs-control-slot">
+        <label for="cat-access-filter">Acceso</label>
+        <select id="cat-access-filter" data-testid="cat-access-filter">
+          <option value="todos">Todos</option>
+          <option value="libre">Libre</option>
+          <option value="pedible">Pedible</option>
+        </select>
+      </div>
+
+      <div class="ojs-control-slot wide">
+        <label for="cat-search-input">Buscar</label>
+        <input
+          id="cat-search-input"
+          type="search"
+          placeholder="Filtrar por código, título, colección o documento…"
+          autocomplete="off"
+          data-testid="cat-search-input"
+        />
+      </div>
+    </div>
+
+    <div id="cat-status" class="ojs-status" role="status"></div>
+    <div id="cat-table-container"></div>
+  </section>
+
+  <dialog
+    id="cat-detail-dialog"
+    class="inst-dialog"
+    aria-labelledby="cat-detail-title"
+    data-testid="cat-detail-dialog"
+    {...dialogAttrs}
+  >
+    <div class="inst-dialog-header">
+      <h2 id="cat-detail-title" class="inst-dialog-title">Detalle</h2>
+      <button
+        type="button"
+        class="inst-dialog-close"
+        data-dialog-close
+        aria-label="Cerrar detalle"
+      >
+        Cerrar
+      </button>
+    </div>
+    <div id="cat-detail-body" class="inst-dialog-body"></div>
+  </dialog>
+</InstitutionalLayout>
+
+<script>
+  import { mountCatalogo } from '../../ojs/catalogo.ojs.js';
+
+  mountCatalogo().catch((err) => {
+    console.error('Error al cargar el catálogo:', err);
+  });
+</script>

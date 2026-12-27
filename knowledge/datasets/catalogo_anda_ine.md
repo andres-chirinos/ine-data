@@ -2,7 +2,7 @@
 type: Dataset
 title: Catálogo ANDA del INE Bolivia (121 estudios DDI)
 description: Inventario completo de los 121 estudios del Archivo Nacional de Datos (ANDA) del INE Bolivia clasificados según acceso libre directo, Redatam, cuenta pública, solicitud formal o licencia externa.
-resource: /data/anda/estudios.csv
+resource: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/anda/estudios.csv
 tags:
 - ine
 - anda
@@ -55,7 +55,7 @@ x-odkn:
     - -9.67
   metadata:
   - path: /datasets/datapackage.yaml
-    sha256: e8eaf38d249b0c383cfa4f21fd005778330a04092eaa1407378da4c337d0af65
+    sha256: 5564328eb6fdc95d379741045eb88cdf7e426e7bf8e005b110b0d242d88d690b
     standard: datapackage/2.0
     format: yaml
     license: NOASSERTION
@@ -63,7 +63,7 @@ x-odkn:
       name: Instituto Nacional de Estadística (INE)
       ref: https://www.ine.gob.bo/
   - path: /datapackage.json
-    sha256: a5bf981049e85709154e58eb8553fa49983ca27b1edde5c6d31fc6c3ef7e99a9
+    sha256: 6f6fe8aff8d6bc4e4367595142696b015a7a51da4919a59a6045611ade5d3649
     standard: datapackage/2.0
     format: json
     license: NOASSERTION
@@ -84,21 +84,21 @@ x-odkn:
     format: json
     title: Table Schema v2.0 de bitacora_microdatos_ine.csv (6 columnas)
   distributions:
-  - path: /data/anda/estudios.csv
-    sha256: 67a61ec0cba5371af7c67f7a4bfbbe43ab55706d3b4cbdb1bb5b64cb9c9af2cb
-    byte_size: 482557
+  - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/anda/estudios.csv
+    sha256: 91944aeebdcecee41ec206412ae3d1dbfdd663ae1e5dbc995f66372b78133f8f
+    byte_size: 482435
     media_type: text/csv
     format: csv
     title: Catálogo de 121 estudios DDI del INE
-  - path: /data/anda/materiales_relacionados.csv
-    sha256: 68817fe68f4e6375dcd2cce3dc1e5f018847296a9c71a40d49cab7bf13335fdb
-    byte_size: 179169
+  - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/anda/materiales_relacionados.csv
+    sha256: f28ab6c4f393c866e68e03d052eda987e67e04b4343fb45dcf7b2ed32b111656
+    byte_size: 178363
     media_type: text/csv
     format: csv
     title: Inventario de 805 materiales relacionados en ANDA
-  - path: /data/anda/bitacora_microdatos_ine.csv
-    sha256: b7b58350b69133939652f92990f4dc7a9558d018b2f7cc59fc84848d328213db
-    byte_size: 6650
+  - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/anda/bitacora_microdatos_ine.csv
+    sha256: 94367f1bddb3eafd33a4fc659e91a2fc9afd0bfd6de8a423c3c946be92629722
+    byte_size: 6594
     media_type: text/csv
     format: csv
     title: Cruce de 55 bases en bitácoras públicas INE
@@ -127,6 +127,8 @@ x-odkn:
     path: /classifications/estados_acceso_anda.md
   - predicate: skos:related
     path: /rules/acceso_microdatos_anda.md
+  - predicate: skos:related
+    path: /computations/resumen_acceso_anda.md
 ---
 
 # Catálogo ANDA del INE Bolivia (121 estudios DDI)

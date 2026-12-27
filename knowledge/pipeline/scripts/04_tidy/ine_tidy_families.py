@@ -1928,7 +1928,7 @@ def _process_family(
 
 def main() -> int:
     """Punto de entrada CLI para extraer hojas del INE a formato tidy por familia."""
-    data_dir = Path(__file__).resolve().parents[3] / "data"
+    data_dir = Path(__file__).resolve().parents[4] / "data"
     parser = argparse.ArgumentParser(description="Normaliza documentos INE en familias tidy.")
     parser.add_argument("--docs", type=Path, default=data_dir / "documentos")
     parser.add_argument("--catalogo", type=Path, default=data_dir / "familias" / "catalogo.csv")

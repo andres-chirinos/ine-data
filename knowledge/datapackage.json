@@ -33,11 +33,11 @@
   "resources": [
     {
       "name": "anda_estudios",
-      "path": "data/anda/estudios.csv",
+      "path": "../data/anda/estudios.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 482557,
-      "hash": "sha256:67a61ec0cba5371af7c67f7a4bfbbe43ab55706d3b4cbdb1bb5b64cb9c9af2cb",
+      "bytes": 482435,
+      "hash": "sha256:91944aeebdcecee41ec206412ae3d1dbfdd663ae1e5dbc995f66372b78133f8f",
       "rows": 121,
       "columns": 21,
       "schema": {
@@ -150,7 +150,7 @@
           {
             "tool": "ine_anda_scraper.py",
             "type": "python",
-            "hash": "sha256:ce5ec7656b74adf4ff6c5803a680ef2a9247d6e7b6a7a3a8320e4cecf64bc0d3",
+            "hash": "sha256:3996d69bbbdcd40cafe7bc845a3625f57f57a4dec8d0a4f48439b95f03646d6e",
             "description": "Consulta el catálogo ANDA, metadatos DDI JSON, materiales relacionados y bitácoras INE."
           }
         ]
@@ -158,11 +158,11 @@
     },
     {
       "name": "anda_materiales_relacionados",
-      "path": "data/anda/materiales_relacionados.csv",
+      "path": "../data/anda/materiales_relacionados.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 179169,
-      "hash": "sha256:68817fe68f4e6375dcd2cce3dc1e5f018847296a9c71a40d49cab7bf13335fdb",
+      "bytes": 178363,
+      "hash": "sha256:f28ab6c4f393c866e68e03d052eda987e67e04b4343fb45dcf7b2ed32b111656",
       "rows": 805,
       "columns": 9,
       "schema": {
@@ -217,7 +217,7 @@
           {
             "tool": "ine_anda_scraper.py",
             "type": "python",
-            "hash": "sha256:ce5ec7656b74adf4ff6c5803a680ef2a9247d6e7b6a7a3a8320e4cecf64bc0d3",
+            "hash": "sha256:3996d69bbbdcd40cafe7bc845a3625f57f57a4dec8d0a4f48439b95f03646d6e",
             "description": "Consulta el catálogo ANDA, metadatos DDI JSON, materiales relacionados y bitácoras INE."
           }
         ]
@@ -225,11 +225,11 @@
     },
     {
       "name": "anda_bitacora_microdatos",
-      "path": "data/anda/bitacora_microdatos_ine.csv",
+      "path": "../data/anda/bitacora_microdatos_ine.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 6650,
-      "hash": "sha256:b7b58350b69133939652f92990f4dc7a9558d018b2f7cc59fc84848d328213db",
+      "bytes": 6594,
+      "hash": "sha256:94367f1bddb3eafd33a4fc659e91a2fc9afd0bfd6de8a423c3c946be92629722",
       "rows": 55,
       "columns": 6,
       "schema": {
@@ -272,7 +272,7 @@
           {
             "tool": "ine_anda_scraper.py",
             "type": "python",
-            "hash": "sha256:ce5ec7656b74adf4ff6c5803a680ef2a9247d6e7b6a7a3a8320e4cecf64bc0d3",
+            "hash": "sha256:3996d69bbbdcd40cafe7bc845a3625f57f57a4dec8d0a4f48439b95f03646d6e",
             "description": "Consulta el catálogo ANDA, metadatos DDI JSON, materiales relacionados y bitácoras INE."
           }
         ]
@@ -280,11 +280,11 @@
     },
     {
       "name": "wp_catalogo_documentos",
-      "path": "data/documentos/catalogo_wp.csv",
+      "path": "../data/documentos/catalogo_wp.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 843349,
-      "hash": "sha256:de17da2e9aced540be6b73989f870669f05ef39abca6f67d26c8d40a0d7f73ad",
+      "bytes": 840970,
+      "hash": "sha256:8f3ff700c308f874677b70f3568fe6e0fd4aa62c4ea623780d8b0a50082f7145",
       "rows": 2378,
       "columns": 10,
       "schema": {
@@ -343,7 +343,7 @@
           {
             "tool": "ine_wp_scraper.py",
             "type": "python",
-            "hash": "sha256:4e9f5f99e33d4e6f7da0cd68253ad8c6bc8d83e726edc2b985550a89127cafdd",
+            "hash": "sha256:dd1cef746716e65a44f8e59a7a7189e5a8e7acaa5ad44f5f7773c9ce391ff48d",
             "description": "Rastrea páginas y entradas WordPress del INE, cataloga enlaces y descarga tabulares."
           }
         ]
@@ -351,11 +351,11 @@
     },
     {
       "name": "familias_catalogo",
-      "path": "data/familias_catalogo.csv",
+      "path": "../data/familias_catalogo.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 38848,
-      "hash": "sha256:8f64dfa1b603c32cdbf5af3b4ca95eb75a6b47683f7c970a05757323e3a4f206",
+      "bytes": 38727,
+      "hash": "sha256:91170f183cb1e7976db0496935574a276b5daf54a886e191dcf8a85b10a0201a",
       "rows": 120,
       "columns": 14,
       "schema": {
@@ -431,7 +431,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica los documentos del manifiesto en 15 familias temáticas y genera el catálogo."
           }
         ]
@@ -439,7 +439,7 @@
     },
     {
       "name": "familias_resumen",
-      "path": "data/familias_resumen.json",
+      "path": "../data/familias_resumen.json",
       "format": "json",
       "mediatype": "application/json",
       "bytes": 766,
@@ -457,7 +457,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica los documentos del manifiesto en 15 familias temáticas y genera el catálogo."
           }
         ]
@@ -465,7 +465,7 @@
     },
     {
       "name": "familia_agropecuaria_produccion",
-      "path": "data/familias/agropecuaria_produccion/datos.csv",
+      "path": "../data/familias/agropecuaria_produccion/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 14867581,
@@ -500,7 +500,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "agropecuaria_produccion"
@@ -509,7 +509,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "agropecuaria_produccion"
@@ -520,7 +520,7 @@
     },
     {
       "name": "familia_atencion_usuario",
-      "path": "data/familias/atencion_usuario/datos.csv",
+      "path": "../data/familias/atencion_usuario/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 1109637,
@@ -548,7 +548,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "atencion_usuario"
@@ -557,7 +557,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "atencion_usuario"
@@ -568,7 +568,7 @@
     },
     {
       "name": "familia_comercio_exterior",
-      "path": "data/familias/comercio_exterior/datos.parquet",
+      "path": "../data/familias/comercio_exterior/datos.parquet",
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "bytes": 1650377,
@@ -631,7 +631,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "comercio_exterior"
@@ -640,7 +640,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "comercio_exterior"
@@ -651,7 +651,7 @@
     },
     {
       "name": "familia_construccion_vivienda",
-      "path": "data/familias/construccion_vivienda/datos.csv",
+      "path": "../data/familias/construccion_vivienda/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 13588627,
@@ -714,7 +714,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "construccion_vivienda"
@@ -723,7 +723,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "construccion_vivienda"
@@ -734,7 +734,7 @@
     },
     {
       "name": "familia_cuentas_nacionales_pib",
-      "path": "data/familias/cuentas_nacionales_pib/datos.csv",
+      "path": "../data/familias/cuentas_nacionales_pib/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 1266017,
@@ -790,7 +790,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "cuentas_nacionales_pib"
@@ -799,7 +799,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "cuentas_nacionales_pib"
@@ -810,7 +810,7 @@
     },
     {
       "name": "familia_demografia_salud_educacion",
-      "path": "data/familias/demografia_salud_educacion/datos.csv",
+      "path": "../data/familias/demografia_salud_educacion/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 3092086,
@@ -887,7 +887,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "demografia_salud_educacion"
@@ -896,7 +896,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "demografia_salud_educacion"
@@ -907,7 +907,7 @@
     },
     {
       "name": "familia_empleo_remuneraciones",
-      "path": "data/familias/empleo_remuneraciones/datos.csv",
+      "path": "../data/familias/empleo_remuneraciones/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 38423457,
@@ -1180,7 +1180,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "empleo_remuneraciones"
@@ -1189,7 +1189,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "empleo_remuneraciones"
@@ -1200,7 +1200,7 @@
     },
     {
       "name": "familia_encuestas_sociales",
-      "path": "data/familias/encuestas_sociales/datos.csv",
+      "path": "../data/familias/encuestas_sociales/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 2170740,
@@ -1277,7 +1277,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "encuestas_sociales"
@@ -1286,7 +1286,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "encuestas_sociales"
@@ -1297,7 +1297,7 @@
     },
     {
       "name": "familia_hidrocarburos_mineria",
-      "path": "data/familias/hidrocarburos_mineria/datos.csv",
+      "path": "../data/familias/hidrocarburos_mineria/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 5205475,
@@ -1346,7 +1346,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "hidrocarburos_mineria"
@@ -1355,7 +1355,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "hidrocarburos_mineria"
@@ -1366,7 +1366,7 @@
     },
     {
       "name": "familia_industria_manufacturera",
-      "path": "data/familias/industria_manufacturera/datos.csv",
+      "path": "../data/familias/industria_manufacturera/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 558547,
@@ -1408,7 +1408,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "industria_manufacturera"
@@ -1417,7 +1417,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "industria_manufacturera"
@@ -1428,7 +1428,7 @@
     },
     {
       "name": "familia_matrices_insumo_producto",
-      "path": "data/familias/matrices_insumo_producto/datos.csv",
+      "path": "../data/familias/matrices_insumo_producto/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 1094179,
@@ -1456,7 +1456,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "matrices_insumo_producto"
@@ -1465,7 +1465,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "matrices_insumo_producto"
@@ -1476,7 +1476,7 @@
     },
     {
       "name": "familia_medio_ambiente_clima",
-      "path": "data/familias/medio_ambiente_clima/datos.csv",
+      "path": "../data/familias/medio_ambiente_clima/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 6090732,
@@ -1532,7 +1532,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "medio_ambiente_clima"
@@ -1541,7 +1541,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "medio_ambiente_clima"
@@ -1552,7 +1552,7 @@
     },
     {
       "name": "familia_precios_ipc",
-      "path": "data/familias/precios_ipc/datos.parquet",
+      "path": "../data/familias/precios_ipc/datos.parquet",
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "bytes": 1070351,
@@ -1622,7 +1622,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "precios_ipc"
@@ -1631,7 +1631,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "precios_ipc"
@@ -1642,7 +1642,7 @@
     },
     {
       "name": "familia_transporte_comunicaciones",
-      "path": "data/familias/transporte_comunicaciones/datos.csv",
+      "path": "../data/familias/transporte_comunicaciones/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 2852734,
@@ -1691,7 +1691,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "transporte_comunicaciones"
@@ -1700,7 +1700,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "transporte_comunicaciones"
@@ -1711,7 +1711,7 @@
     },
     {
       "name": "familia_turismo_servicios",
-      "path": "data/familias/turismo_servicios/datos.csv",
+      "path": "../data/familias/turismo_servicios/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 4398227,
@@ -1760,7 +1760,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52",
+            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "turismo_servicios"
@@ -1769,7 +1769,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:bdfabdbc20bea47af4f7976c3b04bc9cc58f6075f13747bec1f52869b1e07883",
+            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "turismo_servicios"

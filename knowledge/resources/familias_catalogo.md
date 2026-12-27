@@ -2,7 +2,7 @@
 type: Tabular Resource
 title: familias_catalogo.csv — clasificación documental en familias INE
 description: Una fila por cada uno de los 120 archivos descargados del portal INE, con su familia temática asignada, estado de procesamiento y metadatos de descarga.
-resource: /data/familias_catalogo.csv
+resource: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias_catalogo.csv
 tags:
 - csv
 - catalogo
@@ -34,7 +34,7 @@ x-odkn:
       en: familias_catalogo.csv — classified INE files catalog
   metadata:
   - path: /datasets/datapackage.yaml
-    sha256: e8eaf38d249b0c383cfa4f21fd005778330a04092eaa1407378da4c337d0af65
+    sha256: 5564328eb6fdc95d379741045eb88cdf7e426e7bf8e005b110b0d242d88d690b
     standard: datapackage/2.0
     format: yaml
   contracts:
@@ -43,9 +43,9 @@ x-odkn:
     standard: tableschema/2.0
     format: json
   distributions:
-  - path: /data/familias_catalogo.csv
-    sha256: 8f64dfa1b603c32cdbf5af3b4ca95eb75a6b47683f7c970a05757323e3a4f206
-    byte_size: 38848
+  - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias_catalogo.csv
+    sha256: 91170f183cb1e7976db0496935574a276b5daf54a886e191dcf8a85b10a0201a
+    byte_size: 38727
     media_type: text/csv
     format: csv
   lineage:
@@ -65,50 +65,16 @@ x-odkn:
 
 # familias_catalogo.csv
 
-## Description & Domain Context
+## Contexto y Alcance
 
-Catálogo clasificado de entrada para la normalización tabular por familias.[^portal-ine] Evalúa los **120 archivos** de `manifiesto.csv`: marca **115 como procesables** en **15 familias temáticas**, excluye **1 formulario/plantilla** (`FORMATO-INFORME-MENSUAL-EVENTUAL-2023.xlsx`) y excluye **4 diccionarios de base de datos** sin series temporales (`DICCIONARIO BD-*`). Se publica de forma idéntica en `data/familias_catalogo.csv` y `data/familias/catalogo.csv`, y su contrato físico vive en [familias_catalogo.schema.json](../datasets/familias_catalogo.schema.json).[^contrato-dp]
+Catálogo clasificado de entrada para la normalización tabular por familias.[^portal-ine] Evalúa los **120 archivos** de `manifiesto.csv`: marca **115 como procesables** en **15 familias temáticas**, excluye **1 formulario/plantilla** (`FORMATO-INFORME-MENSUAL-EVENTUAL-2023.xlsx`) y excluye **4 diccionarios de base de datos** sin series temporales (`DICCIONARIO BD-*`). Se publica de forma idéntica en `data/familias_catalogo.csv` y `data/familias/catalogo.csv`.
 
-* **Filas:** 120
-* **Columnas:** 14
-* **Tamaño:** 38.848 bytes
-* **SHA-256:** `sha256:8f64dfa1b603c32cdbf5af3b4ca95eb75a6b47683f7c970a05757323e3a4f206`
+## Contrato Técnico y Semántica
 
-## Data Dictionary & Semantic Anchors
+El esquema físico de las **14 columnas** se declara exclusivamente en [familias_catalogo.schema.json](../datasets/familias_catalogo.schema.json) y [datapackage.yaml](../datasets/datapackage.yaml).[^contrato-dp]
 
-| Columna | Tipo | Descripción |
-| :--- | :--- | :--- |
-| `familia` | string | Familia temática asignada ([Variable `familia`](../variables/familia.md)); vacía para formularios. |
-| `procesar` | string | `si` o `no`. |
-| `es_formulario` | string | `si` para formularios o plantillas administrativas. |
-| `motivo` | string | Motivo de exclusión cuando `procesar = no`. |
-| `archivo` | string | Nombre del archivo descargado. |
-| `relpath` | string | Ruta relativa registrada en el manifiesto (`crudos/<page_slug>/<archivo>`). |
-| `extension` | string | Extensión en minúsculas (`.xlsx` o `.xls`). |
-| `size_bytes` | integer | Tamaño del binario crudo en bytes. |
-| `publicacion` | date | Fecha de publicación o período de referencia inferido (`AAAA-MM-DD`). |
-| `requiere_conversion` | string | `si` para libros `.xls` convertidos con LibreOffice antes de la extracción. |
-| `duplicado` | string | `si` para archivos `.ods` equivalentes a un `.xlsx` en el mismo directorio (`0` casos). |
-| `sha256` | string | Digest SHA-256 del documento original. |
-| `status_descarga` | string | Estado reportado por `manifiesto.csv` (`descargado`). |
-| `page_slug` | string | Slug WordPress de la página de origen. |
-
-## Operational Interaction & Example Queries
-
-```sql
--- Distribución de archivos procesables y excluidos por familia
-SELECT coalesce(nullif(familia, ''), '(formulario)') AS familia,
-       procesar,
-       count(*) AS archivos,
-       sum(CAST(size_bytes AS BIGINT)) AS bytes
-FROM read_csv_auto('data/familias_catalogo.csv')
-GROUP BY 1, 2
-ORDER BY archivos DESC;
-```
-
-## Archivo
-
-* [familias_catalogo.csv](../data/familias_catalogo.csv)
+* **Clasificación controlada:** consulte [Variable `familia`](../variables/familia.md) y [Familias Temáticas](../classifications/familias_tematicas.md).
+* **Distribución física en el repositorio:** `data/familias_catalogo.csv` (120 filas, 38.727 bytes, UTF-8 LF).
 * Precauciones sobre clasificación heurística en [limitaciones](../references/limitaciones.md).
 
 [^portal-ine]: Portal institucional del INE Bolivia (`www.ine.gob.bo`).

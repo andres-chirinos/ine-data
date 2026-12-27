@@ -118,11 +118,22 @@ def make_transformation(
     return entry
 
 
+def _resolve_data_dir(pkg_root: Path) -> Path:
+    nested = pkg_root / "data"
+    if nested.is_dir():
+        return nested
+    sibling = pkg_root.parent / "data"
+    if sibling.is_dir():
+        return sibling
+    return nested
+
+
 def build_tabular_metadata(path: Path, pkg_root: Path) -> dict[str, Any]:
     """Construye metadatos básicos (path, formato, tamaño, hash, filas, columnas) de un CSV o JSON."""
     suffix = path.suffix.lower()
+    rel = os.path.relpath(path, pkg_root).replace("\\", "/")
     meta: dict[str, Any] = {
-        "path": path.relative_to(pkg_root).as_posix(),
+        "path": rel,
         "format": suffix.lstrip("."),
         "mediatype": "application/json" if suffix == ".json" else "text/csv",
         "bytes": path.stat().st_size,
@@ -138,7 +149,7 @@ def build_tabular_metadata(path: Path, pkg_root: Path) -> dict[str, Any]:
 
 def build_core_resources(pkg_root: Path) -> list[dict[str, Any]]:
     """Construye los recursos de ANDA, catálogo WordPress y catálogo/resumen de familias."""
-    data_dir = pkg_root / "data"
+    data_dir = _resolve_data_dir(pkg_root)
     anda_trans = make_transformation(
         "01_anda",
         "ine_anda_scraper.py",
@@ -295,7 +306,7 @@ def build_family_resource(
     ]
     return {
         "name": PREFIX + fam_dir.name,
-        "path": datos.relative_to(pkg_root).as_posix(),
+        "path": os.path.relpath(datos, pkg_root).replace("\\", "/"),
         "format": "parquet" if is_parquet else "csv",
         "mediatype": "application/vnd.apache.parquet" if is_parquet else "text/csv",
         "bytes": datos.stat().st_size,
@@ -374,9 +385,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
+    data_root = KNOWLEDGE.parent / "data"
     ap.add_argument("--package", type=Path, default=KNOWLEDGE / "datapackage.json")
-    ap.add_argument("--docs", type=Path, default=KNOWLEDGE / "data" / "documentos")
-    ap.add_argument("--familias", type=Path, default=KNOWLEDGE / "data" / "familias")
+    ap.add_argument("--docs", type=Path, default=data_root / "documentos")
+    ap.add_argument("--familias", type=Path, default=data_root / "familias")
     ap.add_argument("--mermaid", type=Path, default=None, help="Escribe el grafo en Mermaid")
     args = ap.parse_args(argv)
 

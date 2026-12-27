@@ -11,3 +11,8 @@ resources:
     format: csv
     mediatype: text/csv
     schema: classification.schema.json
+  - name: departamentos_ine
+    path: departamentos_ine.csv
+    format: csv
+    mediatype: text/csv
+    schema: classification.schema.json

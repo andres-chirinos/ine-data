@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3",
+  "schema_version": "0.4",
   "concept_id": "classifications/estados_acceso_anda",
   "resources": [
     {
@@ -8,6 +8,11 @@
       "distribution_ref": "classifications/estados_acceso_anda.csv",
       "contract_ref": "classifications/classification.schema.json",
       "connector_id": "duckdb-tabular",
+      "capabilities": [
+        "filter",
+        "projection",
+        "aggregation"
+      ],
       "max_bytes_hint": 65536
     }
   ]

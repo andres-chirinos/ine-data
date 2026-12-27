@@ -1,0 +1,67 @@
+---
+import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
+---
+
+<InstitutionalLayout
+  title="Territorio"
+  subtitle="Distribución de las estadísticas públicas en los nueve departamentos de Bolivia."
+  activeRoute="/territorio/"
+>
+  <section class="panel" aria-labelledby="sec-filtro">
+    <div class="panel-header">
+      <h2 id="sec-filtro">Filtro</h2>
+    </div>
+    <p class="panel-desc">
+      Seleccione una familia temática para comparar la disponibilidad de series por departamento.
+    </p>
+
+    <div class="ojs-controls">
+      <div class="ojs-control-slot wide">
+        <label for="territorio-family-select">Familia</label>
+        <select id="territorio-family-select" data-testid="territorio-family-select"></select>
+      </div>
+    </div>
+
+    <div id="territorio-status" class="ojs-status" role="status"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel" aria-labelledby="sec-mapa">
+      <div class="panel-header">
+        <h2 id="sec-mapa">Mapa</h2>
+      </div>
+      <p class="panel-desc">
+        Intensidad de cobertura estadística en el mapa departamental de Bolivia.
+      </p>
+      <div id="territorio-map-chart" class="ojs-chart" data-testid="territorio-map-chart"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="sec-departamentos">
+      <div class="panel-header">
+        <h2 id="sec-departamentos">Departamentos</h2>
+      </div>
+      <p class="panel-desc">
+        Comparación directa del número de series territoriales registradas por departamento.
+      </p>
+      <div id="territorio-bar-chart" class="ojs-chart" data-testid="territorio-bar-chart"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="sec-tabla-terr">
+    <div class="panel-header">
+      <h2 id="sec-tabla-terr">Tabla</h2>
+    </div>
+    <p class="panel-desc">
+      Resumen ordenable por departamento, sigla, cantidad de series, observaciones totales y familias activas.
+    </p>
+    <div id="territorio-table"></div>
+  </section>
+</InstitutionalLayout>
+
+<script>
+  import { mountTerritorio } from '../../ojs/territorio.ojs.js';
+
+  mountTerritorio().catch((err) => {
+    console.error('Error al cargar territorio:', err);
+  });
+</script>

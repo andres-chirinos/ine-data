@@ -1,0 +1,84 @@
+---
+import InstitutionalLayout from '../layouts/InstitutionalLayout.astro';
+import KpiGrid from '../components/KpiGrid.astro';
+
+const kpis = [
+  { label: 'Series', value: '17.567', note: '15 familias temáticas' },
+  { label: 'Observaciones', value: '700.965', note: 'Período 1980–2026', tone: 'ok' as const },
+  { label: 'Estudios', value: '121', note: '34 libres · 87 pedibles' },
+  { label: 'Documentos', value: '805', note: 'Cuestionarios y metodologías' },
+  { label: 'Departamentos', value: '9', note: '9.063 series territoriales' },
+];
+---
+
+<InstitutionalLayout
+  title="Resumen"
+  subtitle="Panorama general de las estadísticas públicas, series históricas y estudios nacionales de Bolivia."
+  activeRoute="/"
+>
+  <KpiGrid items={kpis} ariaLabel="Cifras principales" />
+
+  <section class="panel" aria-labelledby="sec-familias">
+    <div class="panel-header">
+      <h2 id="sec-familias">Familias</h2>
+    </div>
+    <p class="panel-desc">
+      Volumen de observaciones históricas organizadas en quince familias temáticas de economía, sociedad y territorio.
+    </p>
+    <div class="obs-legend" aria-label="Ámbito temático">
+      <span class="obs-legend-item">
+        <span class="obs-legend-swatch" style="background: #1D4E6E;"></span>
+        Economía
+      </span>
+      <span class="obs-legend-item">
+        <span class="obs-legend-swatch" style="background: #B84A39;"></span>
+        Social
+      </span>
+      <span class="obs-legend-item">
+        <span class="obs-legend-swatch" style="background: #C27D2C;"></span>
+        Territorial
+      </span>
+    </div>
+    <div id="overview-families-chart" class="ojs-chart" data-testid="overview-families-chart"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel" aria-labelledby="sec-evolucion">
+      <div class="panel-header">
+        <h2 id="sec-evolucion">Evolución</h2>
+      </div>
+      <p class="panel-desc">
+        Cantidad de series estadísticas activas por año calendario desde 1980 hasta 2026.
+      </p>
+      <div id="overview-timeline-chart" class="ojs-chart" data-testid="overview-timeline-chart"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="sec-acceso">
+      <div class="panel-header">
+        <h2 id="sec-acceso">Acceso</h2>
+      </div>
+      <p class="panel-desc">
+        Distribución de los 121 censos, encuestas y registros nacionales según modalidad de obtención.
+      </p>
+      <div id="overview-access-chart" class="ojs-chart" data-testid="overview-access-chart"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="sec-tabla">
+    <div class="panel-header">
+      <h2 id="sec-tabla">Tabla</h2>
+    </div>
+    <p class="panel-desc">
+      Detalle comparativo de las quince familias temáticas. Seleccione cualquier familia para explorar sus series.
+    </p>
+    <div id="overview-families-table"></div>
+  </section>
+</InstitutionalLayout>
+
+<script>
+  import { mountOverview } from '../ojs/overview.ojs.js';
+
+  mountOverview().catch((err) => {
+    console.error('Error al cargar el resumen:', err);
+  });
+</script>

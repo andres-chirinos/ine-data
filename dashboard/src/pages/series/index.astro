@@ -1,0 +1,73 @@
+---
+import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
+---
+
+<InstitutionalLayout
+  title="Series"
+  subtitle="Consulta interactiva de indicadores históricos por familia temática y período."
+  activeRoute="/series/"
+>
+  <aside class="alert" role="note">
+    Cada serie conserva su unidad original de medición (índices, valores monetarios, tasas o volúmenes); evite sumar valores entre indicadores con unidades distintas.
+  </aside>
+
+  <section class="panel" aria-labelledby="sec-explorar">
+    <div class="panel-header">
+      <h2 id="sec-explorar">Explorar</h2>
+    </div>
+    <p class="panel-desc">
+      Seleccione una familia temática, filtre por nombre o departamento y elija la serie histórica a inspeccionar.
+    </p>
+
+    <div class="ojs-controls">
+      <div class="ojs-control-slot wide">
+        <label for="series-family-select">Familia</label>
+        <select id="series-family-select" data-testid="series-family-select"></select>
+      </div>
+
+      <div class="ojs-control-slot wide">
+        <label for="series-search-input">Filtrar</label>
+        <input
+          id="series-search-input"
+          type="search"
+          placeholder="Buscar por indicador, departamento o unidad…"
+          autocomplete="off"
+          data-testid="series-search-input"
+        />
+      </div>
+
+      <div class="ojs-control-slot wide" style="flex: 2 1 320px; max-width: 100%;">
+        <label for="series-item-select">Serie</label>
+        <select id="series-item-select" data-testid="series-item-select"></select>
+      </div>
+    </div>
+
+    <div id="series-status" class="ojs-status" role="status"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-tendencia">
+    <div class="panel-header">
+      <h2 id="sec-tendencia">Tendencia</h2>
+    </div>
+    <div id="series-meta" class="ojs-status"></div>
+    <div id="series-line-chart" class="ojs-chart" data-testid="series-line-chart"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-observaciones">
+    <div class="panel-header">
+      <h2 id="sec-observaciones">Observaciones</h2>
+    </div>
+    <p class="panel-desc">
+      Últimos registros publicados de la serie seleccionada, ordenables por fecha, período o valor.
+    </p>
+    <div id="series-points-table"></div>
+  </section>
+</InstitutionalLayout>
+
+<script>
+  import { mountSeriesExplorer } from '../../ojs/series.ojs.js';
+
+  mountSeriesExplorer().catch((err) => {
+    console.error('Error al cargar series:', err);
+  });
+</script>

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T02:20:00Z",
+  "concept_id": "classifications/estados_acceso_anda",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 941,
+        "profiled_at": "2026-12-27T02:20:00Z",
+        "row_count": 5
+      },
+      "target_ref": "classifications/estados_acceso_anda.csv",
+      "target_sha256": "dac21ab18d3f11903054114fee26980640c87d413e411d510da8176dfefba2b9"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}
