@@ -232,9 +232,20 @@ def test_stratified_series_diversity_uniqueness_and_exclusions(exported_dir: Pat
     assert len(by_fam) == 13
 
     for slug, items in by_fam.items():
-        # 100% unique display labels per family
+        # 100% unique display labels per family (exact AND accent-/punctuation-normalized)
         etiquetas = [x["etiqueta"] for x in items]
         assert len(set(etiquetas)) == len(etiquetas), f"Duplicate etiquetas in {slug}"
+        norm_etiquetas = [
+            re.sub(r"[^a-z0-9]+", " ", exporter.strip_accents(lbl).lower()).strip()
+            for lbl in etiquetas
+        ]
+        assert len(set(norm_etiquetas)) == len(norm_etiquetas), (
+            f"Accent/punctuation-normalized duplicate etiquetas in {slug}: "
+            f"{[k for k, v in Counter(norm_etiquetas).items() if v > 1]}"
+        )
+        assert not any(re.search(r"\(\d+\)$", lbl) for lbl in etiquetas), (
+            f"Numeric fallback suffix leaked in {slug}: {[l for l in etiquetas if re.search(r'\\(\\d+\\)$', l)]}"
+        )
 
         # All temporal (obs >= 2) and valid dates <= 2026-11-18
         sample = json.loads((exported_dir / "series_samples" / f"{slug}.json").read_text(encoding="utf-8"))
@@ -245,10 +256,24 @@ def test_stratified_series_diversity_uniqueness_and_exclusions(exported_dir: Pat
             assert len(pts) >= 2
             assert all(p["fecha"] <= "2026-11-18" for p in pts if p["fecha"])
 
-    # Kill "todo Cobija": precios_ipc must cover ALL 9 Bolivian departments with no monoculture
-    ipc_depts = Counter(x["departamento_codigo"] for x in by_fam["precios_ipc"] if x["departamento_codigo"])
+    # Kill "todo Cobija" & product monoculture: precios_ipc must cover ALL 9 Bolivian departments
+    # with genuinely diverse consumer-basket items (no single product > 33% of 27 dept slots)
+    ipc_dept_items = [x for x in by_fam["precios_ipc"] if x["departamento_codigo"]]
+    ipc_depts = Counter(x["departamento_codigo"] for x in ipc_dept_items)
     assert set(ipc_depts.keys()) == {f"{i:02d}" for i in range(1, 10)}
     assert max(ipc_depts.values()) <= 5, f"Department monoculture in precios_ipc: {ipc_depts}"
+
+    ipc_leaves = Counter(exporter._leaf_key(x["nombre"]) for x in ipc_dept_items)
+    assert ipc_leaves.most_common(1)[0][1] <= 9, (
+        f"Product monoculture in precios_ipc departmental slots: {ipc_leaves.most_common(5)}"
+    )
+    consulta_count = sum(1 for x in ipc_dept_items if "consulta" in x["etiqueta"].lower())
+    assert consulta_count <= 9, f"Consulta médica general hijack in precios_ipc: {consulta_count}/27"
+    by_ipc_dept: dict[str, set[str]] = defaultdict(set)
+    for x in ipc_dept_items:
+        by_ipc_dept[x["departamento_codigo"]].add(exporter._leaf_key(x["nombre"]))
+    for dcode, leaves in by_ipc_dept.items():
+        assert len(leaves) >= 2, f"Expected multiple distinct products in precios_ipc dept {dcode}, got {leaves}"
 
     # comercio_exterior must include Bolivian trade (not 100% commodities)
     comex_ambitos = Counter(x["ambito"] for x in by_fam["comercio_exterior"])
@@ -291,7 +316,7 @@ def test_cross_sectional_families_and_year_columns_in_datos(exported_dir: Path) 
 
 
 def test_editorial_sanitization_and_raw_csv_preservation(exported_dir: Path) -> None:
-    # 1. Public JSON & previews must have ZERO forbidden jargon / raw codes / snake_case
+    # 1. Public JSON & previews must have ZERO forbidden jargon / raw codes / snake_case / .pdf / MIP201490
     json_files = [
         exported_dir / "series_catalog.json",
         exported_dir / "catalogo_anda.json",
@@ -311,12 +336,79 @@ def test_editorial_sanitization_and_raw_csv_preservation(exported_dir: Path) -> 
                     assert not re.search(pat, v, re.I), (
                         f"Forbidden pattern {pat!r} leaked in {path.name}[{k!r}]: {v!r}"
                     )
+                assert not re.search(r"\.(?:pdf|xlsx?|docx?|csv)$", v, re.I), (
+                    f"Raw filename extension leaked in {path.name}[{k!r}]: {v!r}"
+                )
+                assert "MIP201490" not in v, f"Raw sheet code MIP201490 leaked in {path.name}[{k!r}]: {v!r}"
+                assert not re.search(r"\bdiseno\b", v, re.I), (
+                    f"Unaccented DISENO leaked in {path.name}[{k!r}]: {v!r}"
+                )
+
+    mip_preview = json.loads((exported_dir / "previews" / "matrices_insumo_producto.json").read_text(encoding="utf-8"))
+    assert any(r["Cuadro"] == "Matriz 2014" for r in mip_preview)
 
     # 2. Downloadable CSVs MUST preserve raw untouched values from data/
     raw_mats = (exported_dir / "tables" / "materiales_anda.csv").read_text(encoding="utf-8")
     assert "02 CUESTIONARIO_VIOLENCIA_casada" in raw_mats
     assert "Boleta_Comunal" in raw_mats
+    assert "DISENO MUESTRAL EH 2020.pdf" in raw_mats
 
     raw_bit = (exported_dir / "tables" / "bitacora_descargas.csv").read_text(encoding="utf-8")
     assert "Encuesta de Mejoramiento de condiciones de Vida_2002" in raw_bit
     assert "Encuesta Nacional de Empleo_III_1997" in raw_bit
+
+    raw_mip = (exported_dir / "tables" / "matrices_insumo_producto.csv").read_text(encoding="utf-8")
+    assert "MIP201490" in raw_mip
+
+
+def test_load_family_rows_respects_custom_data_dir(tmp_path: Path) -> None:
+    """load_family_rows() must accept and read from injected data_dir rather than global DATA_DIR."""
+    fam_dir = tmp_path / "familias" / "synthetic_family"
+    fam_dir.mkdir(parents=True)
+    with (fam_dir / "datos.csv").open("w", encoding="utf-8", newline="\n") as fh:
+        writer = csv.DictWriter(fh, fieldnames=["serie_id", "fecha", "periodo", "valor"])
+        writer.writeheader()
+        writer.writerow({"serie_id": "SYN_1", "fecha": "2024-01-01", "periodo": "2024-01", "valor": "12.34567"})
+        writer.writerow({"serie_id": "SYN_1", "fecha": "2024-02-01", "periodo": "2024-02", "valor": "15.5"})
+        writer.writerow({"serie_id": "SYN_OTHER", "fecha": "2024-01-01", "periodo": "2024-01", "valor": "99"})
+
+    rows = exporter.load_family_rows("synthetic_family", {"SYN_1"}, data_dir=tmp_path)
+    assert list(rows.keys()) == ["SYN_1"]
+    assert rows["SYN_1"] == [
+        {"fecha": "2024-01-01", "periodo": "2024-01", "valor": 12.3457},
+        {"fecha": "2024-02-01", "periodo": "2024-02", "valor": 15.5},
+    ]
+
+
+def test_dynamic_one_to_zero_multi_dept_rule_derivation(tmp_path: Path) -> None:
+    """Adding a synthetic 1:0 entry to knowledge CSVs must automatically classify as Multidepartamental."""
+    cls_dir = tmp_path / "classifications"
+    xw_dir = tmp_path / "crosswalks"
+    cls_dir.mkdir(parents=True)
+    xw_dir.mkdir(parents=True)
+
+    dept_src = (KNOWLEDGE_DIR / "classifications" / "departamentos_ine.csv").read_text(encoding="utf-8")
+    xw_src = (KNOWLEDGE_DIR / "crosswalks" / "ine_departamentos_a_ine_dpa.csv").read_text(encoding="utf-8")
+
+    (cls_dir / "departamentos_ine.csv").write_text(
+        dept_src.rstrip("\n")
+        + '\nZONA_ANDINA,"Zona Andina (La Paz, Oruro y Potosí)",,2020-01-01,,"Synthetic 1:0 test entry."\n',
+        encoding="utf-8",
+    )
+    (xw_dir / "ine_departamentos_a_ine_dpa.csv").write_text(
+        xw_src.rstrip("\n") + "\nZONA_ANDINA,,2020-01-01,,1:0,,/rules/normalizacion_geografica_ine.md\n",
+        encoding="utf-8",
+    )
+
+    dept_rules, literal_multi_re = exporter.load_geographic_rules(tmp_path)
+    assert exporter.classify_geography(
+        "BOLIVIA: ZONA ANDINA | PIB regional",
+        dept_rules,
+        literal_multi_re,
+    ) == ("Multidepartamental", "", "")
+    assert exporter.classify_geography(
+        "BOLIVIA: TURISMO | Resto de Departamentos",
+        dept_rules,
+        literal_multi_re,
+    ) == ("Multidepartamental", "", "")
+

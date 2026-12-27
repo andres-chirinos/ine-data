@@ -278,13 +278,11 @@ def load_geographic_rules(
             elif src == "EL_ALTO":
                 target_terms[tgt].append(r"\belalto\b")
         elif card == "1:0" and not tgt:
-            # Literal multi-department labels documented in knowledge/classifications/departamentos_ine.csv
-            if src == "RESTO_DEPARTAMENTOS":
-                literal_multi_patterns.append(r"\bresto\s+de\s+departamentos\b")
-            elif src == "VARIOS_DEPARTAMENTOS":
-                literal_multi_patterns.append(r"\bvarios\s+departamentos\b")
-            elif src == "EJE_CENTRAL":
-                literal_multi_patterns.append(r"\beje\s+central\b")
+            # Derive literal multi-department patterns dynamically from CSV label
+            # (stripping parenthetical lists like "(Chuquisaca, ...)")
+            base_label = re.sub(r"\s*\([^)]*\)", "", label).strip()
+            if base_label:
+                literal_multi_patterns.append(_term_to_regex(base_label))
 
     dept_rules: list[tuple[str, str, str, re.Pattern[str]]] = []
     for code in sorted(canonical_name.keys()):
@@ -292,8 +290,9 @@ def load_geographic_rules(
         pattern = re.compile("|".join(dedup_terms), re.I)
         dept_rules.append((code, canonical_name[code], DEPT_SIGLAS[code], pattern))
 
+    dedup_multi = list(dict.fromkeys(literal_multi_patterns))
     literal_multi_re = re.compile(
-        "|".join(literal_multi_patterns) if literal_multi_patterns else r"$^", re.I
+        "|".join(dedup_multi) if dedup_multi else r"$^", re.I
     )
     return dept_rules, literal_multi_re
 
@@ -433,29 +432,48 @@ def sanitize_anda_action(estado_acceso: str, raw_action: str, n_materiales: int)
 
 
 def sanitize_document_title(raw_title: str) -> str:
-    """Humanize snake_case filenames and missing accents for public document listings."""
+    """Humanize snake_case filenames, strip extensions, and fix accents for public document listings."""
     t = raw_title.strip()
     if not t:
         return "Documento sin título"
-    if "_" in t:
-        # Handle patterns like "02 CUESTIONARIO_VIOLENCIA_casada" -> "02 Cuestionario Violencia casada"
+    # Strip trailing raw filename extensions (.pdf, .xlsx, .xls, .docx, .doc, .csv)
+    t = re.sub(r"\.(?:pdf|xlsx?|docx?|csv)$", "", t, flags=re.I).strip()
+    alpha = [c for c in t if c.isalpha()]
+    is_all_caps = bool(alpha) and sum(1 for c in alpha if c.isupper()) / len(alpha) > 0.85
+    if "_" in t or is_all_caps:
+        # Handle patterns like "02 CUESTIONARIO_VIOLENCIA_casada" or "DISENO MUESTRAL EH 2020"
         t = re.sub(r"_+", " ", t)
         t = re.sub(r"\s{2,}", " ", t).strip()
-        # Normalize ALL-CAPS segments resulting from snake_case
         tokens = t.split(" ")
         fixed = []
         for idx, tok in enumerate(tokens):
             if tok.isupper() and len(tok) > 3 and tok not in PRESERVED_ACRONYMS:
-                fixed.append(tok.capitalize())
+                fixed.append(tok.capitalize() if idx == 0 or "_" in raw_title else tok.lower())
             else:
                 fixed.append(tok)
         t = " ".join(fixed)
-    # Fix common unaccented words in filenames
-    t = re.sub(r"\bDiseno\b", "Diseño", t)
-    t = re.sub(r"\bMetodologico\b", "Metodológico", t)
-    t = re.sub(r"\bTuristico\b", "Turístico", t)
-    t = re.sub(r"\bestadisticas\b", "estadísticas", t)
+    # Fix common unaccented words in filenames (case-insensitive: DISENO -> Diseño, diseno -> diseño)
+    for pat, lower_form, title_form in (
+        (r"\bdiseno\b", "diseño", "Diseño"),
+        (r"\bmetodologico\b", "metodológico", "Metodológico"),
+        (r"\bturistico\b", "turístico", "Turístico"),
+        (r"\bestadisticas\b", "estadísticas", "Estadísticas"),
+    ):
+        t = re.sub(
+            pat,
+            lambda m, lf=lower_form, tf=title_form: lf if m.group(0).islower() else tf,
+            t,
+            flags=re.I,
+        )
     return re.sub(r"\s{2,}", " ", t).strip()
+
+
+def sanitize_sheet_label(raw_sheet: str) -> str:
+    """Humanize technical workbook sheet codes for public preview tables (raw CSVs stay untouched)."""
+    s = raw_sheet.strip()
+    if re.fullmatch(r"MIP2014\d*", s, re.I):
+        return "Matriz 2014"
+    return sanitize_document_title(s)
 
 
 def sanitize_bitacora_name(raw_name: str) -> str:
@@ -547,9 +565,49 @@ def _is_packaging_segment(seg: str) -> bool:
     s = strip_accents(seg).strip().lower()
     if re.fullmatch(r"\d+(?:[.,]\d+)?", s):
         return True
-    if re.fullmatch(r"(?:pieza|unidad|kilo|kilogramo|libra|litro|metro|bolsa|caja|galon|mililitro|gramo|quintal|arroba|tonelada|docena|hoja|rollo|barra|tarro|frasco|paquete)\(?s?\)?", s):
+    if re.fullmatch(
+        r"(?:pieza|unidad|kilo|kilogramo|libra|litro|metro|bolsa|caja|galon|mililitro|"
+        r"gramo|miligramo|quintal|arroba|tonelada|docena|hoja|rollo|barra|tarro|frasco|"
+        r"paquete|amarro|manojo|cuartilla|cm3|cc|mes|dia|hora|minuto|par|conjunto|onza|"
+        r"entrada|juego|kwh|botella|lata|sobre|plato|vaso|taza|pasaje|consulta)\(?e?s?\)?",
+        s,
+    ):
+        return True
+    if s in {"servicio", "servicio(s)"}:
+        return True
+    if re.fullmatch(r"metro\(?s?\)?\s+(?:cuadrado|cubico)\(?s?\)?", s):
         return True
     return False
+
+
+def _norm_label_key(lbl: str) -> str:
+    """Normalize a display label by stripping accents, lowercasing, and collapsing punctuation."""
+    return re.sub(r"[^a-z0-9]+", " ", strip_accents(lbl).lower()).strip()
+
+
+def _clean_full_header(head: str, max_len: int = 84) -> str:
+    """Clean a table header preserving distinguishing dimensions and trailing parenthetical tags."""
+    h = head.strip()
+    if ":" in h:
+        left, right = h.split(":", 1)
+        if len(left) <= 48:
+            h = right.strip()
+    h = re.sub(r"\(\d+\)", "", h).strip()
+    h = re.sub(r"^BOLIVIA\s*[-–]?\s*", "", h, flags=re.I).strip()
+    # Preserve trailing editorial parenthetical tag such as "(Mensual en peso)" / "(Mensual en valor)"
+    trailing_tag = ""
+    m_tag = re.search(r"\s*(\([^()]{3,36}\))\s*$", h)
+    if m_tag:
+        trailing_tag = m_tag.group(1)
+        h = h[: m_tag.start()].strip(" ,;:-")
+    alpha = [c for c in h if c.isalpha()]
+    if alpha and sum(1 for c in alpha if c.isupper()) / len(alpha) > 0.7:
+        h = sentence_case_spanish(h)
+    h = re.sub(r"\s{2,}", " ", h).strip(" ,;:-")
+    budget = max_len - (len(trailing_tag) + 1 if trailing_tag else 0)
+    if len(h) > budget > 12:
+        h = h[: budget - 1].rstrip(" ,;:-") + "…"
+    return f"{h} {trailing_tag}".strip() if trailing_tag else h
 
 
 def build_unique_display_labels(items: list[dict[str, Any]]) -> None:
@@ -562,6 +620,7 @@ def build_unique_display_labels(items: list[dict[str, Any]]) -> None:
         scope_prefix = item["departamento"] or item["ambito"] or "Nacional"
         topic_short = _shorten_topic(parts[0], max_len=66) if parts else ""
         topic_full = _shorten_topic(parts[0], max_len=92) if parts else ""
+        header_dim = _clean_full_header(parts[0], max_len=78) if parts else ""
         raw_tails = [_clean_segment(p) for p in parts[1:]]
 
         # Separate meaningful indicator segments from trailing packaging/quantity segments (e.g. "| Pieza(s) | 1")
@@ -580,6 +639,12 @@ def build_unique_display_labels(items: list[dict[str, Any]]) -> None:
 
         period_tag = f"{item['inicio'][:4]}–{item['fin'][:4]}" if item["inicio"] and item["fin"] else ""
 
+        def _fit(lbl: str, limit: int = 104) -> str:
+            lbl = re.sub(r"\s{2,}", " ", lbl).strip()
+            if len(lbl) <= limit:
+                return lbl
+            return lbl[: limit - 1].rstrip(" ,;:-/") + "…"
+
         if len(filtered_tails) >= 2:
             leaf = filtered_tails[-1]
             parent = filtered_tails[-2]
@@ -591,57 +656,56 @@ def build_unique_display_labels(items: list[dict[str, Any]]) -> None:
             if topic_short and len(l0) < 46 and topic_short.lower() not in l0.lower():
                 l0 = f"{l0} ({topic_short})"
             l1 = f"{scope_prefix} · {' / '.join(filtered_tails[-2:])} ({topic_short})" if topic_short else f"{scope_prefix} · {' / '.join(filtered_tails[-2:])}"
-            l2 = f"{scope_prefix} · {' / '.join(filtered_tails)} ({topic_full})" if topic_full else f"{scope_prefix} · {' / '.join(filtered_tails)}"
+            l2 = f"{scope_prefix} · {' / '.join(filtered_tails)} ({header_dim or topic_full})" if (header_dim or topic_full) else f"{scope_prefix} · {' / '.join(filtered_tails)}"
         elif len(filtered_tails) == 1:
             leaf = filtered_tails[0]
             l0 = f"{scope_prefix} · {leaf} — {topic_short}" if topic_short else f"{scope_prefix} · {leaf}"
-            l1 = f"{scope_prefix} · {leaf} — {topic_full}" if topic_full else l0
-            l2 = f"{l1} ({period_tag})" if period_tag else l1
+            l1 = f"{scope_prefix} · {leaf} — {header_dim or topic_full}" if (header_dim or topic_full) else l0
+            l2 = f"{_fit(l1, 96)} ({period_tag})" if period_tag else l1
         else:
             l0 = f"{scope_prefix} · {topic_short or _clean_segment(full)}"
-            l1 = f"{scope_prefix} · {topic_full or _clean_segment(full)}"
-            l2 = f"{l1} ({period_tag})" if period_tag else l1
+            l1 = f"{scope_prefix} · {header_dim or topic_full or _clean_segment(full)}"
+            l2 = f"{_fit(l1, 96)} ({period_tag})" if period_tag else l1
 
-        l3 = f"{l2} ({period_tag})" if period_tag and period_tag not in l2 else l2
-        l4 = f"{l3} · {item['unidad']}" if item["unidad"] and item["unidad"].lower() not in l3.lower() else l3
+        l3 = f"{_fit(l2, 102)} ({period_tag})" if period_tag and period_tag not in l2 else l2
+        unit = item["unidad"]
+        l4 = (
+            f"{_fit(l3, 94)} · {unit}"
+            if unit and unit.lower() not in l3.lower()
+            else l3
+        )
 
-        def _fit(lbl: str, limit: int = 104) -> str:
-            lbl = re.sub(r"\s{2,}", " ", lbl).strip()
-            if len(lbl) <= limit:
-                return lbl
-            return lbl[: limit - 1].rstrip(" ,;:-/") + "…"
+        candidates.append([_fit(l0, 96), _fit(l1, 108), _fit(l2, 114), _fit(l3, 120), _fit(l4, 128)])
 
-        candidates.append([_fit(l0, 96), _fit(l1, 104), _fit(l2, 112), _fit(l3, 116), _fit(l4, 122)])
-
-    # Start with level 0, iteratively escalate only colliding items
+    # Start with level 0, iteratively escalate colliding items using accent- & punctuation-normalized keys
     chosen = [c[0] for c in candidates]
     for level in range(1, 5):
-        counts = Counter(chosen)
+        counts = Counter(_norm_label_key(lbl) for lbl in chosen)
         if all(v == 1 for v in counts.values()):
             break
         for idx, lbl in enumerate(chosen):
-            if counts[lbl] > 1:
+            if counts[_norm_label_key(lbl)] > 1:
                 chosen[idx] = candidates[idx][level]
 
-    # Guarantee 100% uniqueness cleanly
+    # Guarantee 100% uniqueness under accent- & punctuation-normalized comparison
     final_seen: set[str] = set()
     for idx, lbl in enumerate(chosen):
         uniq = lbl
         n = 2
-        while uniq in final_seen:
+        while _norm_label_key(uniq) in final_seen:
             uniq = f"{lbl} ({n})"
             n += 1
-        final_seen.add(uniq)
+        final_seen.add(_norm_label_key(uniq))
         items[idx]["etiqueta"] = uniq
 
 
 def _is_headline(item: dict[str, Any]) -> int:
-    """Higher score for headline/aggregate national indicators (general, total, índice, tasa, saldo)."""
+    """Higher score for headline/aggregate national indicators (índice general, total, tasa, saldo)."""
     norm = strip_accents(item["nombre"]).lower()
     score = 0
     for kw in (
         "indice general",
-        "general",
+        "actividad general",
         "total",
         "saldo",
         "tasa de desocupacion",
@@ -660,6 +724,32 @@ def _is_headline(item: dict[str, Any]) -> int:
     elif item["observaciones"] >= 20:
         score += 1
     return score
+
+
+def _leaf_key(clean_title: str) -> str:
+    """Extract normalized leaf indicator/product name (ignoring packaging & parenthetical notes)."""
+    parts = [p.strip() for p in clean_title.split("|") if p.strip()]
+    tails = [_clean_segment(p) for p in parts[1:]]
+    meaningful = [t for t in tails if not _is_packaging_segment(t)]
+    if not meaningful:
+        meaningful = tails or parts
+    leaf = re.sub(r"\([^)]*\)", "", meaningful[-1])
+    return re.sub(r"[^a-z0-9]+", " ", strip_accents(leaf).lower()).strip()
+
+
+def _subtopic_key(clean_title: str, dept_name: str) -> str:
+    """Combine table topic with intermediate product/category group when available."""
+    base = _topic_key(clean_title, dept_name)
+    parts = [p.strip() for p in clean_title.split("|") if p.strip()]
+    tails = [_clean_segment(p) for p in parts[1:]]
+    meaningful = [t for t in tails if not _is_packaging_segment(t)]
+    scope_norm = strip_accents(dept_name).lower()
+    filtered = [t for t in meaningful if strip_accents(t).lower() not in {scope_norm, "bolivia"}]
+    if len(filtered) >= 2:
+        grp = re.sub(r"[^a-z0-9]+", " ", strip_accents(filtered[0]).lower()).strip()[:40]
+        if grp:
+            return f"{base}::{grp}"
+    return base
 
 
 def select_stratified_series(
@@ -691,6 +781,10 @@ def select_stratified_series(
     def _sort_key(x: dict[str, Any]) -> tuple[Any, ...]:
         return (-_is_headline(x), -x["observaciones"], x["inicio"], x["nombre"])
 
+    def _dept_sort_key(x: dict[str, Any]) -> tuple[Any, ...]:
+        fin_yr = int(x["fin"][:4]) if x["fin"] and x["fin"][:4].isdigit() else 0
+        return (-_is_headline(x), -fin_yr, -x["observaciones"], x["nombre"])
+
     national = [x for x in temporal if x["ambito"] == "Nacional"]
     by_dept: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for x in temporal:
@@ -699,19 +793,26 @@ def select_stratified_series(
     multi = [x for x in temporal if x["ambito"] == "Multidepartamental"]
     intl = [x for x in temporal if x["ambito"] == "Internacional"]
 
-    def _round_robin_by_topic(pool: list[dict[str, Any]], limit: int, taken: set[str]) -> list[dict[str, Any]]:
+    def _round_robin_by_topic(
+        pool: list[dict[str, Any]],
+        limit: int,
+        taken: set[str],
+        *,
+        sort_fn: Any = _sort_key,
+        key_fn: Any = _topic_key,
+    ) -> list[dict[str, Any]]:
         if limit <= 0 or not pool:
             return []
         topic_queues: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for item in sorted(pool, key=_sort_key):
+        for item in sorted(pool, key=sort_fn):
             if item["id"] in taken:
                 continue
-            tk = _topic_key(item["nombre"], item["departamento"])
+            tk = key_fn(item["nombre"], item["departamento"])
             topic_queues[tk].append(item)
         # Order topics by best headline/obs first, then alphabetically for determinism
         ordered_topics = sorted(
             topic_queues.keys(),
-            key=lambda tk: (_sort_key(topic_queues[tk][0]), tk),
+            key=lambda tk: (sort_fn(topic_queues[tk][0]), tk),
         )
         picked: list[dict[str, Any]] = []
         round_idx = 0
@@ -764,29 +865,67 @@ def select_stratified_series(
     if nat_budget > 0:
         selected.extend(_round_robin_by_topic(national, nat_budget, taken))
 
-    # 2. Pick Departmental series round-robin across ALL represented departments AND topics within each dept
+    # 2. Pick Departmental series round-robin across ALL represented departments,
+    #    preferring recent series, distinct product/category subtopics, and avoiding leaf repetition
     if dept_budget > 0 and active_depts:
-        dept_topic_iters: dict[str, list[dict[str, Any]]] = {}
+        dept_queues: dict[str, list[dict[str, Any]]] = {}
         for dcode in active_depts:
-            dept_topic_iters[dcode] = _round_robin_by_topic(by_dept[dcode], len(by_dept[dcode]), set())
+            # Prefer one (most recent / highest priority) series per leaf product first, then remainder
+            ordered_raw = _round_robin_by_topic(
+                by_dept[dcode],
+                len(by_dept[dcode]),
+                set(),
+                sort_fn=_dept_sort_key,
+                key_fn=_subtopic_key,
+            )
+            primary_leaves: set[str] = set()
+            primary_q: list[dict[str, Any]] = []
+            secondary_q: list[dict[str, Any]] = []
+            for cand in ordered_raw:
+                lk = _leaf_key(cand["nombre"])
+                if lk and lk not in primary_leaves:
+                    primary_leaves.add(lk)
+                    primary_q.append(cand)
+                else:
+                    secondary_q.append(cand)
+            dept_queues[dcode] = primary_q + secondary_q
+
+        dept_used_leaves: dict[str, set[str]] = defaultdict(set)
+        dept_used_subtopics: dict[str, set[str]] = defaultdict(set)
+        global_leaf_counts: Counter[str] = Counter()
         dept_picked = 0
-        idx = 0
         while dept_picked < dept_budget and len(selected) < cap:
             progressed = False
             for dcode in active_depts:
-                seq = dept_topic_iters[dcode]
-                if idx < len(seq):
-                    cand = seq[idx]
-                    if cand["id"] not in taken:
-                        taken.add(cand["id"])
-                        selected.append(cand)
-                        dept_picked += 1
-                        progressed = True
-                        if dept_picked >= dept_budget or len(selected) >= cap:
-                            break
+                avail = [c for c in dept_queues[dcode] if c["id"] not in taken]
+                if not avail:
+                    continue
+                # Pick best candidate prioritizing: unseen leaf in this dept, unseen subtopic in this dept,
+                # fewest repetitions of the same leaf across all departments, then queue priority order.
+                best_idx, cand = min(
+                    enumerate(avail),
+                    key=lambda pair: (
+                        1 if _leaf_key(pair[1]["nombre"]) in dept_used_leaves[dcode] else 0,
+                        1 if _subtopic_key(pair[1]["nombre"], pair[1]["departamento"]) in dept_used_subtopics[dcode] else 0,
+                        global_leaf_counts[_leaf_key(pair[1]["nombre"])],
+                        pair[0],
+                    ),
+                )
+                _ = best_idx
+                taken.add(cand["id"])
+                lk = _leaf_key(cand["nombre"])
+                stk = _subtopic_key(cand["nombre"], cand["departamento"])
+                if lk:
+                    dept_used_leaves[dcode].add(lk)
+                    global_leaf_counts[lk] += 1
+                dept_used_subtopics[dcode].add(stk)
+                selected.append(cand)
+                dept_picked += 1
+                progressed = True
+                if dept_picked >= dept_budget or len(selected) >= cap:
+                    break
             if not progressed:
                 break
-            idx += 1
 
     # 3. Bounded Multi-department & International slots
     if has_multi and len(selected) < cap:
@@ -807,9 +946,13 @@ def select_stratified_series(
     return selected[:cap]
 
 
-def load_family_rows(slug: str, selected_ids: set[str]) -> dict[str, list[dict[str, Any]]]:
+def load_family_rows(
+    slug: str,
+    selected_ids: set[str],
+    data_dir: Path = DATA_DIR,
+) -> dict[str, list[dict[str, Any]]]:
     """Read time-series points for selected series IDs from a family CSV or Parquet file."""
-    fam_dir = DATA_DIR / "familias" / slug
+    fam_dir = data_dir / "familias" / slug
     pq_path = fam_dir / "datos.parquet"
     csv_path = fam_dir / "datos.csv"
     series_points: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -1137,7 +1280,7 @@ def export_explorer_data(
 
         selected = select_stratified_series(items, cap=SERIES_CAP_PER_FAMILY)
         selected_ids = {x["id"] for x in selected}
-        pts_map = load_family_rows(slug, selected_ids)
+        pts_map = load_family_rows(slug, selected_ids, data_dir=data_dir)
 
         kept_selected = []
         for item in selected:
@@ -1406,7 +1549,7 @@ def export_explorer_data(
                 "Período": r.get("periodo", ""),
                 "Valor": r.get("valor", ""),
                 "Unidad": r.get("unidad", "") or "Según cuadro",
-                "Cuadro": sanitize_document_title(r.get("hoja", "")),
+                "Cuadro": sanitize_sheet_label(r.get("hoja", "")),
             }
             for r in raw_rows
         ]
