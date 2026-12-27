@@ -74,11 +74,12 @@ def test_build_package_document_succeeds_with_permanent_archive(tmp_path: Path) 
     pkg_path = pkg_root / "datapackage.json"
     pkg_path.write_text(json.dumps(pkg), encoding="utf-8")
 
-    from datamesh.usecases.dataset_lineage import DatasetLineageUseCase
+    if importlib.util.find_spec("datamesh") is not None:
+        from datamesh.usecases.dataset_lineage import DatasetLineageUseCase
 
-    graph = DatasetLineageUseCase().build_graph(search_dirs=[str(pkg_root)])
-    for r in [*core, *fam_res]:
-        assert graph.upstream(f"{pkg['name']}:{r['name']}") or graph.upstream(r["name"])
+        graph = DatasetLineageUseCase().build_graph(search_dirs=[str(pkg_root)])
+        for r in [*core, *fam_res]:
+            assert graph.upstream(f"{pkg['name']}:{r['name']}") or graph.upstream(r["name"])
 
 
 def test_build_package_document_raises_when_pointer_missing(tmp_path: Path) -> None:

@@ -8,7 +8,7 @@ Internet Archive mediante la API S3 (modo ``s3``), o consulta/captura en la
 Wayback Machine (modos ``wayback`` e ``hibrido``).
 
 Tras confirmar 100% de filas con ``status=archivado``, ``--limpiar-crudos``
-elimina ``knowledge/data/documentos/crudos/`` y ``knowledge/data/familias/.cache/``.
+elimina ``data/documentos/crudos/`` y ``data/familias/.cache/``.
 
     python3 ine_archive.py --dry-run
     python3 ine_archive.py --verify --limpiar-crudos

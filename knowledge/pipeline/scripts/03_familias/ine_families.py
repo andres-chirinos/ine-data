@@ -19,7 +19,66 @@ _UNPIVOTR_SRC = Path(
 if _UNPIVOTR_SRC.exists():
     sys.path.insert(0, str(_UNPIVOTR_SRC))
 
-from unpivotr.coercers import SPANISH_MONTHS, parse_date
+try:
+    from unpivotr.coercers import SPANISH_MONTHS, parse_date
+except ImportError:
+    from datetime import date as _date, datetime as _datetime
+
+    SPANISH_MONTHS: dict[str, int] = {
+        "ENERO": 1,
+        "ENE": 1,
+        "FEBRERO": 2,
+        "FEB": 2,
+        "MARZO": 3,
+        "MAR": 3,
+        "ABRIL": 4,
+        "ABR": 4,
+        "MAYO": 5,
+        "MAY": 5,
+        "JUNIO": 6,
+        "JUN": 6,
+        "JULIO": 7,
+        "JUL": 7,
+        "AGOSTO": 8,
+        "AGO": 8,
+        "SEPTIEMBRE": 9,
+        "SEP": 9,
+        "SEPT": 9,
+        "SETIEMBRE": 9,
+        "SET": 9,
+        "OCTUBRE": 10,
+        "OCT": 10,
+        "NOVIEMBRE": 11,
+        "NOV": 11,
+        "DICIEMBRE": 12,
+        "DIC": 12,
+    }
+
+    def parse_date(value: Any, default_year: int | None = None) -> str | None:
+        if value is None:
+            return None
+        if isinstance(value, _datetime):
+            return value.date().isoformat()
+        if isinstance(value, _date):
+            return value.isoformat()
+        text = str(value).strip()
+        if not text:
+            return None
+        m = re.match(r"^(19\d{2}|20\d{2})-(\d{2})-(\d{2})(?:[T\s].*)?$", text)
+        if m:
+            y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            try:
+                return _date(y, mo, d).isoformat()
+            except ValueError:
+                return None
+        m = re.match(r"^(\d{1,2})[/-](\d{1,2})[/-](19\d{2}|20\d{2})$", text)
+        if m:
+            d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            try:
+                return _date(y, mo, d).isoformat()
+            except ValueError:
+                return None
+        return None
 
 EXTENSIONES_DATOS = {".xlsx", ".xlsm", ".xlsb", ".xls", ".ods", ".csv", ".tsv"}
 PATRON_FORMULARIO = re.compile(
@@ -344,7 +403,7 @@ def classify(
 
 
 def read_manifest(docs_dir: Path) -> list[dict[str, str]]:
-    """Lee knowledge/data/documentos/manifiesto.csv como lista de diccionarios."""
+    """Lee data/documentos/manifiesto.csv como lista de diccionarios."""
     path = docs_dir / "manifiesto.csv"
     with path.open(encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))

@@ -23,17 +23,219 @@ if _UNPIVOTR_SRC.exists():
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "03_familias"))
 
+import math
+import unicodedata
+
 import openpyxl
 import pandas as pd
 from ine_families import build_catalog, write_catalog
-from unpivotr import Grid, TableFlattener, clean_number, parse_date, to_slug
-from unpivotr.coercers import SPANISH_MONTHS
+
+try:
+    from unpivotr import Grid, TableFlattener, clean_number, parse_date, to_slug
+    from unpivotr.coercers import SPANISH_MONTHS
+except ImportError:
+    SPANISH_MONTHS: dict[str, int] = {
+        "ENERO": 1,
+        "ENE": 1,
+        "FEBRERO": 2,
+        "FEB": 2,
+        "MARZO": 3,
+        "MAR": 3,
+        "ABRIL": 4,
+        "ABR": 4,
+        "MAYO": 5,
+        "MAY": 5,
+        "JUNIO": 6,
+        "JUN": 6,
+        "JULIO": 7,
+        "JUL": 7,
+        "AGOSTO": 8,
+        "AGO": 8,
+        "SEPTIEMBRE": 9,
+        "SEP": 9,
+        "SEPT": 9,
+        "SETIEMBRE": 9,
+        "SET": 9,
+        "OCTUBRE": 10,
+        "OCT": 10,
+        "NOVIEMBRE": 11,
+        "NOV": 11,
+        "DICIEMBRE": 12,
+        "DIC": 12,
+    }
+
+    def to_slug(text: Any) -> str:
+        decomposed = unicodedata.normalize("NFKD", str(text or ""))
+        ascii_str = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+        cleaned = re.sub(r"[^\w\s-]", "", ascii_str, flags=re.ASCII)
+        return re.sub(r"[-\s_]+", "_", cleaned.upper()).strip("_")
+
+    def clean_number(value: Any) -> float | None:
+        if value is None or isinstance(value, (bool, date, datetime)):
+            return None
+        if isinstance(value, (int, float)):
+            fval = float(value)
+            return None if (math.isnan(fval) or math.isinf(fval)) else fval
+        if not isinstance(value, str):
+            return None
+        s = value.strip()
+        if not s or s.lower() in {"-", "–", "—", "n.d.", "nd", "s.d.", "sd", "...", "..", "n/a", "na", "p"}:
+            return None
+        s = re.sub(r"^(?:Bs\.?|USD|\$)\s*", "", s, flags=re.IGNORECASE)
+        s = s.rstrip("%").strip()
+        if not s:
+            return None
+        if "," in s and "." in s:
+            if s.rfind(",") > s.rfind("."):
+                s = s.replace(".", "").replace(",", ".")
+            else:
+                s = s.replace(",", "")
+        elif "," in s:
+            if re.fullmatch(r"[+-]?[1-9]\d{0,2}(?:,\d{3})+", s):
+                s = s.replace(",", "")
+            elif s.count(",") == 1:
+                s = s.replace(",", ".")
+            else:
+                return None
+        elif "." in s and re.fullmatch(r"[+-]?[1-9]\d{0,2}(?:\.\d{3}){2,}", s):
+            s = s.replace(".", "")
+        try:
+            fval = float(s)
+        except ValueError:
+            return None
+        return None if (math.isnan(fval) or math.isinf(fval)) else fval
+
+    def parse_date(value: Any, default_year: int | None = None) -> str | None:
+        if value is None:
+            return None
+        if isinstance(value, datetime):
+            return value.date().isoformat()
+        if isinstance(value, date):
+            return value.isoformat()
+        text = str(value).strip()
+        if not text:
+            return None
+        m = re.match(r"^(19\d{2}|20\d{2})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$", text)
+        if m:
+            y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            try:
+                return date(y, mo, d).isoformat()
+            except ValueError:
+                return None
+        m = re.match(r"^(\d{1,2})[/-](\d{1,2})[/-](19\d{2}|20\d{2})$", text)
+        if m:
+            d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            try:
+                return date(y, mo, d).isoformat()
+            except ValueError:
+                return None
+        upper = text.upper()
+        ym = re.search(r"(?<!\d)(19\d{2}|20\d{2})(?!\d)", upper)
+        yr = int(ym.group(1)) if ym else default_year
+        if yr:
+            for key, mes in SPANISH_MONTHS.items():
+                if re.search(rf"\b{key}\b", upper):
+                    return f"{yr:04d}-{mes:02d}-01"
+        return None
+
+    class Grid:
+        """Representación bidimensional 1-indexada de una hoja de cálculo."""
+
+        def __init__(
+            self,
+            rows: list[Any],
+            sheet_name: str = "",
+            merged_ranges: list[tuple[int, int, int, int]] | None = None,
+        ) -> None:
+            self._rows = [tuple(r) for r in rows]
+            self.sheet_name = sheet_name
+            self.merged_ranges = list(merged_ranges or [])
+            self.max_row = len(self._rows)
+            self.max_col = max((len(r) for r in self._rows), default=0)
+
+        def cell_value(self, row: int, col: int) -> Any:
+            if 1 <= row <= self.max_row:
+                r = self._rows[row - 1]
+                if 1 <= col <= len(r):
+                    return r[col - 1]
+            return None
+
+    @dataclass
+    class _CellContext:
+        row: int
+        col: int
+        value: float
+        grid: Grid
+
+    class TableFlattener:
+        """Aplana celdas numéricas de un Grid a un DataFrame tidy."""
+
+        def __init__(self, name: str) -> None:
+            self.name = name
+            self._grid: Grid | None = None
+            self._bounds: tuple[int, int, int, int] | None = None
+            self._filters: list[Any] = []
+            self._bindings: dict[str, Any] = {}
+            self._pk: list[str] = []
+            self._on_dup: str = "keep_last"
+
+        def from_grid(self, grid: Grid) -> TableFlattener:
+            self._grid = grid
+            return self
+
+        def data_bounds(self, r1: int, c1: int, r2: int, c2: int) -> TableFlattener:
+            self._bounds = (r1, c1, r2, c2)
+            return self
+
+        def filter(self, predicate: Any) -> TableFlattener:
+            self._filters.append(predicate)
+            return self
+
+        def bind(self, column: str, fn: Any) -> TableFlattener:
+            self._bindings[column] = fn
+            return self
+
+        def primary_key(self, *cols: str) -> TableFlattener:
+            self._pk = list(cols)
+            return self
+
+        def on_duplicate(self, strategy: str) -> TableFlattener:
+            self._on_dup = strategy
+            return self
+
+        def to_dataframe(self, include_coords: bool = True) -> pd.DataFrame:
+            assert self._grid is not None
+            grid = self._grid
+            r1, c1, r2, c2 = self._bounds or (1, 1, grid.max_row, grid.max_col)
+            records: list[dict[str, Any]] = []
+            for r in range(r1, r2 + 1):
+                for c in range(c1, c2 + 1):
+                    num = clean_number(grid.cell_value(r, c))
+                    if num is None:
+                        continue
+                    ctx = _CellContext(row=r, col=c, value=num, grid=grid)
+                    if any(not pred(ctx) for pred in self._filters):
+                        continue
+                    rec: dict[str, Any] = {"valor": num}
+                    for col_name, fn in self._bindings.items():
+                        rec[col_name] = fn(ctx)
+                    if include_coords:
+                        rec["_row"] = r
+                        rec["_col"] = c
+                    records.append(rec)
+            if not records:
+                return pd.DataFrame()
+            frame = pd.DataFrame(records)
+            if self._pk:
+                keep = "first" if self._on_dup == "keep_first" else "last"
+                frame = frame.drop_duplicates(subset=self._pk, keep=keep).reset_index(drop=True)
+            return frame
 
 PARQUET_THRESHOLD_BYTES = 45 * 1024 * 1024
 
 SKIP_SHEET = re.compile(
     r"^(?:inicio|portada|contenido|tabla\s+de\s+contenido|metodolog|"
-    r"notas?\s+t[eé]cnic|formulario|instrucciones)",
+    r"notas?\s+t[eé]cnic|formulario|instrucciones|(?<![A-Za-z])gr[aá]ficos?(?![A-Za-z]))",
     re.IGNORECASE,
 )
 FORM_WORDS = re.compile(
@@ -53,6 +255,27 @@ TITLE_META_RE = re.compile(
     r"\(\d{4}\s*=\s*100\)|año\s+de\s+referencia|expresado\s+en\b)",
     re.IGNORECASE,
 )
+ISO_DATE_RE = re.compile(
+    r"^(19\d{2}|20\d{2})-(\d{1,2})-(\d{1,2})(?:[T\s]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$"
+)
+DMY_DATE_RE = re.compile(r"^(\d{1,2})[/-](\d{1,2})[/-](19\d{2}|20\d{2})$")
+YEAR_SECTION_RE = re.compile(r"^(19\d{2}|20\d{2})\s*[-–:]\s*\S+")
+FOOTNOTE_MARKER_RE = re.compile(r"^[a-z](?:\s*,\s*[a-z])*$")
+FOOTNOTE_HEADER_RE = re.compile(
+    r"^(?:notas?|llamadas?|fuentes?|ref(?:erencias?)?|obs(?:ervaciones?)?)(?:\s*\d+|\s*[:.])?$",
+    re.IGNORECASE,
+)
+NON_PRICE_UNIT_RE = re.compile(
+    r"\b(?:porcentaje|tasa|índice|indice|variaci[oó]n|ratio|raz[oó]n|puntos?\s+porcentual)\b",
+    re.IGNORECASE,
+)
+SCALE_PREFIX_RE = re.compile(r"\b(miles\s+de|millones\s+de)\b", re.IGNORECASE)
+VARIATION_SHEET_RE = re.compile(
+    r"(?:^variaci[oó]n(?:[_\s]|$)|^var%|\bvariaci[oó]n\s+(?:mensual|acumulada|anual|a\s+12\s+meses|porcentual)\b)",
+    re.IGNORECASE,
+)
+BASE_INDEX_UNIT_RE = re.compile(r"^base\s+[^=%]{2,40}=\s*100$", re.IGNORECASE)
+MOJIBAKE_SEQ_RE = re.compile(r"[\xC2-\xC3][\x80-\xBF]")
 YEAR_RE = re.compile(r"(?<!\d)(19\d{2}|20\d{2})(?!\d)")
 DATE_HEADER_RE = re.compile(
     r"^(DESDE|HASTA|PERIODO|PERÍODO|FECHA|AÑO|ANIO|GESTI[OÓ]N|GESTII[OÓ]N|MES|MESES)$",
@@ -117,8 +340,23 @@ def _ne(value: Any) -> bool:
     return value is not None and str(value).strip() != ""
 
 
+def _fix_mojibake(text: str) -> str:
+    """Repara secuencias UTF-8 decodificadas erróneamente como Latin-1 (ej. 'geografÃ\xadca')."""
+    if "Ã" not in text and "Â" not in text:
+        return text
+
+    def _repl(match: re.Match[str]) -> str:
+        chunk = match.group(0)
+        try:
+            return chunk.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return chunk
+
+    return MOJIBAKE_SEQ_RE.sub(_repl, text)
+
+
 def _clean_str(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+    return re.sub(r"\s+", " ", _fix_mojibake(str(value or ""))).strip()
 
 
 def _is_text(value: Any) -> bool:
@@ -138,12 +376,13 @@ def _fmt_date(value: Any) -> str | None:
 
 
 def _month_from_token(token: str) -> int | None:
-    upper = token.strip().upper()
+    upper = token.strip().rstrip(".").upper()
     if upper in EXTRA_SPANISH_MONTHS:
         return EXTRA_SPANISH_MONTHS[upper]
-    for key, mes in EXTRA_SPANISH_MONTHS.items():
-        if len(key) >= 3 and upper.startswith(key):
-            return mes
+    if len(upper) >= 3:
+        for key, mes in EXTRA_SPANISH_MONTHS.items():
+            if len(key) >= 4 and key.startswith(upper):
+                return mes
     return None
 
 
@@ -151,7 +390,7 @@ def parse_period(value: Any, default_year: int | None = None) -> str | None:
     """Convierte fechas, meses, trimestres o años en formato ISO YYYY-MM-DD."""
     if value is None:
         return None
-    if isinstance(value, float) and not value.is_integer():
+    if isinstance(value, float) and not (math.isfinite(value) and value.is_integer()):
         return None
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         yr_num = int(value)
@@ -164,6 +403,28 @@ def parse_period(value: Any, default_year: int | None = None) -> str | None:
     text = _clean_str(value)
     if not text:
         return None
+    iso_match = ISO_DATE_RE.match(text)
+    if iso_match:
+        yr_num, mo_num, day_num = (
+            int(iso_match.group(1)),
+            int(iso_match.group(2)),
+            int(iso_match.group(3)),
+        )
+        try:
+            return date(yr_num, mo_num, day_num).isoformat()
+        except ValueError:
+            return None
+    dmy_match = DMY_DATE_RE.match(text)
+    if dmy_match:
+        day_num, mo_num, yr_num = (
+            int(dmy_match.group(1)),
+            int(dmy_match.group(2)),
+            int(dmy_match.group(3)),
+        )
+        try:
+            return date(yr_num, mo_num, day_num).isoformat()
+        except ValueError:
+            return None
     if re.fullmatch(r"\d{4}", text):
         yr_num = int(text)
         return f"{yr_num:04d}-01-01" if 1950 <= yr_num <= 2035 else None
@@ -188,24 +449,33 @@ def parse_period(value: Any, default_year: int | None = None) -> str | None:
     week = WEEK_RE.search(upper)
     if week:
         d, m, y = week.groups()
-        return f"{y}-{int(m):02d}-{int(d):02d}"
+        try:
+            return date(int(y), int(m), int(d)).isoformat()
+        except ValueError:
+            return None
     week_year = WEEK_YEAR_RE.search(upper)
     if week_year:
         try:
             return date.fromisocalendar(int(week_year.group(2)), int(week_year.group(1)), 1).isoformat()
         except ValueError:
-            pass
+            return None
 
     day_month = re.search(
         r"\b(\d{1,2})\s*(?:de|[-/])\s*([A-ZÁÉÍÓÚ]{3,10})(?:\s*(?:de|[-/])?\s*(19\d{2}|20\d{2}))?",
         upper,
+        re.IGNORECASE,
     )
     if day_month:
         day, month_name, year_text = day_month.groups()
         mes = _month_from_token(month_name)
         if mes:
-            y = int(year_text) if year_text else (default_year or datetime.now().astimezone().year)
-            return f"{y:04d}-{mes:02d}-{int(day):02d}"
+            y = int(year_text) if year_text else default_year
+            if y:
+                try:
+                    return date(y, mes, int(day)).isoformat()
+                except ValueError:
+                    return None
+            return None
 
     month_range = MONTH_RANGE_RE.search(upper)
     if month_range:
@@ -215,21 +485,34 @@ def parse_period(value: Any, default_year: int | None = None) -> str | None:
             last = calendar.monthrange(yr, mes)[1]
             return f"{yr:04d}-{mes:02d}-{last:02d}"
 
-    # Año-Mes explícito o solo mes en español usando year detectado
+    # Año-Mes explícito o solo mes en español usando year detectado (nunca asumir año de ejecución)
     if MONTH_LABEL_RE.match(upper):
         mes = _month_from_token(re.sub(r"\(\d+\)", "", upper))
         if mes and year:
             return f"{year:04d}-{mes:02d}-01"
+        return None
 
     # Rango de años o año con sufijo (ej. "1983-1984", "2015a", "2024(p)")
     if year_match:
-        # Si es una cadena limpia tipo "2018 | ENERO" dejamos que parse_date resuelva mes+año
         for key, mes in EXTRA_SPANISH_MONTHS.items():
             if re.search(rf"\b{key}\b", upper):
                 return f"{int(year_match.group(1)):04d}-{mes:02d}-01"
         return f"{int(year_match.group(1)):04d}-01-01"
 
+    if year is None:
+        return None
     return parse_date(text, default_year=year)
+
+
+def _parse_period_for_detection(value: Any) -> str | None:
+    """Variante solo para detección de layout que reconoce encabezados de mes sin año."""
+    parsed = parse_period(value)
+    if parsed:
+        return parsed
+    text = _clean_str(value).upper()
+    if MONTH_LABEL_RE.match(text):
+        return parse_period(value, default_year=2000)
+    return None
 
 
 def _specificity(value: Any, parsed: str | None) -> int:
@@ -263,11 +546,13 @@ def _period_like(value: Any) -> bool:
 
 
 def _is_pure_year(value: Any) -> int | None:
-    """Devuelve el año si la celda representa solo un año (ej. 2017, '2024(p)', '2026⁽ᵖ⁾'), si no None."""
-    if not _ne(value) or isinstance(value, (date, datetime)):
+    """Devuelve el año si la celda representa solo un año (ej. 2017, 2017.0, '2024(p)', '2026⁽ᵖ⁾'), si no None."""
+    if not _ne(value) or isinstance(value, (date, datetime, bool)):
         return None
-    if isinstance(value, float) and not value.is_integer():
-        return None
+    if isinstance(value, float):
+        if not (math.isfinite(value) and value.is_integer()):
+            return None
+        value = int(value)
     text = _clean_str(value)
     cleaned = re.sub(
         r"(?:\s*\([a-z0-9]+\)|\s*⁽[a-z0-9ᵖ]+⁾|\s*\*)+$",
@@ -393,11 +678,31 @@ def _text_ratio(grid: Grid, col: int, row_start: int, row_end: int) -> tuple[int
     return text, len(non_empty)
 
 
-def _is_label_col(grid: Grid, col: int, row_start: int, row_end: int) -> bool:
+def _is_label_col(
+    grid: Grid,
+    col: int,
+    row_start: int,
+    row_end: int,
+    header_rows: list[int] | None = None,
+) -> bool:
     values = [grid.cell_value(r, col) for r in range(row_start, row_end + 1)]
     non_empty = [v for v in values if _ne(v)]
+    if len(non_empty) < 2:
+        return False
+    # Excluir columnas auxiliares de marcas de nota al pie (ej. 'f', 'k', 'm', 'n', 'o' en IDH)
+    # únicamente si carecen de encabezado propio o tienen encabezado de nota/llamada.
+    footnote_marks = sum(1 for v in non_empty if FOOTNOTE_MARKER_RE.fullmatch(_clean_str(v)))
+    if footnote_marks / len(non_empty) >= 0.8:
+        scan_rows = header_rows if header_rows else list(range(max(1, row_start - 3), row_start))
+        own_headers = [
+            _clean_str(grid.cell_value(r, col))
+            for r in scan_rows
+            if _ne(grid.cell_value(r, col))
+        ]
+        if not own_headers or all(FOOTNOTE_HEADER_RE.match(h) for h in own_headers):
+            return False
     labels = [v for v in non_empty if _is_label(v) and not _period_like(v)]
-    return len(non_empty) >= 2 and len(labels) / max(len(non_empty), 1) >= 0.55
+    return len(labels) / len(non_empty) >= 0.55
 
 
 def _is_footnote_row(grid: Grid, row: int, cols: list[int]) -> bool:
@@ -462,12 +767,15 @@ def _shift_data_start_after_header(
 
 def _nearest_year(grid: Grid, rows: list[int], col: int, max_col: int) -> int | None:
     for distance in range(1, 14):
-        for target in (col + distance, col - distance):
+        for target in (col - distance, col + distance):
             if 1 <= target <= max_col:
                 for row in rows:
                     value = _header_left(grid, row, target)
                     if value is None:
                         continue
+                    exact = _fmt_date(value)
+                    if exact:
+                        return int(exact[:4])
                     match = YEAR_RE.search(str(value))
                     if match:
                         return int(match.group(1))
@@ -476,13 +784,34 @@ def _nearest_year(grid: Grid, rows: list[int], col: int, max_col: int) -> int | 
 
 def _date_for_col(grid: Grid, rows: list[int], col: int, max_col: int) -> tuple[str | None, str]:
     raw_values: list[str] = []
+    exact_dates: list[tuple[int, str]] = []
     last_row = rows[-1]
     for row in rows:
         value = _header_value(grid, row, col) if row == last_row else _header_left(grid, row, col)
         if _ne(value):
-            text = _clean_str(value)
+            exact = _fmt_date(value)
+            if exact:
+                exact_dates.append((row, exact))
+                text = exact
+            else:
+                text = _clean_str(value)
             if text not in raw_values:
                 raw_values.append(text)
+    if exact_dates:
+        last_val = _header_value(grid, last_row, col)
+        last_is_leaf_month = (
+            exact_dates[-1][0] != last_row
+            and _ne(last_val)
+            and _fmt_date(last_val) is None
+            and MONTH_LABEL_RE.match(_clean_str(last_val).upper()) is not None
+        )
+        if not last_is_leaf_month:
+            return exact_dates[-1][1], " | ".join(raw_values)
+        yr = int(exact_dates[-1][1][:4])
+        leaf_txt = _clean_str(last_val)
+        parsed_leaf = parse_period(leaf_txt, default_year=yr)
+        if parsed_leaf:
+            return parsed_leaf, f"{yr} | {leaf_txt}"
     raw = " | ".join(raw_values)
     parsed = parse_period(raw)
     if parsed:
@@ -601,7 +930,7 @@ def _detect_wide(grid: Grid, max_row: int, max_col: int) -> Layout | None:
             value = _header_detection(grid, row, col)
             if not _is_period_header_cell(value):
                 continue
-            parsed = parse_period(value)
+            parsed = _parse_period_for_detection(value)
             if parsed:
                 date_cols.append(col)
                 distinct.add(parsed)
@@ -674,7 +1003,7 @@ def _detect_wide(grid: Grid, max_row: int, max_col: int) -> Layout | None:
     label_cols = [
         col
         for col in range(1, first_date_col)
-        if _is_label_col(grid, col, data_start, sample_end)
+        if _is_label_col(grid, col, data_start, sample_end, header_rows=date_rows + series_rows)
     ]
     # Caso tablas como Edad (0, 1, 2...) o códigos a la izquierda de la primera fecha
     extra_attr_cols: list[int] = []
@@ -684,7 +1013,7 @@ def _detect_wide(grid: Grid, max_row: int, max_col: int) -> Layout | None:
             _clean_str(_header_value(grid, r, col))
             for r in range(max(1, min(date_rows) - 1), data_start)
         ).upper()
-        if "UNIDAD" in hdr and col in label_cols:
+        if re.search(r"\bUNIDAD(?:ES)?\b", hdr) and col in label_cols:
             unit_col = col
         elif ("CANTIDAD" in hdr or "CAEB" in hdr) and col not in label_cols:
             extra_attr_cols.append(col)
@@ -735,7 +1064,7 @@ def _detect_long(grid: Grid, max_row: int, max_col: int) -> Layout | None:
         for row in range(4, scan_end + 1):
             value = grid.cell_value(row, col)
             if _is_period_header_cell(value):
-                parsed = parse_period(value)
+                parsed = _parse_period_for_detection(value)
                 if parsed:
                     count += 1
                     best_specificity = max(best_specificity, _specificity(value, parsed))
@@ -759,7 +1088,7 @@ def _detect_long(grid: Grid, max_row: int, max_col: int) -> Layout | None:
     sample_dates = [
         grid.cell_value(row, date_col)
         for row in range(2, min(scan_end, 60) + 1)
-        if parse_period(grid.cell_value(row, date_col))
+        if _parse_period_for_detection(grid.cell_value(row, date_col))
     ]
     lacks_year = any(not YEAR_RE.search(str(v)) for v in sample_dates) if sample_dates else False
     if lacks_year:
@@ -821,7 +1150,8 @@ def _detect_long(grid: Grid, max_row: int, max_col: int) -> Layout | None:
     label_cols = [
         col
         for col in range(1, first_value_col)
-        if col not in excluded_date_cols and _is_label_col(grid, col, data_start, sample_end)
+        if col not in excluded_date_cols
+        and _is_label_col(grid, col, data_start, sample_end, header_rows=header_rows)
     ]
 
     last_data_col = first_value_col
@@ -915,7 +1245,7 @@ def _detect_category(grid: Grid, max_row: int, max_col: int) -> Layout | None:
     label_cols = [
         col
         for col in range(1, max_col + 1)
-        if _is_label_col(grid, col, data_start, sample_end)
+        if _is_label_col(grid, col, data_start, sample_end, header_rows=header_rows)
         or (col == 1 and _count_text(grid, col, data_start, sample_end) >= 2)
     ]
     # Si col 1 está combinada con col 2 en el encabezado (ej. IDH ranking + país), col 1 es etiqueta
@@ -997,6 +1327,12 @@ def _detect_unit(grid: Grid, max_col: int, max_row_scan: int = 14) -> str:
         r"Kilómetros|Metros|Grados|Cabec?as|Unidades|\d{4}\s*=\s*100)[^)]*)\)",
         re.IGNORECASE,
     )
+    plain_pattern = re.compile(
+        r"^(?:Expresado\s+en|Año\s+de\s+referencia|"
+        r"En\s+(?:bolivianos|d[oó]lares|miles|millones|porcentaje|toneladas|unidades)\b|"
+        r"Base\s+[^\n]{3,40}=\s*100)",
+        re.IGNORECASE,
+    )
     for row in range(1, min(grid.max_row, max_row_scan) + 1):
         for col in range(1, min(max_col, 8) + 1):
             value = grid.cell_value(row, col)
@@ -1006,9 +1342,36 @@ def _detect_unit(grid: Grid, max_col: int, max_row_scan: int = 14) -> str:
             match = pattern.search(text)
             if match:
                 return match.group(1).strip()
-            if re.match(r"^(?:Expresado\s+en|Año\s+de\s+referencia)\b", text, re.IGNORECASE):
+            if plain_pattern.match(text):
                 return text
     return ""
+
+
+def _currency_from_unit(sheet_unit: str) -> str:
+    """Devuelve moneda canónica si la unidad de la hoja declara Bolivianos o Dólares."""
+    if not sheet_unit:
+        return ""
+    if re.search(r"(?<!\w)(?:bolivianos?|bs\.?)(?!\w)", sheet_unit, re.IGNORECASE):
+        return "Bolivianos"
+    if re.search(r"(?<!\w)(?:d[oó]lares|usd|us\$|\$us)(?!\w)", sheet_unit, re.IGNORECASE):
+        return "Dólares"
+    return ""
+
+
+def _combine_currency_unit(pkg_unit: str, sheet_unit: str) -> str:
+    """Conserva moneda (y escala si aplica) junto a la unidad de empaque en cuadros de precios."""
+    if not pkg_unit:
+        return sheet_unit
+    if NON_PRICE_UNIT_RE.search(pkg_unit) or "%" in pkg_unit:
+        return pkg_unit
+    currency = _currency_from_unit(sheet_unit)
+    if currency and not _currency_from_unit(pkg_unit):
+        scale_match = SCALE_PREFIX_RE.search(sheet_unit)
+        if scale_match:
+            scale = scale_match.group(1).capitalize()
+            return f"{scale} {currency.lower()} / {pkg_unit}"
+        return f"{currency} / {pkg_unit}"
+    return pkg_unit
 
 
 def _extract_table_context(
@@ -1143,7 +1506,15 @@ def _build_row_paths(
             grid, row, layout.label_cols, row_styles, has_bold_contrast, has_data
         )
 
-        # Evitar que una fila TOTAL de nivel plano absorba filas hermanas en MAYÚSCULAS
+        # Cabeceras de sección con año (ej. actos electorales '2013 - ...' vs '2014 - ...')
+        # son siempre hermanas entre sí independientemente de pequeñas variaciones de sangría
+        if not has_data and YEAR_SECTION_RE.match(joined_row):
+            for idx in range(len(stack) - 1, -1, -1):
+                if not stack[idx][2] and YEAR_SECTION_RE.match(stack[idx][1]):
+                    del stack[idx:]
+                    break
+
+        # Evitar que una fila TOTAL de nivel plano absorba filas hermanas sin sangría o en MAYÚSCULAS
         while stack and stack[-1][0] >= key:
             stack.pop()
         if (
@@ -1151,8 +1522,8 @@ def _build_row_paths(
             and stack[-1][2]
             and re.match(r"^TOTAL\b", stack[-1][1], re.IGNORECASE)
             and has_data
-            and joined_row == joined_row.upper()
             and key[1] == 0.0
+            and (joined_row == joined_row.upper() or row_vals[0] == row_vals[0].upper())
         ):
             stack.pop()
 
@@ -1233,6 +1604,73 @@ def _is_form_sheet(grid: Grid, max_col: int) -> bool:
     if numeric < 3:
         return True
     return has_form_marker and numeric < 25
+
+
+def _is_sub_annual_period(value: Any) -> bool:
+    return _ne(value) and _is_pure_year(value) is None and _period_like(value)
+
+
+def _long_year_overrides(
+    grid: Grid, col: int, row_start: int, row_end: int
+) -> dict[int, int]:
+    """Corrige erratas de bloque de año duplicado consecutivo en cabeceras de bloque sub-anual."""
+    markers: list[tuple[int, int]] = []
+    for r in range(row_start, row_end + 1):
+        yr = _is_pure_year(grid.cell_value(r, col))
+        if yr is not None:
+            markers.append((r, yr))
+    if len(markers) < 3:
+        return {}
+    # No aplicar en tablas con filas anuales repetidas adyacentes (ej. 2018, 2018, 2020, 2020)
+    if any(
+        markers[i + 1][0] == markers[i][0] + 1 and markers[i + 1][1] == markers[i][1]
+        for i in range(len(markers) - 1)
+    ):
+        return {}
+    overrides: dict[int, int] = {}
+    for idx in range(1, len(markers) - 1):
+        prev_row, prev_raw_yr = markers[idx - 1]
+        prev_yr = overrides.get(prev_row, prev_raw_yr)
+        cur_row, cur_yr = markers[idx]
+        next_row, next_yr = markers[idx + 1]
+        if (
+            cur_yr == next_yr
+            and cur_yr - prev_yr == 2
+            and cur_row - prev_row >= 2
+            and next_row - cur_row >= 2
+            and any(
+                _is_sub_annual_period(grid.cell_value(r, col))
+                for r in range(prev_row + 1, cur_row)
+            )
+            and any(
+                _is_sub_annual_period(grid.cell_value(r, col))
+                for r in range(cur_row + 1, next_row)
+            )
+        ):
+            overrides[cur_row] = cur_yr - 1
+    return overrides
+
+
+def _nearest_year_above_with_overrides(
+    grid: Grid,
+    row: int,
+    col: int,
+    min_row: int,
+    overrides: dict[int, int],
+) -> int | None:
+    for current in range(row, min_row - 1, -1):
+        if current in overrides:
+            return overrides[current]
+        value = grid.cell_value(current, col)
+        if not _ne(value):
+            continue
+        exact = _fmt_date(value)
+        if exact:
+            return int(exact[:4])
+        match = YEAR_RE.search(str(value))
+        if match:
+            return int(match.group(1))
+    return None
 
 
 def extract_sheet(
@@ -1339,10 +1777,18 @@ def extract_sheet(
     elif layout.mode == "long":
         assert layout.date_col is not None
         date_col = layout.date_col
+        year_floor = min(
+            layout.data_start,
+            max(layout.header_rows, default=0) + 1,
+        )
         has_sub_annual = any(
-            _ne(grid.cell_value(r, date_col)) and _is_pure_year(grid.cell_value(r, date_col)) is None
-            and _period_like(grid.cell_value(r, date_col))
+            _is_sub_annual_period(grid.cell_value(r, date_col))
             for r in range(layout.data_start, layout.data_end + 1)
+        )
+        year_overrides = (
+            _long_year_overrides(grid, date_col, year_floor, layout.data_end)
+            if has_sub_annual and layout.year_col is None
+            else {}
         )
         date_cache: dict[int, tuple[str | None, str, bool]] = {}
 
@@ -1353,12 +1799,14 @@ def extract_sheet(
             if layout.year_col:
                 cell_year = grid.cell_value(row, layout.year_col)
                 if _ne(cell_year) and not _ne(cell_date):
-                    yr = _is_pure_year(cell_year)
+                    yr = year_overrides.get(row, _is_pure_year(cell_year))
                     parsed = f"{yr:04d}-01-01" if yr else parse_period(cell_year)
-                    res = (parsed, _clean_str(cell_year), True)
+                    res = (parsed, str(yr) if yr else _clean_str(cell_year), True)
                     date_cache[row] = res
                     return res
-                yr_above = _nearest_year_above(grid, row, layout.year_col, layout.data_start)
+                yr_above = _nearest_year_above_with_overrides(
+                    grid, row, layout.year_col, year_floor, year_overrides
+                )
                 # No cruzar un cambio de año hacia arriba para buscar el mes
                 stop_row = layout.data_start
                 for r_up in range(row, layout.data_start - 1, -1):
@@ -1375,15 +1823,17 @@ def extract_sheet(
                 date_cache[row] = res
                 return res
 
-            # Sin year_col: buscar año en date_col hacia arriba
-            pure_yr = _is_pure_year(cell_date)
+            # Sin year_col: buscar año en date_col hacia arriba (incluyendo filas entre header y data_start)
+            pure_yr = year_overrides.get(row, _is_pure_year(cell_date))
             if pure_yr is not None:
                 res = (f"{pure_yr:04d}-01-01", str(pure_yr), has_sub_annual)
                 date_cache[row] = res
                 return res
 
             raw_val = _last_period_above(grid, row, date_col, layout.data_start)
-            yr_above = _nearest_year_above(grid, row, date_col, layout.data_start)
+            yr_above = _nearest_year_above_with_overrides(
+                grid, row, date_col, year_floor, year_overrides
+            )
             parsed = parse_period(raw_val, default_year=yr_above)
             raw_txt = _clean_str(raw_val)
             if yr_above and raw_txt and not YEAR_RE.search(raw_txt):
@@ -1532,10 +1982,14 @@ def extract_sheet(
 
     frame = frame.rename(columns={"_row": "fila", "_col": "columna"})
     sheet_unit = _detect_unit(grid, layout.max_col) or DEFAULT_UNITS.get(familia, "")
+    if BASE_INDEX_UNIT_RE.match(sheet_unit) and (
+        VARIATION_SHEET_RE.search(hoja) or VARIATION_SHEET_RE.search(table_context)
+    ):
+        sheet_unit = "Porcentaje"
     if layout.unit_col is not None:
         unit_col = layout.unit_col
         frame["unidad"] = [
-            _clean_str(grid.cell_value(int(r), unit_col)) or sheet_unit
+            _combine_currency_unit(_clean_str(grid.cell_value(int(r), unit_col)), sheet_unit)
             for r in frame["fila"]
         ]
     else:
@@ -1564,10 +2018,64 @@ def extract_sheet(
     return frame[OUTPUT_COLUMNS].copy(), "ok"
 
 
+def _load_xls_grids(
+    file_path: Path,
+) -> dict[str, tuple[Grid, dict[tuple[int, int], tuple[bool, float]]]]:
+    """Carga libros .xls heredados de forma nativa vía xlrd preservando fechas, merges y estilos."""
+    import xlrd
+
+    wb = xlrd.open_workbook(file_path, formatting_info=True)
+    loaded: dict[str, tuple[Grid, dict[tuple[int, int], tuple[bool, float]]]] = {}
+    for name in wb.sheet_names():
+        ws = wb.sheet_by_name(name)
+        max_r = min(ws.nrows, 2000)
+        max_c = min(ws.ncols, 700)
+        rows: list[tuple[Any, ...]] = []
+        styles: dict[tuple[int, int], tuple[bool, float]] = {}
+        style_cols = min(max_c, 25)
+        for r in range(max_r):
+            row_vals: list[Any] = []
+            for c in range(max_c):
+                cell = ws.cell(r, c)
+                ctype = cell.ctype
+                val: Any
+                if ctype in (xlrd.XL_CELL_EMPTY, xlrd.XL_CELL_BLANK, xlrd.XL_CELL_ERROR):
+                    val = None
+                elif ctype == xlrd.XL_CELL_DATE:
+                    try:
+                        val = xlrd.xldate_as_datetime(cell.value, wb.datemode)
+                    except (ValueError, OverflowError):
+                        val = cell.value
+                elif ctype == xlrd.XL_CELL_BOOLEAN:
+                    val = bool(cell.value)
+                elif ctype == xlrd.XL_CELL_NUMBER:
+                    fval = float(cell.value)
+                    val = int(fval) if math.isfinite(fval) and fval.is_integer() else fval
+                else:
+                    val = cell.value
+                row_vals.append(val)
+                if c < style_cols and val is not None and cell.xf_index is not None:
+                    xf = wb.xf_list[cell.xf_index]
+                    font = wb.font_list[xf.font_index]
+                    bold = bool(font.bold or font.weight >= 700)
+                    indent = float(xf.alignment.indent_level or 0.0)
+                    if bold or indent:
+                        styles[(r + 1, c + 1)] = (bold, indent)
+            rows.append(tuple(row_vals))
+        merged = [
+            (rlo + 1, clo + 1, rhi, chi)
+            for (rlo, rhi, clo, chi) in getattr(ws, "merged_cells", [])
+        ]
+        loaded[name] = (Grid(rows, sheet_name=name, merged_ranges=merged), styles)
+    return loaded
+
+
 def load_workbook_grids(
     file_path: Path,
 ) -> dict[str, tuple[Grid, dict[tuple[int, int], tuple[bool, float]]]]:
-    """Carga hojas de un libro Excel preservando rangos combinados y estilos de jerarquía."""
+    """Carga hojas de un libro Excel (.xlsx/.xlsm/.xls) preservando rangos combinados y estilos."""
+    if file_path.suffix.lower() == ".xls":
+        return _load_xls_grids(file_path)
     wb = openpyxl.load_workbook(file_path, data_only=True, read_only=False)
     try:
         loaded: dict[str, tuple[Grid, dict[tuple[int, int], tuple[bool, float]]]] = {}
@@ -1793,6 +2301,7 @@ class FamilyOutput:
             writer = csv.DictWriter(
                 fh,
                 fieldnames=["archivo", "hoja", "estado", "filas", "metodo", "error"],
+                lineterminator="\n",
             )
             writer.writeheader()
             writer.writerows(rows)
@@ -1850,8 +2359,11 @@ def _process_family(
             errors += 1
             continue
         try:
-            workbook_path = ensure_xlsx(source, cache_dir) if convertir else source
-            if workbook_path.suffix.lower() not in {".xlsx", ".xlsm"}:
+            if source.suffix.lower() in {".xlsx", ".xlsm", ".xls"}:
+                workbook_path = source
+            elif convertir:
+                workbook_path = ensure_xlsx(source, cache_dir)
+            else:
                 output.record(archivo, "", "omitido", 0, "", "requiere conversion")
                 continue
             sheets = load_workbook_grids(workbook_path)
