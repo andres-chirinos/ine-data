@@ -16,8 +16,10 @@ import os
 import re
 import sys
 import threading
+import time
+import unicodedata
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -85,6 +87,18 @@ def _make_handler(base_path: str):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(DIST_DIR), **kwargs)
 
+        def do_GET(self) -> None:
+            parsed = urlsplit(self.path)
+            delay_vals = parse_qs(parsed.query).get("delay_ms")
+            if delay_vals:
+                try:
+                    delay_ms = min(max(int(delay_vals[0]), 0), 2000)
+                    if delay_ms > 0:
+                        time.sleep(delay_ms / 1000.0)
+                except ValueError:
+                    pass
+            super().do_GET()
+
         def translate_path(self, path: str) -> str:
             parsed = urlsplit(path)
             raw_path = unquote(parsed.path)
@@ -104,6 +118,15 @@ def _make_handler(base_path: str):
             return
 
     return _SubpathHandler
+
+
+def _norm_option_label(label: str) -> str:
+    # Strip trailing observation count suffix like " (106)" before normalizing accents & punctuation
+    base = re.sub(r"\s*\([\d.,]+\)\s*$", "", label.strip())
+    stripped = "".join(
+        ch for ch in unicodedata.normalize("NFD", base) if unicodedata.category(ch) != "Mn"
+    )
+    return re.sub(r"[^a-z0-9]+", " ", stripped.lower()).strip()
 
 
 def _assert_single_word(label: str, context: str) -> None:
@@ -253,6 +276,10 @@ def run_suite() -> None:
                 assert len(option_labels) >= 1, f"No series options for {slug}"
                 assert len(set(option_labels)) == len(option_labels), (
                     f"Duplicate <option> labels in /series/ for {slug}: {option_labels}"
+                )
+                norm_labels = [_norm_option_label(lbl) for lbl in option_labels]
+                assert len(set(norm_labels)) == len(norm_labels), (
+                    f"Accent/punctuation-normalized duplicate <option> labels in /series/ for {slug}: {option_labels}"
                 )
                 full_title = page.locator("#series-full-title").inner_text().strip()
                 assert len(full_title) >= 5, f"Missing visible full title for {slug}"
@@ -409,11 +436,17 @@ def run_suite() -> None:
                     f"Expected 4-digit years, got {inicio}, {fin}"
                 )
 
-            # Check bitacora_descargas: non-dotted Año and humanized Base names
+            # Check bitacora_descargas: non-dotted Año, preserved multi-year ranges, and humanized Base names
             page.select_option("#datos-table-select", "bitacora_descargas")
             page.wait_for_timeout(400)
             bit_text = page.locator("#datos-table-container").inner_text()
             assert not re.search(r"\b[12]\.\d{3}\b", bit_text), f"Dotted year in bitacora_descargas: {bit_text[:200]}"
+            bit_years = page.evaluate(
+                "() => [...document.querySelectorAll('#datos-table-container tbody tr')].map(tr => tr.cells[1]?.textContent.trim())"
+            )
+            assert "2015-2017" in bit_years, f"Multi-year range '2015-2017' truncated in bitacora_descargas: {bit_years}"
+            assert "2015-2016" in bit_years, f"Multi-year range '2015-2016' truncated in bitacora_descargas: {bit_years}"
+            assert "2003-2004" in bit_years, f"Multi-year range '2003-2004' truncated in bitacora_descargas: {bit_years}"
             _assert_no_jargon(bit_text, "/datos/ bitacora_descargas preview")
 
             # Check cross-sectional families are browsable and downloadable in /datos/
@@ -432,6 +465,62 @@ def run_suite() -> None:
             assert page.locator('[data-testid="row-detail-dialog"][open]').count() == 1
             _assert_no_jargon(page.locator("#row-detail-dialog").inner_text(), "/datos/ row detail modal")
             page.keyboard.press("Escape")
+
+            # 6b. Async out-of-order fetch race regression tests (via Playwright page.route latency injection)
+            race_errors: list[str] = []
+
+            # /series/ race: delay comercio_exterior.json by 500ms while switching comercio_exterior -> turismo_servicios
+            race_series = context.new_page()
+            race_series.on(
+                "console",
+                lambda msg: race_errors.append(f"series-race console: {msg.text}") if msg.type == "error" else None,
+            )
+            race_series.on("pageerror", lambda exc: race_errors.append(f"series-race pageerror: {exc}"))
+            race_series.route(
+                "**/data/series_samples/comercio_exterior.json",
+                lambda route: route.continue_(url=f"{route.request.url}?delay_ms=500"),
+            )
+            race_series.goto(url_for("/series/?familia=precios_ipc"), wait_until="networkidle")
+            race_series.wait_for_timeout(300)
+            race_series.select_option("#series-family-select", "comercio_exterior")
+            race_series.wait_for_timeout(50)
+            race_series.select_option("#series-family-select", "turismo_servicios")
+            race_series.wait_for_timeout(900)
+            assert race_series.locator("#series-family-select").input_value() == "turismo_servicios"
+            race_meta = race_series.locator("#series-meta").inner_text()
+            assert "Turismo" in race_meta, f"Stale comercio_exterior response overwrote /series/ meta: {race_meta!r}"
+            assert "familia=turismo_servicios" in race_series.url, f"Mismatched URL after /series/ race: {race_series.url}"
+            assert "COMERCIO_EXTERIOR" not in race_series.url, f"Stale serie leaked into URL: {race_series.url}"
+            race_series.close()
+
+            # /datos/ race: delay atencion_usuario.json by 500ms while switching atencion_usuario -> cobertura_departamental
+            race_datos = context.new_page()
+            race_datos.on(
+                "console",
+                lambda msg: race_errors.append(f"datos-race console: {msg.text}") if msg.type == "error" else None,
+            )
+            race_datos.on("pageerror", lambda exc: race_errors.append(f"datos-race pageerror: {exc}"))
+            race_datos.route(
+                "**/data/previews/atencion_usuario.json",
+                lambda route: route.continue_(url=f"{route.request.url}?delay_ms=500"),
+            )
+            race_datos.goto(url_for("/datos/?tabla=familias_resumen"), wait_until="networkidle")
+            race_datos.wait_for_timeout(300)
+            race_datos.select_option("#datos-table-select", "atencion_usuario")
+            race_datos.wait_for_timeout(50)
+            race_datos.select_option("#datos-table-select", "cobertura_departamental")
+            race_datos.wait_for_timeout(900)
+            assert race_datos.locator("#datos-table-select").input_value() == "cobertura_departamental"
+            race_caption = race_datos.locator("#datos-table-container caption").inner_text()
+            race_row_count = race_datos.locator("#datos-table-container tbody tr").count()
+            assert "Cobertura por departamento" in race_caption, (
+                f"Stale atencion_usuario response overwrote /datos/ table caption: {race_caption!r}"
+            )
+            assert race_row_count == 9, (
+                f"Expected 9 rows for cobertura_departamental after /datos/ race, got {race_row_count}"
+            )
+            race_datos.close()
+            assert not race_errors, f"Runtime errors during async race tests: {race_errors}"
 
             # 7. Mobile responsive check (390x844) across all 5 routes
             mobile = browser.new_context(viewport={"width": 390, "height": 844})
@@ -453,8 +542,9 @@ def run_suite() -> None:
 
     print(
         f"ALL PLAYWRIGHT MINIMALIST EXPLORER CHECKS PASSED "
-        f"(base_path={base_path!r}, 5 routes, desktop+mobile, 13 families x 0 duplicates, "
-        f"modals jargon-free, ?depto= deep-link, family-scoped obs, non-dotted years, 0 OJS leaks, 0 errors)."
+        f"(base_path={base_path!r}, 5 routes, desktop+mobile, 13 families x 0 normalized duplicates, "
+        f"modals jargon-free, ?depto= deep-link, family-scoped obs, multi-year ranges intact, "
+        f"async race guards verified, 0 OJS leaks, 0 errors)."
     )
 
 

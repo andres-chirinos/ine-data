@@ -70,6 +70,7 @@ export async function mountSeriesExplorer() {
   let currentMeta = null;
   let pendingDepto = initialDeptoParam;
   let pendingSerie = initialSerieParam;
+  let loadSeq = 0;
 
   async function loadFamilySample(slug) {
     if (sampleCache.has(slug)) return sampleCache.get(slug);
@@ -292,6 +293,7 @@ export async function mountSeriesExplorer() {
   }
 
   async function refreshSeriesList({ rebuildDeptos = false } = {}) {
+    const seq = ++loadSeq;
     const slug = famSelect.value;
     if (rebuildDeptos) {
       populateDeptoOptions(slug, pendingDepto);
@@ -345,6 +347,7 @@ export async function mountSeriesExplorer() {
     }
 
     const sample = await loadFamilySample(slug);
+    if (seq !== loadSeq) return;
     const activeId = seriesSelect.value || list[0].id;
     currentMeta = list.find((item) => item.id === activeId) || list[0];
     currentPoints = sample.series[currentMeta.id] || [];
@@ -353,8 +356,10 @@ export async function mountSeriesExplorer() {
   }
 
   async function onSeriesChange() {
+    const seq = ++loadSeq;
     const slug = famSelect.value;
     const sample = await loadFamilySample(slug);
+    if (seq !== loadSeq) return;
     const activeId = seriesSelect.value;
     currentMeta = catalog.find((item) => item.id === activeId) || null;
     currentPoints = currentMeta ? sample.series[currentMeta.id] || [] : [];

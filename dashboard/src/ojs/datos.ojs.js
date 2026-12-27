@@ -87,6 +87,7 @@ export async function mountDatos() {
 
   const tableCache = new Map();
   let activeCategory = 'todas';
+  let renderSeq = 0;
 
   function resolveColumnType(ds, colName, sampleRows) {
     const declared = ds.column_types?.[colName];
@@ -110,8 +111,9 @@ export async function mountDatos() {
   function formatCellValue(val, colType) {
     if (val === null || val === undefined || val === '') return '—';
     if (colType === 'year') {
-      const m = String(val).trim().match(/^(\d{4})/);
-      return m ? m[1] : String(val).trim();
+      const s = String(val).trim();
+      const m = s.match(/^(\d{4})(?:\.0+)?$/);
+      return m ? m[1] : s;
     }
     if (colType === 'integer') return fmtInt(val);
     if (colType === 'decimal') return fmtDec(val);
@@ -165,6 +167,7 @@ export async function mountDatos() {
 
   async function renderTable() {
     if (!(tableSelect instanceof HTMLSelectElement)) return;
+    const seq = ++renderSeq;
     const ds = datasets.find((d) => d.id === tableSelect.value) || datasets[0];
     if (!ds) return;
 
@@ -180,6 +183,7 @@ export async function mountDatos() {
       rows = ds.preview ? await fetchJson(ds.preview) : await fetchCsvRaw(ds.archivo);
       tableCache.set(ds.id, rows);
     }
+    if (seq !== renderSeq) return;
 
     const q = searchInput instanceof HTMLInputElement ? norm(searchInput.value).trim() : '';
     const filtered = q

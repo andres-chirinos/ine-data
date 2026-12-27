@@ -7,7 +7,7 @@ Paquete abierto y autoexplicativo del ecosistema de datos del **Instituto Nacion
 
 ## Contenido del Paquete (`knowledge/` — `< 1 MiB`)
 
-Los archivos tabulares voluminosos (`~99,7 MiB`, CSV en UTF-8/LF y Parquet zstd) residen en [`data/`](data/) para mantener el paquete semántico [`knowledge/`](knowledge/) ligero (`< 1 MiB`) y apto para federación remota.
+Los archivos tabulares voluminosos (`~109,2 MiB`, CSV en UTF-8/LF y Parquet zstd) residen en [`data/`](data/) para mantener el paquete semántico [`knowledge/`](knowledge/) ligero (`< 1 MiB`) y apto para federación remota.
 
 * **Catálogo ANDA de microdatos ([`datasets/catalogo_anda_ine.md`](knowledge/datasets/catalogo_anda_ine.md)):** inventario de **121 estudios**, **656 archivos de datos**, **42.246 variables**, **805 materiales relacionados** y cruce con **55 bases** de las bitácoras públicas del INE (`34` estudios libres y `87` pedibles).
 * **Familias de cuadros tabulares ([`datasets/familias_documentos_ine.md`](knowledge/datasets/familias_documentos_ine.md)):** **15 familias temáticas** (`115` cuadros de entrada, `241` hojas procesadas) normalizadas a paneles tidy con **`1.141.568` observaciones** y **`17.543` series** (`10.794` temporales y `6.749` transversales de 1 observación, período `1980–2026`, fecha máxima `2026-10-01`) a partir de cuadros del portal `www.ine.gob.bo`, con respaldo permanente verificable de `120` crudos en Internet Archive (`ine-documentos-respaldo-20261118`).
@@ -37,7 +37,7 @@ Disponible en vivo en **[https://www.andreschirinos.com/ine-data/](https://www.a
 │   ├── validate-odkn.yml         # CI: conformidad OKF v0.3 + ODKN v0.4 + pytest + Playwright E2E
 │   └── deploy-pages.yml          # CI/CD: pruebas, compilación y despliegue en GitHub Pages
 ├── .gitattributes                # LF obligatorio para texto y marcado binario para Parquet
-├── data/                         # Datos tabulares CSV (UTF-8/LF) y Parquet (~99,7 MiB)
+├── data/                         # Datos tabulares CSV (UTF-8/LF) y Parquet (~109,2 MiB)
 ├── knowledge/                    # Paquete ligero OKF v0.3 / ODKN v0.4 (< 1 MiB)
 │   ├── index.md                  # Manifiesto OKF v0.3 + x-odkn (v0.4, prefixes, type_map, TLP:CLEAR)
 │   ├── log.md                    # Bitácora cronológica del paquete

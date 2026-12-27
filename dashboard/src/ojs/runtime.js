@@ -259,7 +259,7 @@ export function renderSortableTable({
       col.numeric || col.type === 'integer' || col.type === 'decimal' || col.type === 'year',
     );
     if (isNumCol) th.classList.add('is-num');
-    th.dataset.type = isNumCol ? 'number' : 'string';
+    th.dataset.type = col.type === 'year' ? 'year' : isNumCol ? 'number' : 'string';
 
     if (col.sortable !== false) {
       const btn = document.createElement('button');
@@ -335,11 +335,22 @@ export function renderSortableTable({
     activeTh.setAttribute('aria-sort', direction);
 
     const factor = direction === 'ascending' ? 1 : -1;
-    const isNum = activeTh.dataset.type === 'number';
+    const colType = activeTh.dataset.type;
     const ordered = [...tbody.rows].sort((a, b) => {
       const av = a.cells[colIdx]?.dataset.value ?? a.cells[colIdx]?.textContent?.trim() ?? '';
       const bv = b.cells[colIdx]?.dataset.value ?? b.cells[colIdx]?.textContent?.trim() ?? '';
-      if (isNum) {
+      if (colType === 'year') {
+        const an = Number.parseInt(av, 10);
+        const bn = Number.parseInt(bv, 10);
+        const aOk = Number.isFinite(an);
+        const bOk = Number.isFinite(bn);
+        if (!aOk && !bOk) return factor * COLLATOR.compare(av, bv);
+        if (!aOk) return 1;
+        if (!bOk) return -1;
+        if (an !== bn) return factor * (an - bn);
+        return factor * COLLATOR.compare(av, bv);
+      }
+      if (colType === 'number') {
         const an = Number(av);
         const bn = Number(bv);
         const aOk = Number.isFinite(an);
