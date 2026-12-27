@@ -1,0 +1,9 @@
+archivo,hoja,estado,filas,metodo,error
+01.01.xlsx,01.01,ok,80,category,
+0101.xlsx,0101,ok,225,wide,
+010101.xlsx,010101,ok,1257,wide,
+03.01.01.xlsx,03.01.01,ok,296,wide,
+04.01.01.xlsx,04.01.01,ok,444,wide,
+CEC 2014.xlsx,2014,ok,276,category,
+CEC 2014.xlsx,Hoja2,sin_layout,0,,
+CEC 2014.xlsx,Hoja3,sin_layout,0,,

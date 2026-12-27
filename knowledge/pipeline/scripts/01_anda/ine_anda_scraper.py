@@ -894,7 +894,7 @@ def scrape_study(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Define y parsea argumentos de linea de comandos."""
-    default_outdir = Path(__file__).resolve().parents[3] / "data" / "anda"
+    default_outdir = Path(__file__).resolve().parents[4] / "data" / "anda"
     parser = argparse.ArgumentParser(
         description=(
             "Extrae catalogo ANDA del INE Bolivia, materiales relacionados y "

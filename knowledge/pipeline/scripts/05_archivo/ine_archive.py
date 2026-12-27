@@ -31,8 +31,8 @@ from typing import Any
 import requests
 
 KNOWLEDGE = Path(__file__).resolve().parents[3]
-DATA = KNOWLEDGE / "data"
 REPO_ROOT = KNOWLEDGE.parent
+DATA = REPO_ROOT / "data"
 
 DEFAULT_ITEM = "ine-documentos-respaldo-20261118"
 DEFAULT_TITLE = "Documentos crudos INE Bolivia (respaldo ine-data)"

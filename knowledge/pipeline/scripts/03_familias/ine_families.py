@@ -457,7 +457,7 @@ def write_catalog(catalog: list[dict[str, Any]], out_csv: Path) -> None:
 
 def main() -> int:
     """Punto de entrada CLI para clasificar documentos INE en familias temáticas."""
-    data_dir = Path(__file__).resolve().parents[3] / "data"
+    data_dir = Path(__file__).resolve().parents[4] / "data"
     parser = argparse.ArgumentParser(description="Clasifica documentos INE en familias de datos.")
     parser.add_argument("--docs", type=Path, default=data_dir / "documentos")
     parser.add_argument("--out", type=Path, default=data_dir / "familias" / "catalogo.csv")
