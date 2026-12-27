@@ -130,7 +130,15 @@ BRACKET_HUMAN_MAP: dict[str, str | None] = {
 NUMERIC_CODE_PREFIX_RE = re.compile(r"^\s*\d+(?:\.\d+){1,5}\s*[\|:\-]\s*|^\s*\d{6,}\s*[\|:\-]\s*")
 BRACKET_CODE_NUM_RE = re.compile(r"^\d+(?:\.\d+){1,5}$")
 SNAKE_TOKEN_RE = re.compile(r"\b([A-Za-zÁÉÍÓÚÑáéíóúñ]+(?:_[A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+)+)\b")
-PRESERVED_ACRONYMS = {"IPC", "PIB", "IGAE", "ICC", "IPMC", "IDH", "GLP", "GNV", "TIC", "IVU"}
+PRESERVED_ACRONYMS = {
+    "IPC", "PIB", "IGAE", "ICC", "IPMC", "IDH", "GLP", "GNV", "TIC", "IVU",
+    "INE", "DGE", "EH", "GPS", "UPA", "CAEB", "EAIM", "EAIMCS",
+    "CNPV", "CNA", "ENDSA", "EDSA", "EMIC", "EPCVCM", "ETIM", "MYPES", "MIP",
+}
+SPANISH_SHORT_STOPWORDS = {
+    "A", "AL", "CON", "DE", "DEL", "E", "EL", "EN", "LA", "LAS", "LOS",
+    "O", "POR", "SIN", "SU", "SUS", "U", "UN", "UNA", "Y",
+}
 
 SERIES_CAP_PER_FAMILY = 42
 
@@ -432,26 +440,68 @@ def sanitize_anda_action(estado_acceso: str, raw_action: str, n_materiales: int)
 
 
 def sanitize_document_title(raw_title: str) -> str:
-    """Humanize snake_case filenames, strip extensions, and fix accents for public document listings."""
+    """Humanize snake_case filenames, strip extensions, and fix accents/casing for public listings."""
     t = raw_title.strip()
     if not t:
         return "Documento sin título"
     # Strip trailing raw filename extensions (.pdf, .xlsx, .xls, .docx, .doc, .csv)
     t = re.sub(r"\.(?:pdf|xlsx?|docx?|csv)$", "", t, flags=re.I).strip()
     alpha = [c for c in t if c.isalpha()]
-    is_all_caps = bool(alpha) and sum(1 for c in alpha if c.isupper()) / len(alpha) > 0.85
+    is_all_caps = bool(alpha) and sum(1 for c in alpha if c.isupper()) / len(alpha) > 0.80
     if "_" in t or is_all_caps:
         # Handle patterns like "02 CUESTIONARIO_VIOLENCIA_casada" or "DISENO MUESTRAL EH 2020"
         t = re.sub(r"_+", " ", t)
         t = re.sub(r"\s{2,}", " ", t).strip()
-        tokens = t.split(" ")
-        fixed = []
-        for idx, tok in enumerate(tokens):
-            if tok.isupper() and len(tok) > 3 and tok not in PRESERVED_ACRONYMS:
-                fixed.append(tok.capitalize() if idx == 0 or "_" in raw_title else tok.lower())
-            else:
-                fixed.append(tok)
-        t = " ".join(fixed)
+        first_alpha_seen = False
+
+        def _norm_piece(match: re.Match[str]) -> str:
+            nonlocal first_alpha_seen
+            piece = match.group(0)
+            if not any(ch.isalpha() for ch in piece):
+                return piece
+            # Preserve ordinal document numbers like N°, Nº, Nª, Nª078
+            if re.fullmatch(r"N[°ºª]\d*", piece):
+                first_alpha_seen = True
+                return piece
+            # Preserve institutional/survey acronyms (including wrapped in parens/slashes/hyphens or followed by year e.g. EH2020)
+            if piece.upper() in PRESERVED_ACRONYMS:
+                first_alpha_seen = True
+                return piece.upper()
+            m_acro_num = re.fullmatch(r"([A-ZÁÉÍÓÚÑ]+)(\d+)", piece)
+            if m_acro_num and m_acro_num.group(1) in PRESERVED_ACRONYMS:
+                first_alpha_seen = True
+                return piece
+            if is_all_caps:
+                if piece.islower():
+                    if not first_alpha_seen:
+                        first_alpha_seen = True
+                        return piece[0].upper() + piece[1:]
+                    return piece
+                if not first_alpha_seen:
+                    first_alpha_seen = True
+                    return piece[0].upper() + piece[1:].lower()
+                return piece.lower()
+            # Mixed-case with underscores: normalize ALL-CAPS runs/stopwords while keeping Title/lower words intact
+            if piece.isupper() and (len(piece) > 3 or piece in SPANISH_SHORT_STOPWORDS):
+                if not first_alpha_seen:
+                    first_alpha_seen = True
+                    return piece[0].upper() + piece[1:].lower()
+                return piece.lower()
+            first_alpha_seen = True
+            return piece
+
+        t = re.sub(r"[A-Za-zÁÉÍÓÚÑáéíóúñ0-9°ºª]+", _norm_piece, t)
+        if is_all_caps:
+            for pat, repl in (
+                (r"\bestado plurinacional de bolivia\b", "Estado Plurinacional de Bolivia"),
+                (r"\bbolivia\b", "Bolivia"),
+                (
+                    r"\bministerio de trabajo, empleo y previsi[oó]n social\b",
+                    "Ministerio de Trabajo, Empleo y Previsión Social",
+                ),
+                (r"\bgarmin etrex\b", "Garmin eTrex"),
+            ):
+                t = re.sub(pat, repl, t, flags=re.I)
     # Fix common unaccented words in filenames (case-insensitive: DISENO -> Diseño, diseno -> diseño)
     for pat, lower_form, title_form in (
         (r"\bdiseno\b", "diseño", "Diseño"),

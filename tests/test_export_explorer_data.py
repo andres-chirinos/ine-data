@@ -412,3 +412,70 @@ def test_dynamic_one_to_zero_multi_dept_rule_derivation(tmp_path: Path) -> None:
         literal_multi_re,
     ) == ("Multidepartamental", "", "")
 
+
+def test_document_and_sheet_title_spanish_casing_regression(exported_dir: Path) -> None:
+    """ALL-CAPS titles and sheet labels must use clean Spanish sentence case without screaming stopwords."""
+    screaming_stopword_re = re.compile(
+        r"[a-záéíóúñ]\s+(?:DE|DEL|LA|LAS|LOS|EL|AL|A|Y|E|O|U|EN|POR|CON|SIN|UN|UNA|SU|SUS)\s+[a-záéíóúñ]"
+    )
+
+    mats = json.loads((exported_dir / "materiales_anda.json").read_text(encoding="utf-8"))
+    mats_preview = json.loads((exported_dir / "previews" / "materiales_anda.json").read_text(encoding="utf-8"))
+    au_preview = json.loads((exported_dir / "previews" / "atencion_usuario.json").read_text(encoding="utf-8"))
+
+    bad_mats = [m["titulo"] for m in mats if screaming_stopword_re.search(m["titulo"])]
+    assert not bad_mats, f"Screaming Spanish stopwords in materiales_anda.json: {bad_mats[:5]}"
+
+    bad_mats_prev = [
+        r["Documento"] for r in mats_preview if isinstance(r.get("Documento"), str) and screaming_stopword_re.search(r["Documento"])
+    ]
+    assert not bad_mats_prev, f"Screaming Spanish stopwords in previews/materiales_anda.json: {bad_mats_prev[:5]}"
+
+    bad_au = sorted({r["Cuadro"] for r in au_preview if screaming_stopword_re.search(r["Cuadro"])})
+    assert not bad_au, f"Screaming Spanish stopwords in previews/atencion_usuario.json: {bad_au[:5]}"
+
+    bad_au_months = sorted({r["Cuadro"] for r in au_preview if re.search(r"\b(?:ENE|FEB|MAR|ABR)\b", r["Cuadro"])})
+    assert not bad_au_months, f"Screaming month abbreviations in previews/atencion_usuario.json: {bad_au_months}"
+
+    # Verify concrete editorial titles and preserved institutional acronyms in live export
+    mat_titles = {m["titulo"] for m in mats}
+    expected_titles = {
+        "Diseño muestral EH 2020",
+        "Boleta censal de la unidad de producción agropecuaria (UPA)",
+        "Primer censo agropecuario del Estado Plurinacional de Bolivia",
+        "Clasificación de actividades económicas de Bolivia (CAEB-2011)",
+        "Hoja de lectura de GPS",
+        "Resolución administrativa INE/DGE/N° 34/2025",
+        "Cuestionario EH2020",
+        "Manual de Encuestador Agencias OperadoresTurismo",
+        "Guía de capacitación encuesta trimestral a las micro y pequeñas unidades económicas (MYPES 2018)",
+        "Boleta - ETIM",
+        "Normativa técnica EPCVCM",
+    }
+    missing = expected_titles - mat_titles
+    assert not missing, f"Expected sanitized document titles missing: {sorted(missing)}"
+
+    au_cuadros = {r["Cuadro"] for r in au_preview}
+    assert "Solicitudes de enero" in au_cuadros
+    assert "Solicitudes de información ene" in au_cuadros
+    assert "Solicitudes de información abr" in au_cuadros
+
+    # Direct helper checks for wrapped acronyms, ordinals, and sheet labels
+    assert exporter.sanitize_document_title("DISENO MUESTRAL EH 2020.pdf") == "Diseño muestral EH 2020"
+    assert (
+        exporter.sanitize_document_title("BOLETA CENSAL DE LA UNIDAD DE PRODUCCIÓN AGROPECUARIA (UPA)")
+        == "Boleta censal de la unidad de producción agropecuaria (UPA)"
+    )
+    assert (
+        exporter.sanitize_document_title("CLASIFICACIÓN DE ACTIVIDADES ECONÓMICAS DE BOLIVIA (CAEB-2011)")
+        == "Clasificación de actividades económicas de Bolivia (CAEB-2011)"
+    )
+    assert (
+        exporter.sanitize_document_title("RESOLUCIÓN ADMINISTRATIVA INE/DGE/N° 34/2025")
+        == "Resolución administrativa INE/DGE/N° 34/2025"
+    )
+    assert exporter.sanitize_sheet_label("SOLICITUDES DE  ENERO") == "Solicitudes de enero"
+    assert exporter.sanitize_sheet_label("SOLICITUDES DE INFORMACIÓN ENE") == "Solicitudes de información ene"
+    assert exporter.sanitize_sheet_label("MIP201490") == "Matriz 2014"
+
+
