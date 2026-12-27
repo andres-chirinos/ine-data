@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   validate-odkn:
-    name: Conformidad estricta OKF v0.3 y ODKN v0.3/v0.4
+    name: Conformidad estricta OKF v0.3 y ODKN v0.4
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,19 +28,27 @@ jobs:
       - name: Instalar CLI ODKN de referencia
         run: |
           git clone --depth 1 https://github.com/andres-chirinos/odkn.git /tmp/odkn-ref
-          pip install -e /tmp/odkn-ref/usecases/odkn/python
+          pip install -e "/tmp/odkn-ref/usecases/odkn/python"
+
+      - name: Verificar tamaño ligero del bundle (< 5 MiB)
+        run: |
+          BYTES=$(du -sb knowledge | cut -f1)
+          echo "knowledge/ size: ${BYTES} bytes"
+          test "$BYTES" -lt 5242880
 
       - name: Validar conformidad estricta OKF v0.3
         run: python3 /tmp/odkn-ref/skills/okf-generate/scripts/validate.py --strict knowledge
 
-      - name: Validar conformidad estricta ODKN v0.3/v0.4
+      - name: Validar conformidad estricta ODKN v0.4 y Crosswalks
         run: |
-          OUT=$(odkn validate knowledge --json)
+          OUT=$(odkn validate --check-crosswalk --strict --json knowledge)
           echo "$OUT"
           test "$OUT" = "[]"
 
-      - name: Validar contratos de Variables y Crosswalks
+      - name: Verificar sincronización de variables/index.md
+        run: odkn schema-index --check knowledge
+
+      - name: Empaquetar y verificar tarball ODKN
         run: |
-          OUT=$(odkn check-crosswalk knowledge --json)
-          echo "$OUT"
-          test "$OUT" = "[]"
+          odkn pack knowledge -o /tmp/ine-data.odkn.tar.gz
+          odkn verify /tmp/ine-data.odkn.tar.gz --all --min-trust discovery
