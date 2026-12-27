@@ -52,3 +52,73 @@ jobs:
         run: |
           odkn pack knowledge -o /tmp/ine-data.odkn.tar.gz
           odkn verify /tmp/ine-data.odkn.tar.gz --all --min-trust discovery
+
+  test-pipeline-and-exporter:
+    name: Pruebas de pipeline y exportador (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup uv y Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sincronizar dependencias Python (incluyendo dev)
+        run: uv sync --frozen
+
+      - name: Ejecutar suite pytest (pipeline y exportador)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: uv run pytest knowledge/pipeline/scripts tests -v
+
+  test-explorer-e2e:
+    name: Compilación y E2E del explorador (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup uv y Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sincronizar dependencias del exportador
+        run: uv sync --frozen --no-dev
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+
+      - name: Instalar dependencias del explorador
+        working-directory: dashboard
+        run: npm ci --no-audit --no-fund
+
+      - name: Compilar explorador Astro + Observable JS con BASE_PATH=/ine-data/
+        working-directory: dashboard
+        env:
+          SITE_URL: https://www.andreschirinos.com
+          BASE_PATH: /ine-data/
+        run: npm run build
+
+      - name: Instalar Chromium para Playwright
+        run: uv run --no-project --with playwright playwright install --with-deps chromium
+
+      - name: Ejecutar pruebas E2E de Playwright
+        env:
+          BASE_PATH: /ine-data/
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: uv run --no-project --with playwright python dashboard/tests/test_explorer_minimal.py
