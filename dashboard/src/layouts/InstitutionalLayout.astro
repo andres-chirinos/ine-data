@@ -1,6 +1,7 @@
 ---
 import '../styles/institutional.css';
 import GlobalSearch from '../components/GlobalSearch.astro';
+import summary from '../../public/data/summary.json';
 
 type ActiveRoute = '/' | '/series/' | '/territorio/' | '/catalogo/' | '/datos/';
 
@@ -13,11 +14,13 @@ interface Props {
   activeRoute: ActiveRoute;
 }
 
+const defaultSourceLabel = `INE Bolivia · ${summary.kpis.estudios_anio_min}–${summary.kpis.anio_max}`;
+
 const {
   title,
   eyebrow = 'Instituto Nacional de Estadística · Bolivia',
   subtitle = '',
-  sourceLabel = 'INE Bolivia · 1976–2026',
+  sourceLabel = defaultSourceLabel,
   description = 'Explorador editorial de estadísticas oficiales y catálogo de microdatos de Bolivia.',
   activeRoute,
 } = Astro.props;

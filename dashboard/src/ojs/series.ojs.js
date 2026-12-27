@@ -24,41 +24,52 @@ export async function mountSeriesExplorer() {
   ]);
 
   const famSelect = document.getElementById('series-family-select');
+  const deptoSelect = document.getElementById('series-depto-select');
   const searchInput = document.getElementById('series-search-input');
   const seriesSelect = document.getElementById('series-item-select');
   const statusEl = document.getElementById('series-status');
+  const fullTitleEl = document.getElementById('series-full-title');
   const metaEl = document.getElementById('series-meta');
   const chartContainer = document.getElementById('series-line-chart');
   const tableContainer = document.getElementById('series-points-table');
 
   if (
     !(famSelect instanceof HTMLSelectElement) ||
+    !(deptoSelect instanceof HTMLSelectElement) ||
     !(searchInput instanceof HTMLInputElement) ||
     !(seriesSelect instanceof HTMLSelectElement)
   ) {
     return;
   }
 
-  // Populate family selector
+  // Only temporal families (observaciones >= 2) are shown in /series/;
+  // 1-observation cross-sectional families live in /datos/.
+  const temporalFamilies = summary.familias.filter((f) => f.tiene_series_temporales);
+
   famSelect.innerHTML = '';
-  for (const fam of summary.familias) {
+  for (const fam of temporalFamilies) {
     const opt = document.createElement('option');
     opt.value = fam.slug;
-    opt.textContent = `${fam.nombre} (${fmtInt(fam.series)} series)`;
+    opt.textContent = `${fam.nombre} (${fmtInt(fam.series_temporales ?? fam.series)} series)`;
     famSelect.appendChild(opt);
   }
 
   const params = new URLSearchParams(window.location.search);
   const initialFam = params.get('familia');
-  if (initialFam && summary.familias.some((f) => f.slug === initialFam)) {
+  const initialDeptoParam = params.get('depto') || '';
+  const initialSerieParam = params.get('serie') || '';
+
+  if (initialFam && temporalFamilies.some((f) => f.slug === initialFam)) {
     famSelect.value = initialFam;
-  } else if (summary.familias.length) {
-    famSelect.value = summary.familias[0].slug;
+  } else if (temporalFamilies.length) {
+    famSelect.value = temporalFamilies[0].slug;
   }
 
   const sampleCache = new Map();
   let currentPoints = [];
   let currentMeta = null;
+  let pendingDepto = initialDeptoParam;
+  let pendingSerie = initialSerieParam;
 
   async function loadFamilySample(slug) {
     if (sampleCache.has(slug)) return sampleCache.get(slug);
@@ -67,12 +78,106 @@ export async function mountSeriesExplorer() {
     return data;
   }
 
-  const { main } = createOjsModule();
+  const { runtime, main } = createOjsModule();
   defineResponsiveWidth(main, '#series-line-chart', 280, 1100);
-  let redrawTrigger = 0;
+  // Expose runtime variable count for automated leak verification
+  if (typeof window !== 'undefined') {
+    window.__INE_SERIES_RUNTIME__ = runtime;
+  }
+
+  function syncUrl() {
+    if (typeof window === 'undefined' || !window.history?.replaceState) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('familia', famSelect.value);
+    if (deptoSelect.value && deptoSelect.value !== '__all__') {
+      url.searchParams.set('depto', deptoSelect.value);
+    } else {
+      url.searchParams.delete('depto');
+    }
+    if (currentMeta?.id) {
+      url.searchParams.set('serie', currentMeta.id);
+    } else {
+      url.searchParams.delete('serie');
+    }
+    window.history.replaceState(null, '', url.toString());
+  }
+
+  function populateDeptoOptions(slug, preferredDepto = '') {
+    const famItems = catalog.filter((item) => item.familia_slug === slug);
+    const deptoMap = new Map();
+    let hasNacional = false;
+    let hasMulti = false;
+    let hasIntl = false;
+
+    for (const item of famItems) {
+      if (item.departamento_codigo) {
+        deptoMap.set(item.departamento_codigo, item.departamento);
+      } else if (item.ambito === 'Nacional' || item.departamento === 'Nacional') {
+        hasNacional = true;
+      } else if (item.ambito === 'Multidepartamental' || item.departamento === 'Multidepartamental') {
+        hasMulti = true;
+      } else if (item.ambito === 'Internacional' || item.departamento === 'Internacional') {
+        hasIntl = true;
+      }
+    }
+
+    const prevValue = preferredDepto || deptoSelect.value || '__all__';
+    deptoSelect.innerHTML = '';
+
+    const allOpt = document.createElement('option');
+    allOpt.value = '__all__';
+    allOpt.textContent = 'Todos los ámbitos';
+    deptoSelect.appendChild(allOpt);
+
+    if (hasNacional) {
+      const opt = document.createElement('option');
+      opt.value = 'Nacional';
+      opt.textContent = 'Nacional';
+      deptoSelect.appendChild(opt);
+    }
+
+    const sortedCodes = [...deptoMap.keys()].sort();
+    for (const code of sortedCodes) {
+      const opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = deptoMap.get(code);
+      deptoSelect.appendChild(opt);
+    }
+
+    if (hasMulti) {
+      const opt = document.createElement('option');
+      opt.value = 'Multidepartamental';
+      opt.textContent = 'Multidepartamental';
+      deptoSelect.appendChild(opt);
+    }
+    if (hasIntl) {
+      const opt = document.createElement('option');
+      opt.value = 'Internacional';
+      opt.textContent = 'Internacional';
+      deptoSelect.appendChild(opt);
+    }
+
+    // Match preferredDepto by exact value, padded 2-digit code, or normalized department name
+    const pNorm = norm(prevValue).trim();
+    const padded = /^\d{1,2}$/.test(pNorm) ? pNorm.padStart(2, '0') : pNorm;
+    let matchedValue = '__all__';
+    for (const opt of deptoSelect.options) {
+      if (
+        opt.value === prevValue ||
+        opt.value === padded ||
+        norm(opt.textContent) === pNorm
+      ) {
+        matchedValue = opt.value;
+        break;
+      }
+    }
+    deptoSelect.value = matchedValue;
+  }
 
   function renderChartAndTable() {
     if (!currentMeta || !currentPoints.length) {
+      if (fullTitleEl) fullTitleEl.textContent = '';
+      if (metaEl) metaEl.textContent = '';
       if (chartContainer) {
         chartContainer.innerHTML =
           '<p class="ojs-status">Seleccione una serie con observaciones disponibles.</p>';
@@ -90,20 +195,22 @@ export async function mountSeriesExplorer() {
     const maxVal = vals.length ? Math.max(...vals) : null;
     const lastPt = currentPoints[currentPoints.length - 1];
 
+    if (fullTitleEl) {
+      fullTitleEl.textContent = currentMeta.nombre;
+    }
     if (metaEl) {
+      const scopeLabel = currentMeta.departamento || currentMeta.ambito || 'Nacional';
       metaEl.textContent =
-        `${currentMeta.familia} · Unidad: ${currentMeta.unidad} · ` +
+        `${currentMeta.familia} · Territorio: ${scopeLabel} · Unidad: ${currentMeta.unidad} · ` +
         `${fmtInt(currentPoints.length)} observaciones · ` +
         `Último valor (${lastPt.periodo || lastPt.fecha}): ${fmtDec(lastPt.valor)} · ` +
         `Rango: ${fmtDec(minVal)} a ${fmtDec(maxVal)}`;
     }
 
-    redrawTrigger += 1;
-    const chartName = `seriesPlot_${redrawTrigger}`;
-
+    // Fixed variable name 'seriesPlot' — defineChart disposes previous variable cleanly (0 leaks)
     defineChart(
       main,
-      chartName,
+      'seriesPlot',
       '#series-line-chart',
       (Plot, width) => {
         if (datedPts.length >= 2) {
@@ -184,33 +291,56 @@ export async function mountSeriesExplorer() {
     });
   }
 
-  async function refreshSeriesList() {
+  async function refreshSeriesList({ rebuildDeptos = false } = {}) {
     const slug = famSelect.value;
+    if (rebuildDeptos) {
+      populateDeptoOptions(slug, pendingDepto);
+      pendingDepto = '';
+    }
+
+    const deptoFilter = deptoSelect.value;
     const q = norm(searchInput.value).trim();
-    const list = catalog.filter(
-      (item) =>
-        item.familia_slug === slug &&
-        (!q || norm(`${item.nombre} ${item.departamento} ${item.unidad}`).includes(q)),
-    );
+
+    const list = catalog.filter((item) => {
+      if (item.familia_slug !== slug) return false;
+      if (deptoFilter && deptoFilter !== '__all__') {
+        const matchesCode = item.departamento_codigo && item.departamento_codigo === deptoFilter;
+        const matchesScope = item.departamento === deptoFilter || item.ambito === deptoFilter;
+        if (!matchesCode && !matchesScope) return false;
+      }
+      if (q) {
+        const hay = norm(`${item.etiqueta} ${item.nombre} ${item.departamento} ${item.unidad}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
 
     seriesSelect.innerHTML = '';
     for (const item of list) {
       const opt = document.createElement('option');
       opt.value = item.id;
-      const shortLabel =
-        item.nombre.length > 96 ? `${item.nombre.slice(0, 95)}…` : item.nombre;
-      opt.textContent = `${shortLabel} (${item.observaciones})`;
+      opt.textContent = `${item.etiqueta} (${fmtInt(item.observaciones)})`;
       seriesSelect.appendChild(opt);
     }
 
+    if (pendingSerie && list.some((item) => item.id === pendingSerie)) {
+      seriesSelect.value = pendingSerie;
+    }
+    pendingSerie = '';
+
     if (statusEl) {
-      statusEl.textContent = `${list.length} series destacadas disponibles en esta selección`;
+      const scopeNote =
+        deptoFilter && deptoFilter !== '__all__'
+          ? ` en ${deptoSelect.options[deptoSelect.selectedIndex]?.textContent || deptoFilter}`
+          : '';
+      statusEl.textContent = `${fmtInt(list.length)} series destacadas disponibles${scopeNote}`;
     }
 
     if (!list.length) {
       currentMeta = null;
       currentPoints = [];
       renderChartAndTable();
+      syncUrl();
       return;
     }
 
@@ -219,6 +349,7 @@ export async function mountSeriesExplorer() {
     currentMeta = list.find((item) => item.id === activeId) || list[0];
     currentPoints = sample.series[currentMeta.id] || [];
     renderChartAndTable();
+    syncUrl();
   }
 
   async function onSeriesChange() {
@@ -228,11 +359,13 @@ export async function mountSeriesExplorer() {
     currentMeta = catalog.find((item) => item.id === activeId) || null;
     currentPoints = currentMeta ? sample.series[currentMeta.id] || [] : [];
     renderChartAndTable();
+    syncUrl();
   }
 
-  famSelect.addEventListener('change', refreshSeriesList);
-  searchInput.addEventListener('input', refreshSeriesList);
+  famSelect.addEventListener('change', () => refreshSeriesList({ rebuildDeptos: true }));
+  deptoSelect.addEventListener('change', () => refreshSeriesList({ rebuildDeptos: false }));
+  searchInput.addEventListener('input', () => refreshSeriesList({ rebuildDeptos: false }));
   seriesSelect.addEventListener('change', onSeriesChange);
 
-  await refreshSeriesList();
+  await refreshSeriesList({ rebuildDeptos: true });
 }

@@ -160,7 +160,7 @@ export async function mountCatalogo() {
       }
       renderSortableTable({
         container: '#cat-table-container',
-        caption: 'Catálogo de 121 estudios estadísticos nacionales',
+        caption: `Catálogo de ${fmtInt(estudios.length)} estudios estadísticos nacionales`,
         rows: filtered,
         onRowClick: openStudyDetail,
         columns: [

@@ -1,14 +1,35 @@
 ---
 import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
 import KpiGrid from '../../components/KpiGrid.astro';
+import summary from '../../../public/data/summary.json';
 
 const dialogAttrs = { closedby: 'any' } as Record<string, string>;
+const fmt = (n: number) => Math.round(n).toLocaleString('es-BO');
+const { kpis: stats } = summary;
 
 const kpis = [
-  { label: 'Estudios', value: '121', note: 'Período 1976–2025' },
-  { label: 'Libres', value: '34', note: 'Descarga directa o consulta en línea', tone: 'ok' as const },
-  { label: 'Pedibles', value: '87', note: 'Solicitud formal o cuenta gratuita', tone: 'warn' as const },
-  { label: 'Documentos', value: '805', note: 'Cuestionarios y fichas técnicas' },
+  {
+    label: 'Estudios',
+    value: fmt(stats.total_estudios),
+    note: `Período ${stats.estudios_anio_min}–${stats.estudios_anio_max}`,
+  },
+  {
+    label: 'Libres',
+    value: fmt(stats.estudios_libres),
+    note: 'Descarga directa o consulta en línea',
+    tone: 'ok' as const,
+  },
+  {
+    label: 'Pedibles',
+    value: fmt(stats.estudios_pedibles),
+    note: 'Solicitud formal o cuenta gratuita',
+    tone: 'warn' as const,
+  },
+  {
+    label: 'Documentos',
+    value: fmt(stats.total_materiales),
+    note: 'Cuestionarios y fichas técnicas',
+  },
 ];
 ---
 
@@ -24,7 +45,7 @@ const kpis = [
       <h2 id="sec-colecciones">Colecciones</h2>
     </div>
     <p class="panel-desc">
-      Distribución de los 121 estudios nacionales por tipo de operación estadística.
+      Distribución de los {fmt(stats.total_estudios)} estudios nacionales por tipo de operación estadística.
     </p>
     <div id="cat-collections-chart" class="ojs-chart" data-testid="cat-collections-chart"></div>
   </section>

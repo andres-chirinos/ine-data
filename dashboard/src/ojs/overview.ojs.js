@@ -154,7 +154,9 @@ export async function mountOverview() {
         label: 'Familia',
         render: (row) => {
           const a = document.createElement('a');
-          a.href = `${base}series/?familia=${encodeURIComponent(row.slug)}`;
+          a.href = row.tiene_series_temporales
+            ? `${base}series/?familia=${encodeURIComponent(row.slug)}`
+            : `${base}datos/?tabla=${encodeURIComponent(row.slug)}`;
           a.textContent = row.nombre;
           return a;
         },
@@ -167,7 +169,7 @@ export async function mountOverview() {
       },
       { key: 'series', label: 'Series', numeric: true },
       { key: 'observaciones', label: 'Observaciones', numeric: true },
-      { key: 'hojas', label: 'Cuadros', numeric: true },
+      { key: 'archivos', label: 'Cuadros', numeric: true },
       {
         key: 'periodo',
         label: 'Período',

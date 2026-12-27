@@ -71,11 +71,24 @@ export function createOjsModule() {
   return { runtime, main, Plot, Inputs, d3 };
 }
 
+const _moduleVars = new WeakMap();
+
 export function defineChart(main, name, target, fn, deps = []) {
   const el = resolveEl(target);
   if (!el) return null;
+  let registry = _moduleVars.get(main);
+  if (!registry) {
+    registry = new Map();
+    _moduleVars.set(main, registry);
+  }
+  const prev = registry.get(name);
+  if (prev && typeof prev.delete === 'function') {
+    prev.delete();
+  }
   el.innerHTML = '';
-  return main.variable(Inspector.into(el)()).define(name, deps, fn);
+  const variable = main.variable(Inspector.into(el)()).define(name, deps, fn);
+  registry.set(name, variable);
+  return variable;
 }
 
 export function defineResponsiveWidth(
@@ -211,6 +224,7 @@ export function renderSortableTable({
   columns,
   rows,
   onRowClick = null,
+  isRowSelected = null,
 }) {
   const el = resolveEl(container);
   if (!el) return;
@@ -241,8 +255,11 @@ export function renderSortableTable({
   columns.forEach((col, colIdx) => {
     const th = document.createElement('th');
     th.scope = 'col';
-    if (col.numeric) th.classList.add('is-num');
-    th.dataset.type = col.numeric ? 'number' : 'string';
+    const isNumCol = Boolean(
+      col.numeric || col.type === 'integer' || col.type === 'decimal' || col.type === 'year',
+    );
+    if (isNumCol) th.classList.add('is-num');
+    th.dataset.type = isNumCol ? 'number' : 'string';
 
     if (col.sortable !== false) {
       const btn = document.createElement('button');
@@ -267,6 +284,9 @@ export function renderSortableTable({
   const tbody = document.createElement('tbody');
   rows.forEach((row) => {
     const tr = document.createElement('tr');
+    if (typeof isRowSelected === 'function' && isRowSelected(row)) {
+      tr.classList.add('is-selected');
+    }
     if (onRowClick) {
       tr.style.cursor = 'pointer';
       tr.tabIndex = 0;
@@ -280,7 +300,10 @@ export function renderSortableTable({
     }
     columns.forEach((col) => {
       const td = document.createElement('td');
-      if (col.numeric) td.classList.add('is-num');
+      const isNumCol = Boolean(
+        col.numeric || col.type === 'integer' || col.type === 'decimal' || col.type === 'year',
+      );
+      if (isNumCol) td.classList.add('is-num');
       const raw = typeof col.value === 'function' ? col.value(row) : row[col.key];
       if (raw !== null && raw !== undefined) {
         td.dataset.value = String(raw);
@@ -292,8 +315,12 @@ export function renderSortableTable({
         } else {
           td.textContent = String(rendered ?? '—');
         }
+      } else if (col.type === 'year') {
+        td.textContent = String(raw ?? '—');
+      } else if (col.type === 'decimal') {
+        td.textContent = fmtDec(raw);
       } else {
-        td.textContent = col.numeric ? fmtInt(raw) : String(raw ?? '—');
+        td.textContent = col.numeric || col.type === 'integer' ? fmtInt(raw) : String(raw ?? '—');
       }
       tr.appendChild(td);
     });
