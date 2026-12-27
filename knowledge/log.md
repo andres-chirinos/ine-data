@@ -1,5 +1,9 @@
 # Historial de Actualizaciones
 
+## 2026-12-27
+* **Separación de `data/` y cumplimiento de tope 50 MiB (`odkn pack`)**: movido `knowledge/data/` a `data/` en la raíz del repositorio (reduciendo `knowledge/` a <1 MiB), normalizados 23 archivos CSV de CRLF a UTF-8 sin BOM con LF y actualizados los 6 scripts del pipeline y `datapackage.json`.
+* **Cumplimiento completo ODKN v0.4 (`odkn-knowledge-package`)**: aplicados principios Contract-First DRY en `resources/*.md`, añadida clasificación `departamentos_ine`, crosswalk XKOS `ine_departamentos_a_ine_dpa` hacia `datos-bo/ine-dpa` (`01`–`09`), regla `normalizacion_geografica_ine`, dos cómputos DuckDB (`computations/`), actualización de sidecars `.odkn/access/` a `schema_version: "0.4"`, perfiles `.odkn/drift/` vía `odkn profile` y sincronización de `variables/index.md` vía `odkn schema-index`.
+
 ## 2026-12-13
 * **Migración a OKF v0.3 y ODKN v0.3/v0.4**: actualizado `index.md` raíz con `okf_version: "0.3"` y bloque `x-odkn` (`did`, `base_uri`, `tlp_ceiling: TLP:CLEAR`, `trust_policy: gradual`, `prefixes`, `type_map`) y añadido `.gitattributes` con finales de línea LF.
 * **Contratos de Plano 0 y semántica Contract-First**: añadidos `datasets/datapackage.yaml`, siete esquemas Frictionless Table Schema v2.0 (`datasets/*.schema.json`), clasificaciones controladas (`classifications/estados_acceso_anda.csv` y `familias_tematicas.csv`), variables Contract-First (`variables/estado_acceso.md`, `familia.md`, `serie_id.md`) y reglas analíticas (`rules/acceso_microdatos_anda.md`, `unidades_heterogeneas.md`).

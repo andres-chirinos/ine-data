@@ -1,14 +1,19 @@
 {
-  "schema_version": "0.3",
+  "schema_version": "0.4",
   "concept_id": "resources/familias_catalogo",
   "resources": [
     {
       "id": "familias-catalogo-csv",
       "access_kind": "tabular-descriptor",
-      "distribution_ref": "data/familias_catalogo.csv",
+      "distribution_ref": "https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias_catalogo.csv",
       "contract_ref": "datasets/familias_catalogo.schema.json",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 77696
+      "capabilities": [
+        "filter",
+        "projection",
+        "aggregation"
+      ],
+      "max_bytes_hint": 77454
     }
   ]
 }

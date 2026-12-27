@@ -2,7 +2,7 @@
 type: Tabular Resource
 title: catalogo_wp.csv — enlaces documentales del portal WordPress INE
 description: Inventario completo de 2.378 enlaces a documentos Nextcloud y WP File Download descubiertos al rastrear 463 páginas y 200 entradas del portal web del INE.
-resource: /data/documentos/catalogo_wp.csv
+resource: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/documentos/catalogo_wp.csv
 tags:
 - csv
 - wordpress
@@ -34,7 +34,7 @@ x-odkn:
       en: catalogo_wp.csv — INE WordPress document links
   metadata:
   - path: /datasets/datapackage.yaml
-    sha256: e8eaf38d249b0c383cfa4f21fd005778330a04092eaa1407378da4c337d0af65
+    sha256: 5564328eb6fdc95d379741045eb88cdf7e426e7bf8e005b110b0d242d88d690b
     standard: datapackage/2.0
     format: yaml
   contracts:
@@ -43,9 +43,9 @@ x-odkn:
     standard: tableschema/2.0
     format: json
   distributions:
-  - path: /data/documentos/catalogo_wp.csv
-    sha256: de17da2e9aced540be6b73989f870669f05ef39abca6f67d26c8d40a0d7f73ad
-    byte_size: 843349
+  - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/documentos/catalogo_wp.csv
+    sha256: 8f3ff700c308f874677b70f3568fe6e0fd4aa62c4ea623780d8b0a50082f7145
+    byte_size: 840970
     media_type: text/csv
     format: csv
   lineage:
@@ -65,44 +65,15 @@ x-odkn:
 
 # catalogo_wp.csv
 
-## Description & Domain Context
+## Contexto y Alcance
 
-Resultado completo del rastreo de contenido publicado en `www.ine.gob.bo` mediante la WordPress REST API v2.[^portal-ine] Registra **2.378 enlaces** (**2.273 URLs únicas**) distribuidos en **229 `page_slug` temáticos**: 1.734 enlaces hacia compartidos de Nextcloud (`nube.ine.gob.bo`) y 644 enlaces de WP File Download (`/index.php/descarga/...`). Sirve como universo candidato del cual se seleccionaron en round-robin los 120 archivos tabulares del manifiesto; su contrato físico reside en [wp_catalogo.schema.json](../datasets/wp_catalogo.schema.json).[^contrato-dp]
+Resultado completo del rastreo de contenido publicado en `www.ine.gob.bo` mediante la WordPress REST API v2.[^portal-ine] Registra **2.378 enlaces** (**2.273 URLs únicas**) distribuidos en **229 `page_slug` temáticos**: 1.734 enlaces hacia compartidos de Nextcloud (`nube.ine.gob.bo`) y 644 enlaces de WP File Download (`/index.php/descarga/...`). Sirve como universo candidato del cual se seleccionaron en round-robin los 120 archivos tabulares del manifiesto.
 
-* **Filas:** 2.378
-* **Columnas:** 10
-* **Tamaño:** 843.349 bytes
-* **SHA-256:** `sha256:de17da2e9aced540be6b73989f870669f05ef39abca6f67d26c8d40a0d7f73ad`
+## Contrato Técnico y Semántica
 
-## Data Dictionary & Semantic Anchors
+El esquema físico de las **10 columnas** se declara exclusivamente en [wp_catalogo.schema.json](../datasets/wp_catalogo.schema.json) y [datapackage.yaml](../datasets/datapackage.yaml).[^contrato-dp]
 
-| Columna | Tipo | Descripción |
-| :--- | :--- | :--- |
-| `url` | string | URL normalizada del recurso (para Nextcloud termina en `/download`). |
-| `origen_tipo` | string | Tipo de origen (`nextcloud` o `wp_file_download`). |
-| `page_id` | integer | Identificador numérico de la página o entrada WordPress. |
-| `page_slug` | string | Slug de la página o entrada donde aparece el enlace. |
-| `page_title` | string | Título limpio de la página o entrada. |
-| `page_url` | string | URL pública de la página o entrada origen. |
-| `link_text` | string | Texto visible del enlace en HTML. |
-| `categoria_slug` | string | Categoría WP File Download cuando aplica. |
-| `filename_hint` | string | Nombre de archivo inferido de la URL (vacío en Nextcloud sin extensión en ruta). |
-| `extension_hint` | string | Extensión inferida de `filename_hint` (`.pdf`, `.xlsx`, `.xls`, `.doc`, `.docx`, `.3gp`). |
-
-## Operational Interaction & Example Queries
-
-```sql
--- Páginas temáticas con mayor cantidad de enlaces Nextcloud o WP File Download
-SELECT page_slug, origen_tipo, count(*) AS enlaces
-FROM read_csv_auto('data/documentos/catalogo_wp.csv')
-GROUP BY page_slug, origen_tipo
-ORDER BY enlaces DESC
-LIMIT 20;
-```
-
-## Archivo
-
-* [catalogo_wp.csv](../data/documentos/catalogo_wp.csv)
+* **Distribución física en el repositorio:** `data/documentos/catalogo_wp.csv` (2.378 filas, 840.970 bytes, UTF-8 LF).
 * Detalle de sesgos de rastreo en [limitaciones](../references/limitaciones.md).
 
 [^portal-ine]: WordPress REST API v2 de `www.ine.gob.bo`.

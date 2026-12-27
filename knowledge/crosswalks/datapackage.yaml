@@ -1,0 +1,8 @@
+name: ine-bolivia-crosswalks
+title: Tablas de Correspondencia (Crosswalks) del Bundle INE Bolivia
+resources:
+  - name: ine_departamentos_a_ine_dpa
+    path: ine_departamentos_a_ine_dpa.csv
+    format: csv
+    mediatype: text/csv
+    schema: crosswalk.schema.json

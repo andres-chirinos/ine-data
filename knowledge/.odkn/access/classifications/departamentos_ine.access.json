@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/departamentos_ine",
+  "resources": [
+    {
+      "id": "departamentos-ine-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/departamentos_ine.csv",
+      "contract_ref": "classifications/classification.schema.json",
+      "connector_id": "duckdb-tabular",
+      "capabilities": [
+        "filter",
+        "projection",
+        "aggregation"
+      ],
+      "max_bytes_hint": 65536
+    }
+  ]
+}
