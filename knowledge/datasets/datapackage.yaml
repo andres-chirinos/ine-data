@@ -8,17 +8,17 @@ resources:
     format: csv
     mediatype: text/csv
     schema: anda_estudios.schema.json
-  - name: anda_materiales_relacionados
+  - name: anda_materiales
     path: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/anda/materiales_relacionados.csv
     format: csv
     mediatype: text/csv
     schema: anda_materiales.schema.json
-  - name: anda_bitacora_microdatos
+  - name: anda_bitacora
     path: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/anda/bitacora_microdatos_ine.csv
     format: csv
     mediatype: text/csv
     schema: anda_bitacora.schema.json
-  - name: wp_catalogo_documentos
+  - name: wp_catalogo
     path: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/documentos/catalogo_wp.csv
     format: csv
     mediatype: text/csv

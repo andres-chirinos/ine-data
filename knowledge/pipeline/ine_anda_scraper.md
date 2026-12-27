@@ -14,10 +14,7 @@ tags:
 generated:
   by: process:ine_anda_scraper.py/1.0
   at: '2026-11-18T19:41:18Z'
-verified:
-- by: process:ine_anda_scraper.py/1.0
-  at: '2026-11-18T19:41:18Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: anda-ine
@@ -61,17 +58,17 @@ x-odkn:
 Etapa 01 del flujo. Consulta la API de búsqueda de `anda.ine.gob.bo`, descarga el DDI JSON, el conteo de variables/archivos y los materiales relacionados de cada uno de los **121 estudios**,[^anda-ine] sondea `/get-microdata` sin redirección y cruza todo el catálogo contra las **55 bases** publicadas en las bitácoras libres (`wp-integrate/vitacora_es/` y `vitacora/`).[^vitacora-ine]
 
 * **Script:** [scripts/01_anda/ine_anda_scraper.py](scripts/01_anda/ine_anda_scraper.py)
-* **SHA-256:** `sha256:ce5ec7656b74adf4ff6c5803a680ef2a9247d6e7b6a7a3a8320e4cecf64bc0d3`
+* **SHA-256:** `sha256:3996d69bbbdcd40cafe7bc845a3625f57f57a4dec8d0a4f48439b95f03646d6e`
 * **Dependencias:** [scripts/01_anda/requirements.txt](scripts/01_anda/requirements.txt)
 * **Pruebas unitarias:** [scripts/01_anda/test_ine_anda_scraper.py](scripts/01_anda/test_ine_anda_scraper.py)
-* **Salidas:** [estudios.csv](../resources/anda_estudios.md), [materiales_relacionados.csv](../resources/anda_materiales.md), `knowledge/data/anda/bitacora_microdatos_ine.csv`, `knowledge/data/anda/resumen_anda.json`
+* **Salidas:** [estudios.csv](../resources/anda_estudios.md), [materiales_relacionados.csv](../resources/anda_materiales.md), `data/anda/bitacora_microdatos_ine.csv`, `data/anda/resumen_anda.json`
 
 ## Operational Interaction & Example Queries
 
 ```bash
 pip install -r knowledge/pipeline/scripts/01_anda/requirements.txt
 
-# Corrida completa en knowledge/data/anda
+# Corrida completa en data/anda
 python3 knowledge/pipeline/scripts/01_anda/ine_anda_scraper.py
 
 # Prueba acotada sin escribir en disco
@@ -80,7 +77,7 @@ python3 knowledge/pipeline/scripts/01_anda/ine_anda_scraper.py --limit 5 --dry-r
 
 | Opción | Efecto |
 | :--- | :--- |
-| `--outdir` | Directorio de salida (por defecto `knowledge/data/anda`). |
+| `--outdir` | Directorio de salida (por defecto `data/anda`). |
 | `--delay` | Pausa en segundos entre estudios (por defecto `0.15`). |
 | `--timeout` | Timeout de lectura HTTP en segundos (`25.0`). |
 | `--limit` | Limita la cantidad de estudios de ANDA a procesar. |

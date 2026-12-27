@@ -1,7 +1,7 @@
 ---
 type: Dataset
 title: Familias de documentos tabulares del INE Bolivia
-description: Catálogo y paneles normalizados de 15 familias temáticas construidas desde 115 hojas de cálculo del portal ine.gob.bo (700.965 filas y 17.567 series).
+description: Catálogo y paneles normalizados de 15 familias temáticas construidas desde 115 hojas de cálculo del portal ine.gob.bo (1.141.568 filas y 17.543 series).
 resource: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias/catalogo_series.csv
 tags:
 - ine
@@ -13,11 +13,8 @@ tags:
 - "TLP:CLEAR"
 generated:
   by: process:ine_tidy_families.py/1.0
-  at: '2026-11-18T21:19:00Z'
-verified:
-- by: process:ine_tidy_families.py/1.0
-  at: '2026-11-18T21:19:00Z'
-status: stable
+  at: '2026-12-27T05:57:00Z'
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: portal-ine
@@ -42,7 +39,7 @@ x-odkn:
   coverage:
     temporal:
       start: '1980-01-01'
-      end: '2026-12-01'
+      end: '2026-10-01'
     spatial_bbox:
     - -69.64
     - -22.9
@@ -50,7 +47,7 @@ x-odkn:
     - -9.67
   metadata:
   - path: /datasets/datapackage.yaml
-    sha256: 5564328eb6fdc95d379741045eb88cdf7e426e7bf8e005b110b0d242d88d690b
+    sha256: 0c177ef6ec375525dee48c533b64a9241eb7d5d9753e4503e3e464627a323b52
     standard: datapackage/2.0
     format: yaml
     license: NOASSERTION
@@ -58,7 +55,7 @@ x-odkn:
       name: Instituto Nacional de Estadística (INE)
       ref: https://www.ine.gob.bo/
   - path: /datapackage.json
-    sha256: 6f6fe8aff8d6bc4e4367595142696b015a7a51da4919a59a6045611ade5d3649
+    sha256: 816d71d3544f82a5e5cd6b0a6bc470c345495776aab7b2e757a139b974d71488
     standard: datapackage/2.0
     format: json
     license: NOASSERTION
@@ -80,11 +77,11 @@ x-odkn:
     title: Table Schema v2.0 de familias_catalogo.csv (14 columnas)
   distributions:
   - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias/catalogo_series.csv
-    sha256: 3c2c91ac5568c209d3e8273ccd1eeeb60e024a443162c93a7a72310631ebc264
-    byte_size: 6464006
+    sha256: 3661cdecef3c22e57999d245b2c4c1824f47c0740af3709bb5de154492c56727
+    byte_size: 6505196
     media_type: text/csv
     format: csv
-    title: Catálogo consolidado de 17.567 series temporales
+    title: Catálogo consolidado de 17.543 series (10.794 temporales y 6.749 cortes transversales)
   - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias_catalogo.csv
     sha256: 91170f183cb1e7976db0496935574a276b5daf54a886e191dcf8a85b10a0201a
     byte_size: 38727
@@ -104,14 +101,14 @@ x-odkn:
     format: csv
     title: Familia atencion_usuario (CSV)
   - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias/comercio_exterior/datos.parquet
-    sha256: 816a42582b51f38a94bc6faf86f870e9165f9869ac9405f157e772437ca79132
-    byte_size: 1650377
+    sha256: 700770bbdbb2a3cea2648ed81e91133c6ad92fe6b53260e48e2f74b0ba7b3864
+    byte_size: 1652957
     media_type: application/vnd.apache.parquet
     format: parquet
     title: Familia comercio_exterior (Parquet)
   - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias/construccion_vivienda/datos.csv
-    sha256: d8298b3dd52f04f4dc391301372406ce8029740d5d21dc195ffa26e01345211d
-    byte_size: 13588627
+    sha256: 216283ba69b0fa7aba84348a29758ab32e83c16a5f50df32973b938acbb49f86
+    byte_size: 14507089
     media_type: text/csv
     format: csv
     title: Familia construccion_vivienda (CSV)
@@ -128,14 +125,14 @@ x-odkn:
     format: csv
     title: Familia demografia_salud_educacion (CSV)
   - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias/empleo_remuneraciones/datos.csv
-    sha256: a32301eed04e7e86ec2b6fc5e6ebd5b9e7af5ce1f7d6ce3af7708efeeac41c9c
-    byte_size: 38423457
+    sha256: d35c817db932eb4a7ea7bcb1fdfcf584606c3a27992d703cf1c1cede9cbe86bd
+    byte_size: 38489396
     media_type: text/csv
     format: csv
     title: Familia empleo_remuneraciones (CSV)
   - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias/encuestas_sociales/datos.csv
-    sha256: f2d71055d3933fb1ae9bfed30235687c2e37ed617d2f00c282a6076baaa44fcd
-    byte_size: 2170740
+    sha256: 5721bcb8b9b355d1f36eeb15ad19877a91fa6531e7233ac07c4740dbd31a10cf
+    byte_size: 2089891
     media_type: text/csv
     format: csv
     title: Familia encuestas_sociales (CSV)
@@ -164,14 +161,14 @@ x-odkn:
     format: csv
     title: Familia medio_ambiente_clima (CSV)
   - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias/precios_ipc/datos.parquet
-    sha256: fed45315470df46ff8b00f747297ae89f469d133ac4edfea1f74c2219b597dec
-    byte_size: 1070351
+    sha256: 66c446838f35e42ba018b6224717ac4283c8083626beba610638eb31e22c8a05
+    byte_size: 2818551
     media_type: application/vnd.apache.parquet
     format: parquet
     title: Familia precios_ipc (Parquet)
   - ref: https://raw.githubusercontent.com/andres-chirinos/ine-data/main/data/familias/transporte_comunicaciones/datos.csv
-    sha256: 1152c89e6f7b7f36467533766901993b012a86136e20d70773d404efff7046b4
-    byte_size: 2852734
+    sha256: c2b22d1a8a8c3a31070eb5127d01f3798a7221cb885d2ea1d2999372074c1694
+    byte_size: 2453541
     media_type: text/csv
     format: csv
     title: Familia transporte_comunicaciones (CSV)
@@ -221,7 +218,7 @@ x-odkn:
 
 ## Description & Domain Context
 
-El portal WordPress del INE distribuye cuadros estadísticos oficiales en Excel (`.xlsx` y `.xls`) mediante enlaces Nextcloud y WP File Download.[^portal-ine] De **120 archivos descargados** en `manifiesto.csv`, [ine_families.py](../pipeline/ine_families.md) clasificó **115 como procesables** en **15 familias temáticas** (excluyendo 1 plantilla administrativa y 4 diccionarios sin series). Posteriormente, [ine_tidy_families.py](../pipeline/ine_tidy_families.md) extrajo **700.965 filas** y **17.567 series** con **0 errores**.
+El portal WordPress del INE distribuye cuadros estadísticos oficiales en Excel (`.xlsx` y `.xls`) mediante enlaces Nextcloud y WP File Download.[^portal-ine] De **120 archivos descargados** en `manifiesto.csv`, [ine_families.py](../pipeline/ine_families.md) clasificó **115 como procesables** en **15 familias temáticas** (excluyendo 1 plantilla administrativa y 4 diccionarios sin series). Posteriormente, [ine_tidy_families.py](../pipeline/ine_tidy_families.md) extrajo **1.141.568 filas** y **17.543 series** (**10.794** series temporales con ≥2 observaciones y **6.749** cortes transversales de 1 observación, en especial `atencion_usuario` y `matrices_insumo_producto`) en **241 hojas tabulares** con **0 errores** y ventana temporal verificada `1980-01-01` a `2026-10-01`.
 
 Las familias cuyo archivo CSV supera 45 MiB (`comercio_exterior` y `precios_ipc`) se exportaron en formato **Apache Parquet** (`zstd`) para mantener cada artefacto bajo el límite de GitHub.
 
@@ -231,20 +228,20 @@ Las familias cuyo archivo CSV supera 45 MiB (`comercio_exterior` y `precios_ipc`
 | :--- | ---: | ---: | ---: | ---: | :--- | ---: |
 | `agropecuaria_produccion` | 3 | 21 | 34.684 | 829 | `csv` | 14.867.581 |
 | `atencion_usuario` | 2 | 22 | 2.304 | 2.304 | `csv` | 1.109.637 |
-| `comercio_exterior` | 7 | 23 | 182.459 | 1.085 | `parquet` | 1.650.377 |
-| `construccion_vivienda` | 7 | 20 | 23.897 | 339 | `csv` | 13.588.627 |
+| `comercio_exterior` | 7 | 23 | 182.486 | 1.085 | `parquet` | 1.652.957 |
+| `construccion_vivienda` | 7 | 20 | 24.905 | 339 | `csv` | 14.507.089 |
 | `cuentas_nacionales_pib` | 6 | 6 | 2.578 | 405 | `csv` | 1.266.017 |
 | `demografia_salud_educacion` | 9 | 9 | 6.961 | 526 | `csv` | 3.092.086 |
-| `empleo_remuneraciones` | 37 | 46 | 68.077 | 1.011 | `csv` | 38.423.457 |
-| `encuestas_sociales` | 9 | 10 | 4.050 | 1.069 | `csv` | 2.170.740 |
+| `empleo_remuneraciones` | 37 | 46 | 68.314 | 1.011 | `csv` | 38.489.396 |
+| `encuestas_sociales` | 9 | 10 | 4.050 | 1.069 | `csv` | 2.089.891 |
 | `hidrocarburos_mineria` | 5 | 11 | 10.255 | 116 | `csv` | 5.205.475 |
 | `industria_manufacturera` | 4 | 6 | 923 | 51 | `csv` | 558.547 |
 | `matrices_insumo_producto` | 2 | 2 | 2.089 | 2.089 | `csv` | 1.094.179 |
 | `medio_ambiente_clima` | 6 | 6 | 13.765 | 1.271 | `csv` | 6.090.732 |
-| `precios_ipc` | 8 | 42 | 335.644 | 6.225 | `parquet` | 1.070.351 |
-| `transporte_comunicaciones` | 5 | 14 | 6.052 | 152 | `csv` | 2.852.734 |
+| `precios_ipc` | 8 | 42 | 775.942 | 6.225 | `parquet` | 2.818.551 |
+| `transporte_comunicaciones` | 5 | 11 | 5.085 | 128 | `csv` | 2.453.541 |
 | `turismo_servicios` | 5 | 6 | 7.227 | 95 | `csv` | 4.398.227 |
-| **Total** | **115** | **244** | **700.965** | **17.567** | **13 CSV / 2 Parquet** | **97.438.758** |
+| **Total** | **115** | **241** | **1.141.568** | **17.543** | **13 CSV / 2 Parquet** | **99.693.906** |
 
 ## Data Dictionary & Semantic Anchors
 

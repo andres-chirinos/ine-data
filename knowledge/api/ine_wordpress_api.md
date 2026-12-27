@@ -13,10 +13,7 @@ tags:
 generated:
   by: process:ine_wp_scraper.py/1.0
   at: '2026-11-18T19:44:21Z'
-verified:
-- by: process:ine_wp_scraper.py/1.0
-  at: '2026-11-18T19:44:21Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: wp-api-ine

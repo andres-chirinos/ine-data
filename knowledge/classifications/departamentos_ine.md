@@ -1,7 +1,7 @@
 ---
 type: Classification
 title: "Etiquetas Departamentales y Urbanas del INE Bolivia"
-description: "Vocabulario controlado de las 13 etiquetas territoriales (nueve departamentos y cuatro ciudades capitales/conurbaciones) observadas en las series tabulares del INE Bolivia."
+description: "Vocabulario controlado de 20 etiquetas territoriales (nueve departamentos, siete ciudades/áreas metropolitanas y cuatro agregados multidepartamentales 1:0) observadas en las series tabulares del INE Bolivia."
 resource: "/classifications/departamentos_ine.csv"
 tags:
   - classification
@@ -12,7 +12,7 @@ tags:
 status: draft
 generated:
   by: "antigravity/odkn-v0.4"
-  at: "2026-12-27T02:15:00Z"
+  at: "2026-12-27T05:57:00Z"
 sources:
   - id: contrato-cls-dp
     resource: "/classifications/datapackage.yaml"
@@ -35,8 +35,8 @@ x-odkn:
       standard: tableschema/2.0
   distributions:
     - path: /classifications/departamentos_ine.csv
-      sha256: 99d8265518626bc0f52260ff021f089e9230ab294fb523a0768a06d34141c801
-      byte_size: 1154
+      sha256: f11f16805d36d43575f5035f8e3e8a8ec5b2fe18cdd207ec91f2493c47ea9eef
+      byte_size: 2635
       media_type: text/csv
       format: csv
   lineage:
@@ -51,9 +51,9 @@ x-odkn:
 
 # Etiquetas Departamentales y Urbanas del INE Bolivia
 
-Lista controlada almacenada en [`departamentos_ine.csv`](departamentos_ine.csv) con las 13 etiquetas geográficas (nueve departamentos más `Sucre`, `El Alto`, `Trinidad` y `Cobija`) detectadas en 9.063 series territoriales de [Familias de documentos tabulares del INE](../datasets/familias_documentos_ine.md).[^contrato-cls-dp][^familias-ine]
+Lista controlada almacenada en [`departamentos_ine.csv`](departamentos_ine.csv) con las 20 etiquetas geográficas observadas en [Familias de documentos tabulares del INE](../datasets/familias_documentos_ine.md): nueve departamentos, siete ciudades/áreas metropolitanas (`Sucre`, `El Alto`, `Conurbación La Paz`, `Región Metropolitana Kanata`, `Conurbación Santa Cruz`, `Trinidad` y `Cobija`) detectadas en **9.222 series unidepartamentales** (excluyendo 4 estaciones hidrológicas del `Río Beni` en `PROMEDIO DE CAUDALES`), y cuatro agregados multidepartamentales (`Eje Central`, `Resto de departamentos`, `Beni y Pando` y `Varios Departamentos`) presentes en **141 series multidepartamentales** (137 con listas explícitas de departamentos, 3 con etiqueta literal `Resto de Departamentos` en `turismo_servicios` y 1 con etiqueta literal `Varios Departamentos` en `medio_ambiente_clima`), excluyendo explícitamente **491** series de cuadros internacionales (**263** del cuadro IDH de América Latina y el Caribe —incluidas 6 de `Trinidad and Tobago`— y **228** de precios internacionales de `commodities`).[^contrato-cls-dp][^familias-ine]
 
-Para armonizar estas etiquetas hacia los códigos departamentales oficiales de dos dígitos (`01`–`09`) de `datos-bo/ine-dpa`, consulte [Correspondencia Departamentos INE a INE-DPA](../crosswalks/ine_departamentos_a_ine_dpa.md) y [Normalización Geográfica](../rules/normalizacion_geografica_ine.md).
+Para armonizar estas etiquetas hacia los códigos departamentales oficiales de dos dígitos (`01`–`09`) de `datos-bo/ine-dpa` y consultar las salvaguardas `N:1` y `1:0`, consulte [Correspondencia Departamentos INE a INE-DPA](../crosswalks/ine_departamentos_a_ine_dpa.md) y [Normalización Geográfica](../rules/normalizacion_geografica_ine.md).
 
 [^contrato-cls-dp]: Paquete Frictionless de clasificaciones controladas del bundle.
-[^familias-ine]: Series departamentales y urbanas en `datasets/familias_documentos_ine.md`.
+[^familias-ine]: Series departamentales, urbanas y multidepartamentales en `datasets/familias_documentos_ine.md`.

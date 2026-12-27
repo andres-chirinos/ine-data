@@ -14,10 +14,7 @@ tags:
 generated:
   by: process:ine_wp_scraper.py/1.0
   at: '2026-11-18T19:44:21Z'
-verified:
-- by: process:ine_wp_scraper.py/1.0
-  at: '2026-11-18T19:44:21Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: wp-api-ine
@@ -54,10 +51,10 @@ x-odkn:
 Etapa 02 del flujo. Recorre la REST API de WordPress del INE (`pages` y `posts`),[^wp-api-ine] extrae enlaces hacia Nextcloud (`nube.ine.gob.bo`), WP File Download (`/index.php/descarga/...`) y `wp-content/uploads`, escribe el catálogo completo en [catalogo_wp.csv](../resources/wp_catalogo.md) y descarga hojas de cálculo (`.xlsx`, `.xls`, `.ods`, `.csv`) mediante selección **round-robin por `page_slug`** para maximizar cobertura temática dentro de `--max-files`.
 
 * **Script:** [scripts/02_wordpress/ine_wp_scraper.py](scripts/02_wordpress/ine_wp_scraper.py)
-* **SHA-256:** `sha256:4e9f5f99e33d4e6f7da0cd68253ad8c6bc8d83e726edc2b985550a89127cafdd`
+* **SHA-256:** `sha256:dd1cef746716e65a44f8e59a7a7189e5a8e7acaa5ad44f5f7773c9ce391ff48d`
 * **Dependencias:** [scripts/02_wordpress/requirements.txt](scripts/02_wordpress/requirements.txt)
 * **Pruebas unitarias:** [scripts/02_wordpress/tests/test_ine_wp_scraper.py](scripts/02_wordpress/tests/test_ine_wp_scraper.py)
-* **Salidas:** `knowledge/data/documentos/catalogo_wp.csv`, `manifiesto.csv`, `resumen_wp.json`
+* **Salidas:** `data/documentos/catalogo_wp.csv`, `manifiesto.csv`, `resumen_wp.json`
 
 ## Operational Interaction & Example Queries
 
@@ -80,7 +77,7 @@ python3 knowledge/pipeline/scripts/02_wordpress/ine_wp_scraper.py --resume --max
 | `--max-files` | Tope de archivos tabulares a descargar en `manifiesto.csv` (`120`). |
 | `--resume` | Omite URLs ya presentes en `manifiesto.csv` con archivo local válido. |
 | `--dry-run` | Rastrea API y calcula selección sin escribir en disco. |
-| `--outdir` | Directorio base de salida (`knowledge/data/documentos`). |
+| `--outdir` | Directorio base de salida (`data/documentos`). |
 | `--delay` | Pausa en segundos entre peticiones (`0.15`). |
 | `--verbose` | Activa logging de depuración. |
 

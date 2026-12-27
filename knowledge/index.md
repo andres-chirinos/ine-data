@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: "Estadísticas Oficiales y Catálogo ANDA del INE Bolivia"
-description: "Catálogo completo de microdatos ANDA (121 estudios DDI), inventario del portal WordPress/Nextcloud (2.378 enlaces) y 15 familias tabulares normalizadas (700.965 filas y 17.567 series) del Instituto Nacional de Estadística (INE) de Bolivia."
+description: "Catálogo completo de microdatos ANDA (121 estudios DDI), inventario del portal WordPress/Nextcloud (2.378 enlaces) y 15 familias tabulares normalizadas (1.141.568 filas y 17.543 series) del Instituto Nacional de Estadística (INE) de Bolivia."
 license: "NOASSERTION"
 x-odkn:
   did: "did:web:datos.bo:ine-data"
@@ -33,7 +33,7 @@ Este bundle estructurado según **OKF v0.3** y **ODKN v0.3/v0.4** documenta el e
 
 ## Contenidos del Bundle
 
-* [Datasets](datasets/index.md) - Catálogo ANDA (121 estudios DDI) y 15 familias de documentos tabulares normalizados (700.965 filas, 17.567 series).
+* [Datasets](datasets/index.md) - Catálogo ANDA (121 estudios DDI) y 15 familias de documentos tabulares normalizados (1.141.568 filas, 17.543 series).
 * [Clasificaciones](classifications/index.md) - Vocabularios controlados de estados de acceso ANDA, familias temáticas y etiquetas departamentales INE.
 * [Correspondencias](crosswalks/index.md) - Tabla XKOS de correspondencia geográfica hacia los códigos departamentales `datos-bo/ine-dpa` (`01`–`09`).
 * [Variables](variables/index.md) - Definiciones semánticas Contract-First enlazadas a columnas físicas (`estado_acceso`, `familia`, `serie_id`).
@@ -57,8 +57,8 @@ Este bundle estructurado según **OKF v0.3** y **ODKN v0.3/v0.4** documenta el e
 | Enlaces descubiertos en WordPress INE | 2.378 |
 | Documentos crudos archivados en IA (`archivo.csv`) | 120 |
 | Familias tabulares normalizadas | 15 |
-| Filas totales en paneles tidy | 700.965 |
-| Series temporales únicas | 17.567 |
+| Filas totales en paneles tidy | 1.141.568 |
+| Series catalogadas (10.794 temporales / 6.749 transversales) | 17.543 |
 
 ## Inicio rápido
 

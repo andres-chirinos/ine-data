@@ -13,10 +13,7 @@ tags:
 generated:
   by: process:ine_archive.py/1.0
   at: '2026-11-18T22:00:00Z'
-verified:
-- by: process:ine_archive.py/1.0
-  at: '2026-11-18T22:00:00Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: ia-respaldo-ine
@@ -55,15 +52,15 @@ x-odkn:
 
 ## Description & Domain Context
 
-Etapa 05 del flujo. Lee `knowledge/data/documentos/manifiesto.csv` (producido por [ine_wp_scraper.py](ine_wp_scraper.md)) y asigna a cada uno de los **120 documentos descargados** un enlace permanente verificable en `knowledge/data/documentos/archivo.csv`.
+Etapa 05 del flujo. Lee `data/documentos/manifiesto.csv` (producido por [ine_wp_scraper.py](ine_wp_scraper.md)) y asigna a cada uno de los **120 documentos descargados** un enlace permanente verificable en `data/documentos/archivo.csv`.
 
-Por defecto (`--modo s3`) verifica localmente el SHA-256 de cada archivo en `crudos/` y lo sube vía la API S3 de Internet Archive al ítem público `ine-documentos-respaldo-20261118` bajo la clave `<sha256><ext>` (`https://archive.org/download/ine-documentos-respaldo-20261118/<sha256><ext>`),[^ia-respaldo-ine] validando `Content-MD5` y `ETag`, y reconfirmando opcionalmente por descarga remota con `--verify`. También soporta modos `wayback` e `hibrido`.[^wayback] Tras confirmar **120/120** registros con `status=archivado`, `--limpiar-crudos` elimina `knowledge/data/documentos/crudos/` y `knowledge/data/familias/.cache/`.
+Por defecto (`--modo s3`) verifica localmente el SHA-256 de cada archivo en `crudos/` y lo sube vía la API S3 de Internet Archive al ítem público `ine-documentos-respaldo-20261118` bajo la clave `<sha256><ext>` (`https://archive.org/download/ine-documentos-respaldo-20261118/<sha256><ext>`),[^ia-respaldo-ine] validando `Content-MD5` y `ETag`, y reconfirmando opcionalmente por descarga remota con `--verify`. También soporta modos `wayback` e `hibrido`.[^wayback] Tras confirmar **120/120** registros con `status=archivado`, `--limpiar-crudos` elimina `data/documentos/crudos/` y `data/familias/.cache/`.
 
 * **Script:** [scripts/05_archivo/ine_archive.py](scripts/05_archivo/ine_archive.py)
-* **SHA-256:** `sha256:c4a6218ede683548b2b6738cd86ec315ed65164d939cc7ab228aaa1a84e80965`
+* **SHA-256:** `sha256:219b08efe112305fdc19e8ff453901b9b34fcbd843afc81a7eca6291eaea77c0`
 * **Dependencias:** [scripts/05_archivo/requirements.txt](scripts/05_archivo/requirements.txt)
 * **Pruebas unitarias:** [scripts/05_archivo/tests/test_ine_archive.py](scripts/05_archivo/tests/test_ine_archive.py)
-* **Salida:** `knowledge/data/documentos/archivo.csv`
+* **Salida:** `data/documentos/archivo.csv`
 
 ## Operational Interaction & Example Queries
 
@@ -79,7 +76,7 @@ python3 knowledge/pipeline/scripts/05_archivo/ine_archive.py --verify --limpiar-
 
 | Opción | Efecto |
 | :--- | :--- |
-| `--docs` | Directorio con `manifiesto.csv` (por defecto `knowledge/data/documentos`). |
+| `--docs` | Directorio con `manifiesto.csv` (por defecto `data/documentos`). |
 | `--familias` | Directorio raíz de familias (para limpiar `.cache/`). |
 | `--out` | Ruta de salida de `archivo.csv` (`<docs>/archivo.csv`). |
 | `--item` | Identificador del ítem público en Internet Archive (`ine-documentos-respaldo-20261118`). |
