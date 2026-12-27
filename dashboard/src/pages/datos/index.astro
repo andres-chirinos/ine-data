@@ -1,0 +1,132 @@
+---
+import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
+
+const dialogAttrs = { closedby: 'any' } as Record<string, string>;
+---
+
+<InstitutionalLayout
+  title="Datos"
+  subtitle="Consulta y descarga directa de tablas consolidadas en formato abierto."
+  activeRoute="/datos/"
+>
+  <section class="panel" aria-labelledby="sec-cobertura">
+    <div class="panel-header">
+      <h2 id="sec-cobertura">Cobertura</h2>
+    </div>
+    <p class="panel-desc">
+      Cantidad de registros disponibles en cada tabla temática preparada para descarga inmediata.
+    </p>
+    <div id="datos-volume-chart" class="ojs-chart" data-testid="datos-volume-chart"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-tablas">
+    <div class="panel-header">
+      <h2 id="sec-tablas">Tablas</h2>
+    </div>
+    <p class="panel-desc">
+      Filtre por sección temática, seleccione una tabla para previsualizarla y descargue el archivo completo.
+    </p>
+
+    <div id="datos-category-tabs" class="tab-bar" role="tablist" aria-label="Categorías de tablas">
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        data-category="todas"
+        aria-selected="true"
+      >
+        Todas
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        data-category="series"
+        aria-selected="false"
+      >
+        Series
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        data-category="territorio"
+        aria-selected="false"
+      >
+        Territorio
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        data-category="catalogo"
+        aria-selected="false"
+      >
+        Catálogo
+      </button>
+    </div>
+
+    <div class="ojs-controls">
+      <div class="ojs-control-slot wide">
+        <label for="datos-table-select">Tabla</label>
+        <select id="datos-table-select" data-testid="datos-table-select"></select>
+      </div>
+
+      <div class="ojs-control-slot wide">
+        <label for="datos-search-input">Filtrar</label>
+        <input
+          id="datos-search-input"
+          type="search"
+          placeholder="Buscar dentro de la tabla seleccionada…"
+          autocomplete="off"
+          data-testid="datos-search-input"
+        />
+      </div>
+
+      <div class="ojs-control-slot" style="min-width: auto;">
+        <a
+          id="datos-download-link"
+          class="btn-download"
+          href="#"
+          download
+          data-testid="datos-download-link"
+        >
+          Descargar CSV
+        </a>
+      </div>
+    </div>
+
+    <p id="datos-table-desc" class="panel-desc"></p>
+    <div id="datos-status" class="ojs-status" role="status"></div>
+    <div id="datos-table-container"></div>
+  </section>
+
+  <dialog
+    id="row-detail-dialog"
+    class="inst-dialog"
+    aria-labelledby="row-detail-title"
+    data-testid="row-detail-dialog"
+    {...dialogAttrs}
+  >
+    <div class="inst-dialog-header">
+      <h2 id="row-detail-title" class="inst-dialog-title">Detalle</h2>
+      <button
+        type="button"
+        class="inst-dialog-close"
+        data-dialog-close
+        aria-label="Cerrar detalle"
+      >
+        Cerrar
+      </button>
+    </div>
+    <div id="row-detail-body" class="inst-dialog-body"></div>
+  </dialog>
+</InstitutionalLayout>
+
+<script>
+  import { mountDatos } from '../../ojs/datos.ojs.js';
+
+  mountDatos().catch((err) => {
+    console.error('Error al cargar tablas:', err);
+  });
+</script>
