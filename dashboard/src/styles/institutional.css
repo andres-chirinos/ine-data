@@ -277,8 +277,7 @@ select {
   right: 0;
   z-index: 45;
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 10px 26px rgba(22, 24, 26, 0.08);
+  border-bottom: 1px solid var(--border-strong);
   max-height: calc(100dvh - var(--nav-height));
   overflow-y: auto;
 }
@@ -937,6 +936,38 @@ th[aria-sort="descending"] .sort-indicator::after {
   display: inline-block;
 }
 
+/* Series Full Title & Territorial Editorial Panels */
+.series-full-title {
+  margin: 4px 0 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.multi-summary-strip {
+  margin: 4px 0 6px;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.depto-fam-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.obs-table tbody tr.is-selected {
+  background: var(--accent-soft);
+}
+
+.obs-table tbody tr.is-selected td {
+  font-weight: 600;
+  color: var(--accent);
+}
+
 /* Native Modal Dialog (per Modern Web Guidance) */
 dialog.inst-dialog {
   width: min(680px, calc(100vw - 24px));
@@ -946,7 +977,6 @@ dialog.inst-dialog {
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 18px 40px rgba(22, 24, 26, 0.16);
 }
 
 dialog.inst-dialog[open] {

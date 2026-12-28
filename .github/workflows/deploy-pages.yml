@@ -9,6 +9,7 @@ on:
       - 'knowledge/**'
       - 'data/**'
       - 'scripts/export_explorer_data.py'
+      - 'tests/**'
       - 'pyproject.toml'
       - 'uv.lock'
       - '.github/workflows/deploy-pages.yml'
@@ -26,6 +27,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,8 +38,13 @@ jobs:
           python-version: '3.12'
           enable-cache: true
 
-      - name: Sync Python environment for data export
-        run: uv sync --frozen --no-dev
+      - name: Sync Python environment for export and verification
+        run: uv sync --frozen
+
+      - name: Run pipeline and exporter integrity tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: uv run pytest knowledge/pipeline/scripts tests -v
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -61,8 +68,18 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build
 
+      - name: Verify built explorer with Playwright
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          uv run --no-project --with playwright playwright install --with-deps chromium
+          uv run --no-project --with playwright python dashboard/tests/test_explorer_minimal.py
+
       - name: Publish ODKN bundle alongside site
-        run: cp -R knowledge dashboard/dist/knowledge
+        run: |
+          cp -R knowledge dashboard/dist/knowledge
+          find dashboard/dist/knowledge -name '__pycache__' -type d -exec rm -rf {} +
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

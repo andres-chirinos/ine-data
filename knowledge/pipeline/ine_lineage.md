@@ -13,10 +13,7 @@ tags:
 generated:
   by: process:ine_lineage.py/1.0
   at: '2026-11-18T22:00:00Z'
-verified:
-- by: process:ine_lineage.py/1.0
-  at: '2026-11-18T22:00:00Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: datamesh-sdk
@@ -57,13 +54,13 @@ x-odkn:
 
 Etapa 06 del flujo. Genera y actualiza de forma idempotente [datapackage.json](../datapackage.json) (`name: "ine_bolivia_estadisticas"`) registrando:
 
-1. **Recursos de ANDA y catálogo:** `anda_estudios`, `anda_materiales_relacionados`, `anda_bitacora_microdatos` (trazados a [ine_anda_scraper.py](ine_anda_scraper.md)), `wp_catalogo_documentos` (trazado a [ine_wp_scraper.py](ine_wp_scraper.md)), `familias_catalogo` y `familias_resumen` (trazados a [ine_families.py](ine_families.md)).
-2. **Recursos de las 15 familias (`familia_<nombre>`):** registra tamaño, formato (`csv` o `parquet`), SHA-256, filas, series, fuentes documentales usadas (`archivo`) con puntero permanente obligatorio desde [ine_archive.py](ine_archive.md) y transformaciones ([ine_families.py](ine_families.md) e [ine_tidy_families.py](ine_tidy_families.md)).
+1. **Recursos de ANDA y catálogo:** `anda_estudios`, `anda_materiales`, `anda_bitacora` (trazados a [ine_anda_scraper.py](ine_anda_scraper.md)), `wp_catalogo` (trazado a [ine_wp_scraper.py](ine_wp_scraper.md)), `familias_catalogo` y `familias_resumen` (trazados a [ine_families.py](ine_families.md)).
+2. **Recursos de las 15 familias (`familia_<nombre>`):** registra tamaño, formato (`csv` o `parquet`), SHA-256, filas, columnas (13 campos de `familia_datos.schema.json`), series, fuentes documentales usadas (`archivo`) con puntero permanente obligatorio desde [ine_archive.py](ine_archive.md) y transformaciones ([ine_families.py](ine_families.md) e [ine_tidy_families.py](ine_tidy_families.md)).
 
 Posteriormente construye el DAG con `DatasetLineageUseCase` de `datamesh-sdk`[^datamesh-sdk] y falla con código distinto de cero si falta algún puntero permanente o si cualquier recurso queda sin origen aguas arriba.
 
 * **Script:** [scripts/06_linaje/ine_lineage.py](scripts/06_linaje/ine_lineage.py)
-* **SHA-256:** `sha256:76190a19b2c79141fa937f9be82c7c2cf5a535d8651458a657d908387b70bfe0`
+* **SHA-256:** `sha256:3704532cadd9892af74a03113bb7bfb87b6ebfc155a0c8589e546e84e5521e9e`
 * **Dependencias:** [scripts/06_linaje/requirements.txt](scripts/06_linaje/requirements.txt)
 * **Pruebas unitarias:** [scripts/06_linaje/tests/test_ine_lineage.py](scripts/06_linaje/tests/test_ine_lineage.py)
 

@@ -1,13 +1,38 @@
 ---
 import InstitutionalLayout from '../layouts/InstitutionalLayout.astro';
 import KpiGrid from '../components/KpiGrid.astro';
+import summary from '../../public/data/summary.json';
+
+const fmt = (n: number) => Math.round(n).toLocaleString('es-BO');
+const { kpis: stats } = summary;
 
 const kpis = [
-  { label: 'Series', value: '17.567', note: '15 familias temáticas' },
-  { label: 'Observaciones', value: '700.965', note: 'Período 1980–2026', tone: 'ok' as const },
-  { label: 'Estudios', value: '121', note: '34 libres · 87 pedibles' },
-  { label: 'Documentos', value: '805', note: 'Cuestionarios y metodologías' },
-  { label: 'Departamentos', value: '9', note: '9.063 series territoriales' },
+  {
+    label: 'Series',
+    value: fmt(stats.total_series),
+    note: `${stats.total_familias} familias · ${fmt(stats.total_cuadros)} cuadros`,
+  },
+  {
+    label: 'Observaciones',
+    value: fmt(stats.total_observaciones),
+    note: `Período ${stats.anio_min}–${stats.anio_max}`,
+    tone: 'ok' as const,
+  },
+  {
+    label: 'Estudios',
+    value: fmt(stats.total_estudios),
+    note: `${fmt(stats.estudios_libres)} libres · ${fmt(stats.estudios_pedibles)} pedibles`,
+  },
+  {
+    label: 'Documentos',
+    value: fmt(stats.total_materiales),
+    note: 'Cuestionarios y metodologías',
+  },
+  {
+    label: 'Departamentos',
+    value: fmt(stats.departamentos),
+    note: `${fmt(stats.series_departamentales)} series territoriales`,
+  },
 ];
 ---
 
@@ -23,7 +48,7 @@ const kpis = [
       <h2 id="sec-familias">Familias</h2>
     </div>
     <p class="panel-desc">
-      Volumen de observaciones históricas organizadas en quince familias temáticas de economía, sociedad y territorio.
+      Volumen de observaciones históricas organizadas en {stats.total_familias} familias temáticas de economía, sociedad y territorio.
     </p>
     <div class="obs-legend" aria-label="Ámbito temático">
       <span class="obs-legend-item">
@@ -48,7 +73,7 @@ const kpis = [
         <h2 id="sec-evolucion">Evolución</h2>
       </div>
       <p class="panel-desc">
-        Cantidad de series estadísticas activas por año calendario desde 1980 hasta 2026.
+        Cantidad de series estadísticas activas por año calendario desde {stats.anio_min} hasta {stats.anio_max}.
       </p>
       <div id="overview-timeline-chart" class="ojs-chart" data-testid="overview-timeline-chart"></div>
     </section>
@@ -58,7 +83,7 @@ const kpis = [
         <h2 id="sec-acceso">Acceso</h2>
       </div>
       <p class="panel-desc">
-        Distribución de los 121 censos, encuestas y registros nacionales según modalidad de obtención.
+        Distribución de los {fmt(stats.total_estudios)} censos, encuestas y registros nacionales según modalidad de obtención.
       </p>
       <div id="overview-access-chart" class="ojs-chart" data-testid="overview-access-chart"></div>
     </section>

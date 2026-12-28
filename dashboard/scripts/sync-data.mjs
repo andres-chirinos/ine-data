@@ -19,7 +19,11 @@ const candidates = [
 
 let ran = false;
 for (const [cmd, args] of candidates) {
-  const res = spawnSync(cmd, args, { cwd: repoRoot, stdio: 'inherit' });
+  const res = spawnSync(cmd, args, {
+    cwd: repoRoot,
+    stdio: 'inherit',
+    env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
+  });
   if (res.error) continue;
   if (res.status === 0) {
     ran = true;

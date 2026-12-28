@@ -1,10 +1,10 @@
 {
   "familia": "transporte_comunicaciones",
   "archivos_entrada": 5,
-  "hojas_ok": 14,
-  "filas": 6052,
-  "series": 152,
+  "hojas_ok": 11,
+  "filas": 5085,
+  "series": 128,
   "errores": 0,
   "formato": "csv",
-  "size_bytes": 2852734
+  "size_bytes": 2453541
 }

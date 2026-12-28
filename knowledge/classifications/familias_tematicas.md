@@ -12,7 +12,7 @@ tags:
 status: draft
 generated:
   by: "antigravity/odkn-v0.4"
-  at: "2026-12-13T04:20:00Z"
+  at: "2026-12-27T05:57:00Z"
 sources:
   - id: contrato-cls-dp
     resource: "/classifications/datapackage.yaml"
@@ -38,7 +38,7 @@ x-odkn:
       standard: tableschema/2.0
   distributions:
     - path: /classifications/familias_tematicas.csv
-      sha256: 1fed5b97b07e5b2fbbbbbae437cf9e6ef652248979d5016d34dc73939abf59a9
+      sha256: 213b632dc45e162e49fca0716797b6472c055b33f13c8e9e9ebec7d2cdde0c92
       byte_size: 1776
       media_type: text/csv
       format: csv

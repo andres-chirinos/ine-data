@@ -2,8 +2,8 @@
 """Construye el linaje completo en ``datapackage.json`` y lo valida con datamesh-sdk.
 
 Registra metadatos del paquete ``ine_bolivia_estadisticas``, los recursos de ANDA
-(``estudios``, ``materiales_relacionados``, ``bitacora_microdatos``), el catálogo
-WordPress (``wp_catalogo_documentos``), el catálogo/resumen de familias
+(``anda_estudios``, ``anda_materiales``, ``anda_bitacora``), el catálogo
+WordPress (``wp_catalogo``), el catálogo/resumen de familias
 (``familias_catalogo``, ``familias_resumen``) y las 15 familias tabulares
 normalizadas (``familia_<nombre>``).
 
@@ -190,7 +190,7 @@ def build_core_resources(pkg_root: Path) -> list[dict[str, Any]]:
             [anda_trans],
         ),
         (
-            "anda_materiales_relacionados",
+            "anda_materiales",
             data_dir / "anda" / "materiales_relacionados.csv",
             [
                 {
@@ -202,7 +202,7 @@ def build_core_resources(pkg_root: Path) -> list[dict[str, Any]]:
             [anda_trans],
         ),
         (
-            "anda_bitacora_microdatos",
+            "anda_bitacora",
             data_dir / "anda" / "bitacora_microdatos_ine.csv",
             [
                 {
@@ -214,7 +214,7 @@ def build_core_resources(pkg_root: Path) -> list[dict[str, Any]]:
             [anda_trans],
         ),
         (
-            "wp_catalogo_documentos",
+            "wp_catalogo",
             data_dir / "documentos" / "catalogo_wp.csv",
             [
                 {
@@ -230,9 +230,9 @@ def build_core_resources(pkg_root: Path) -> list[dict[str, Any]]:
             data_dir / "familias_catalogo.csv",
             [
                 {
-                    "name": f"{PACKAGE_NAME}:wp_catalogo_documentos",
+                    "name": f"{PACKAGE_NAME}:wp_catalogo",
                     "dataset": PACKAGE_NAME,
-                    "resource": "wp_catalogo_documentos",
+                    "resource": "wp_catalogo",
                     "format": "csv",
                 }
             ],
@@ -264,6 +264,20 @@ def build_core_resources(pkg_root: Path) -> list[dict[str, Any]]:
         }
         resources.append(res)
     return resources
+
+
+def _load_familia_schema_fields(pkg_root: Path) -> list[dict[str, Any]]:
+    """Carga los 13 campos canónicos desde datasets/familia_datos.schema.json."""
+    for candidate in (
+        pkg_root / "datasets" / "familia_datos.schema.json",
+        KNOWLEDGE / "datasets" / "familia_datos.schema.json",
+    ):
+        if candidate.is_file():
+            doc = json.loads(candidate.read_text(encoding="utf-8"))
+            fields = doc.get("fields")
+            if isinstance(fields, list) and fields:
+                return fields
+    return []
 
 
 def build_family_resource(
@@ -304,7 +318,8 @@ def build_family_resource(
         make_transformation(folder, name, desc, params={"familia": fam_dir.name})
         for name, folder, desc in FAMILY_STEPS
     ]
-    return {
+    schema_fields = _load_familia_schema_fields(pkg_root)
+    resource: dict[str, Any] = {
         "name": PREFIX + fam_dir.name,
         "path": os.path.relpath(datos, pkg_root).replace("\\", "/"),
         "format": "parquet" if is_parquet else "csv",
@@ -312,9 +327,13 @@ def build_family_resource(
         "bytes": datos.stat().st_size,
         "hash": f"sha256:{sha256_file(datos)}",
         "rows": len(frame),
+        "columns": len(schema_fields) if schema_fields else 13,
         "series": int(frame["serie_id"].nunique()),
-        "lineage": {"sources": sources, "transformations": transformations},
     }
+    if schema_fields:
+        resource["schema"] = {"fields": schema_fields}
+    resource["lineage"] = {"sources": sources, "transformations": transformations}
+    return resource
 
 
 def build_package_document(

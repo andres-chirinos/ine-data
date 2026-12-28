@@ -11,10 +11,7 @@ tags:
 generated:
   by: process:ine_lineage.py/1.0
   at: '2026-11-18T21:30:00Z'
-verified:
-- by: process:ine_archive.py/1.0
-  at: '2026-11-18T21:30:00Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: anda-ine
@@ -58,7 +55,7 @@ x-odkn:
 1. **Etapa 01 (ANDA):** descubre 121 estudios, 656 archivos de datos documentados, 42.246 variables, 805 materiales relacionados y 55 bases en bitácoras web.
 2. **Etapa 02 (WordPress):** escanea 463 páginas y 200 entradas, cataloga 2.378 enlaces (2.273 URLs únicas) y descarga 120 hojas tabulares (`.xlsx` y `.xls`, 42.438.809 bytes) en round-robin por `page_slug`.
 3. **Etapa 03 (Familias):** clasifica los 120 documentos en 15 familias temáticas (115 procesables, 1 formulario y 4 diccionarios excluidos).
-4. **Etapa 04 (Tidy):** convierte hojas `.xls` vía LibreOffice en caché temporal y normaliza 115 libros a 15 paneles tidy (700.965 filas y 17.567 series).
+4. **Etapa 04 (Tidy):** lee libros `.xlsx`/`.xls` (nativamente vía `openpyxl` y `xlrd`) y normaliza 115 libros a 15 paneles tidy (1.141.568 filas y 17.543 series).
 5. **Etapa 05 (Archivo):** respalda los 120 crudos en `archive.org/download/ine-documentos-respaldo-20261118/<sha256><ext>`, verifica SHA-256 y elimina los binarios crudos locales.
 6. **Etapa 06 (Linaje):** registra todos los hashes, punteros permanentes y transformaciones en `datapackage.json` y valida el grafo con `datamesh-sdk`.
 

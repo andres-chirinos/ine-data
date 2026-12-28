@@ -157,7 +157,7 @@
       }
     },
     {
-      "name": "anda_materiales_relacionados",
+      "name": "anda_materiales",
       "path": "../data/anda/materiales_relacionados.csv",
       "format": "csv",
       "mediatype": "text/csv",
@@ -224,7 +224,7 @@
       }
     },
     {
-      "name": "anda_bitacora_microdatos",
+      "name": "anda_bitacora",
       "path": "../data/anda/bitacora_microdatos_ine.csv",
       "format": "csv",
       "mediatype": "text/csv",
@@ -279,7 +279,7 @@
       }
     },
     {
-      "name": "wp_catalogo_documentos",
+      "name": "wp_catalogo",
       "path": "../data/documentos/catalogo_wp.csv",
       "format": "csv",
       "mediatype": "text/csv",
@@ -421,9 +421,9 @@
       "lineage": {
         "sources": [
           {
-            "name": "ine_bolivia_estadisticas:wp_catalogo_documentos",
+            "name": "ine_bolivia_estadisticas:wp_catalogo",
             "dataset": "ine_bolivia_estadisticas",
-            "resource": "wp_catalogo_documentos",
+            "resource": "wp_catalogo",
             "format": "csv"
           }
         ],
@@ -431,7 +431,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica los documentos del manifiesto en 15 familias temáticas y genera el catálogo."
           }
         ]
@@ -457,7 +457,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica los documentos del manifiesto en 15 familias temáticas y genera el catálogo."
           }
         ]
@@ -471,7 +471,93 @@
       "bytes": 14867581,
       "hash": "sha256:f1d28ec020bbc48ea91425c155c313302177badc1058828807fa0a2d7f06839d",
       "rows": 34684,
+      "columns": 13,
       "series": 829,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -500,7 +586,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "agropecuaria_produccion"
@@ -509,7 +595,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "agropecuaria_produccion"
@@ -526,7 +612,93 @@
       "bytes": 1109637,
       "hash": "sha256:4a155d5c571d402df785c809d196cec81501f7aeecf2d448226c14543f0a1665",
       "rows": 2304,
+      "columns": 13,
       "series": 2304,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -548,7 +720,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "atencion_usuario"
@@ -557,7 +729,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "atencion_usuario"
@@ -571,10 +743,96 @@
       "path": "../data/familias/comercio_exterior/datos.parquet",
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
-      "bytes": 1650377,
-      "hash": "sha256:816a42582b51f38a94bc6faf86f870e9165f9869ac9405f157e772437ca79132",
-      "rows": 182459,
+      "bytes": 1652957,
+      "hash": "sha256:700770bbdbb2a3cea2648ed81e91133c6ad92fe6b53260e48e2f74b0ba7b3864",
+      "rows": 182486,
+      "columns": 13,
       "series": 1085,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -631,7 +889,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "comercio_exterior"
@@ -640,7 +898,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "comercio_exterior"
@@ -654,10 +912,96 @@
       "path": "../data/familias/construccion_vivienda/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 13588627,
-      "hash": "sha256:d8298b3dd52f04f4dc391301372406ce8029740d5d21dc195ffa26e01345211d",
-      "rows": 23897,
+      "bytes": 14507089,
+      "hash": "sha256:216283ba69b0fa7aba84348a29758ab32e83c16a5f50df32973b938acbb49f86",
+      "rows": 24905,
+      "columns": 13,
       "series": 339,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -714,7 +1058,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "construccion_vivienda"
@@ -723,7 +1067,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "construccion_vivienda"
@@ -740,7 +1084,93 @@
       "bytes": 1266017,
       "hash": "sha256:424fa64902e1ed6a2e7b793bf602c99ba336a4582859d15439c318fe6b52a5bf",
       "rows": 2578,
+      "columns": 13,
       "series": 405,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -790,7 +1220,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "cuentas_nacionales_pib"
@@ -799,7 +1229,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "cuentas_nacionales_pib"
@@ -816,7 +1246,93 @@
       "bytes": 3092086,
       "hash": "sha256:160a55887420ef7bf7bb890f509431297f656c48e090736e05e02dd296c1b210",
       "rows": 6961,
+      "columns": 13,
       "series": 526,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -887,7 +1403,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "demografia_salud_educacion"
@@ -896,7 +1412,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "demografia_salud_educacion"
@@ -910,10 +1426,96 @@
       "path": "../data/familias/empleo_remuneraciones/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 38423457,
-      "hash": "sha256:a32301eed04e7e86ec2b6fc5e6ebd5b9e7af5ce1f7d6ce3af7708efeeac41c9c",
-      "rows": 68077,
+      "bytes": 38489396,
+      "hash": "sha256:d35c817db932eb4a7ea7bcb1fdfcf584606c3a27992d703cf1c1cede9cbe86bd",
+      "rows": 68314,
+      "columns": 13,
       "series": 1011,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1180,7 +1782,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "empleo_remuneraciones"
@@ -1189,7 +1791,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "empleo_remuneraciones"
@@ -1203,10 +1805,96 @@
       "path": "../data/familias/encuestas_sociales/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 2170740,
-      "hash": "sha256:f2d71055d3933fb1ae9bfed30235687c2e37ed617d2f00c282a6076baaa44fcd",
+      "bytes": 2089891,
+      "hash": "sha256:5721bcb8b9b355d1f36eeb15ad19877a91fa6531e7233ac07c4740dbd31a10cf",
       "rows": 4050,
+      "columns": 13,
       "series": 1069,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1277,7 +1965,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "encuestas_sociales"
@@ -1286,7 +1974,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "encuestas_sociales"
@@ -1303,7 +1991,93 @@
       "bytes": 5205475,
       "hash": "sha256:e74e1a9216692d9dc7834b70afb7235c5fb3dfd651f62a6c0c5fd365b30163cb",
       "rows": 10255,
+      "columns": 13,
       "series": 116,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1346,7 +2120,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "hidrocarburos_mineria"
@@ -1355,7 +2129,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "hidrocarburos_mineria"
@@ -1372,7 +2146,93 @@
       "bytes": 558547,
       "hash": "sha256:834692f5f4cb130a4545ead070884491ee757fb43e6567e519c3fb59f8f85180",
       "rows": 923,
+      "columns": 13,
       "series": 51,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1408,7 +2268,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "industria_manufacturera"
@@ -1417,7 +2277,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "industria_manufacturera"
@@ -1434,7 +2294,93 @@
       "bytes": 1094179,
       "hash": "sha256:ffb07c3b0c07fe68633ac0c3c3f06d1e8d5668f772ab0cad97519ca48d6ec2c8",
       "rows": 2089,
+      "columns": 13,
       "series": 2089,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1456,7 +2402,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "matrices_insumo_producto"
@@ -1465,7 +2411,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "matrices_insumo_producto"
@@ -1482,7 +2428,93 @@
       "bytes": 6090732,
       "hash": "sha256:e38778e9451f3cf1ae2ef197d51789db2854fd1a29ec78ea7f7fbc4fdfdbee1b",
       "rows": 13765,
+      "columns": 13,
       "series": 1271,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1532,7 +2564,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "medio_ambiente_clima"
@@ -1541,7 +2573,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "medio_ambiente_clima"
@@ -1555,10 +2587,96 @@
       "path": "../data/familias/precios_ipc/datos.parquet",
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
-      "bytes": 1070351,
-      "hash": "sha256:fed45315470df46ff8b00f747297ae89f469d133ac4edfea1f74c2219b597dec",
-      "rows": 335644,
+      "bytes": 2818551,
+      "hash": "sha256:66c446838f35e42ba018b6224717ac4283c8083626beba610638eb31e22c8a05",
+      "rows": 775942,
+      "columns": 13,
       "series": 6225,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1622,7 +2740,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "precios_ipc"
@@ -1631,7 +2749,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "precios_ipc"
@@ -1645,10 +2763,96 @@
       "path": "../data/familias/transporte_comunicaciones/datos.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 2852734,
-      "hash": "sha256:1152c89e6f7b7f36467533766901993b012a86136e20d70773d404efff7046b4",
-      "rows": 6052,
-      "series": 152,
+      "bytes": 2453541,
+      "hash": "sha256:c2b22d1a8a8c3a31070eb5127d01f3798a7221cb885d2ea1d2999372074c1694",
+      "rows": 5085,
+      "columns": 13,
+      "series": 128,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1691,7 +2895,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "transporte_comunicaciones"
@@ -1700,7 +2904,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "transporte_comunicaciones"
@@ -1717,7 +2921,93 @@
       "bytes": 4398227,
       "hash": "sha256:799593bae4cdde7c11c2db53e72d2c7d2f257f1cdbb1568b3aa00498a9fb3f3f",
       "rows": 7227,
+      "columns": 13,
       "series": 95,
+      "schema": {
+        "fields": [
+          {
+            "name": "familia",
+            "type": "string",
+            "description": "Slug de la familia temática INE.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivo",
+            "type": "string",
+            "description": "Ruta relativa del libro crudo origen (crudos/<page_slug>/<archivo>).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hoja",
+            "type": "string",
+            "description": "Nombre de la hoja de cálculo origen."
+          },
+          {
+            "name": "serie_id",
+            "type": "string",
+            "description": "Identificador estable de serie temporal (FAMILIA__SLUG_SERIE).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Etiqueta jerárquica completa de la serie extraída del cuadro."
+          },
+          {
+            "name": "fecha",
+            "type": "date",
+            "description": "Fecha normalizada ISO 8601 (AAAA-MM-DD); vacía en series puramente categóricas."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Etiqueta de período o categoría original del cuadro."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor numérico normalizado de la observación."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad de medida detectada en el cuadro o valor por defecto de la familia."
+          },
+          {
+            "name": "publicacion",
+            "type": "date",
+            "description": "Fecha de publicación inferida del archivo origen."
+          },
+          {
+            "name": "metodo",
+            "type": "string",
+            "description": "Estrategia de extracción inferida por unpivotr.",
+            "constraints": {
+              "enum": [
+                "long",
+                "wide",
+                "category"
+              ]
+            }
+          },
+          {
+            "name": "fila",
+            "type": "integer",
+            "description": "Índice de fila origen en la hoja de cálculo."
+          },
+          {
+            "name": "columna",
+            "type": "integer",
+            "description": "Índice de columna origen en la hoja de cálculo."
+          }
+        ]
+      },
       "lineage": {
         "sources": [
           {
@@ -1760,7 +3050,7 @@
           {
             "tool": "ine_families.py",
             "type": "python",
-            "hash": "sha256:2c9a5cdd30a134329ed0756189e6105d830949a99a34f461e15682757ef16d8e",
+            "hash": "sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7",
             "description": "Clasifica documentos del INE en 15 familias temáticas y excluye formularios y diccionarios.",
             "params": {
               "familia": "turismo_servicios"
@@ -1769,7 +3059,7 @@
           {
             "tool": "ine_tidy_families.py",
             "type": "python",
-            "hash": "sha256:f79726fd1f9b34b5b45a9d702662d04cf07d65faaaed9ba476568c2734089a19",
+            "hash": "sha256:d7bd25c9468d7aa8a9c313a944c73d6990d635f9d511409e34a4c3e54468cdba",
             "description": "Normaliza cada hoja tabular a panel tidy (long/wide/category) en CSV o Parquet.",
             "params": {
               "familia": "turismo_servicios"

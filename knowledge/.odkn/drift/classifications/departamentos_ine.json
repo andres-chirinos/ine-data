@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-27T02:20:00Z",
+  "checked_at": "2026-12-27T06:01:51Z",
   "concept_id": "classifications/departamentos_ine",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 1154,
-        "profiled_at": "2026-12-27T02:20:00Z",
-        "row_count": 13
+        "byte_size": 2635,
+        "profiled_at": "2026-12-27T06:01:51Z",
+        "row_count": 20
       },
       "target_ref": "classifications/departamentos_ine.csv",
-      "target_sha256": "99d8265518626bc0f52260ff021f089e9230ab294fb523a0768a06d34141c801"
+      "target_sha256": "f11f16805d36d43575f5035f8e3e8a8ec5b2fe18cdd207ec91f2493c47ea9eef"
     }
   ],
   "evidence_class": "observed_attestation",

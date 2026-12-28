@@ -24,21 +24,21 @@
       "familia": "comercio_exterior",
       "archivos_entrada": 7,
       "hojas_ok": 23,
-      "filas": 182459,
+      "filas": 182486,
       "series": 1085,
       "errores": 0,
       "formato": "parquet",
-      "size_bytes": 1650377
+      "size_bytes": 1652957
     },
     {
       "familia": "construccion_vivienda",
       "archivos_entrada": 7,
       "hojas_ok": 20,
-      "filas": 23897,
+      "filas": 24905,
       "series": 339,
       "errores": 0,
       "formato": "csv",
-      "size_bytes": 13588627
+      "size_bytes": 14507089
     },
     {
       "familia": "cuentas_nacionales_pib",
@@ -64,11 +64,11 @@
       "familia": "empleo_remuneraciones",
       "archivos_entrada": 37,
       "hojas_ok": 46,
-      "filas": 68077,
+      "filas": 68314,
       "series": 1011,
       "errores": 0,
       "formato": "csv",
-      "size_bytes": 38423457
+      "size_bytes": 38489396
     },
     {
       "familia": "encuestas_sociales",
@@ -78,7 +78,7 @@
       "series": 1069,
       "errores": 0,
       "formato": "csv",
-      "size_bytes": 2170740
+      "size_bytes": 2089891
     },
     {
       "familia": "hidrocarburos_mineria",
@@ -124,21 +124,21 @@
       "familia": "precios_ipc",
       "archivos_entrada": 8,
       "hojas_ok": 42,
-      "filas": 335644,
+      "filas": 775942,
       "series": 6225,
       "errores": 0,
       "formato": "parquet",
-      "size_bytes": 1070351
+      "size_bytes": 2818551
     },
     {
       "familia": "transporte_comunicaciones",
       "archivos_entrada": 5,
-      "hojas_ok": 14,
-      "filas": 6052,
-      "series": 152,
+      "hojas_ok": 11,
+      "filas": 5085,
+      "series": 128,
       "errores": 0,
       "formato": "csv",
-      "size_bytes": 2852734
+      "size_bytes": 2453541
     },
     {
       "familia": "turismo_servicios",
@@ -151,7 +151,7 @@
       "size_bytes": 4398227
     }
   ],
-  "total_filas": 700965,
-  "total_series": 17567,
+  "total_filas": 1141568,
+  "total_series": 17543,
   "total_errores": 0
 }

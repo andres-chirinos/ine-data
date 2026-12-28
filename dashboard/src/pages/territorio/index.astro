@@ -12,7 +12,7 @@ import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
       <h2 id="sec-filtro">Filtro</h2>
     </div>
     <p class="panel-desc">
-      Seleccione una familia temática para comparar la disponibilidad de series por departamento.
+      Seleccione una familia temática o un departamento para comparar la cobertura estadística territorial.
     </p>
 
     <div class="ojs-controls">
@@ -20,9 +20,35 @@ import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
         <label for="territorio-family-select">Familia</label>
         <select id="territorio-family-select" data-testid="territorio-family-select"></select>
       </div>
+
+      <div class="ojs-control-slot">
+        <label for="territorio-depto-select">Departamento</label>
+        <select id="territorio-depto-select" data-testid="territorio-depto-select"></select>
+      </div>
     </div>
 
     <div id="territorio-status" class="ojs-status" role="status"></div>
+  </section>
+
+  <section
+    id="territorio-detail-panel"
+    class="panel"
+    aria-labelledby="sec-detalle-terr"
+    data-testid="territorio-detail-panel"
+    hidden
+  >
+    <div class="panel-header">
+      <h2 id="sec-detalle-terr">Detalle</h2>
+      <button
+        type="button"
+        id="territorio-clear-depto"
+        class="btn-action"
+        data-testid="territorio-clear-depto"
+      >
+        Ver todo Bolivia
+      </button>
+    </div>
+    <div id="territorio-detail-body"></div>
   </section>
 
   <div class="grid-2">
@@ -47,12 +73,24 @@ import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
     </section>
   </div>
 
+  <section
+    id="territorio-multi-panel"
+    class="panel"
+    aria-labelledby="sec-multidept"
+    data-testid="territorio-multi-panel"
+  >
+    <div class="panel-header">
+      <h2 id="sec-multidept">Multidepartamental</h2>
+    </div>
+    <div id="territorio-multi-body"></div>
+  </section>
+
   <section class="panel" aria-labelledby="sec-tabla-terr">
     <div class="panel-header">
       <h2 id="sec-tabla-terr">Tabla</h2>
     </div>
     <p class="panel-desc">
-      Resumen ordenable por departamento, sigla, cantidad de series, observaciones totales y familias activas.
+      Resumen ordenable por departamento, sigla, cantidad de series, observaciones y familias activas. Pulse una fila para inspeccionar el departamento.
     </p>
     <div id="territorio-table"></div>
   </section>

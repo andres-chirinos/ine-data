@@ -13,10 +13,7 @@ tags:
 generated:
   by: process:ine_families.py/1.0
   at: '2026-11-18T20:26:00Z'
-verified:
-- by: process:ine_families.py/1.0
-  at: '2026-11-18T20:26:00Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: portal-ine
@@ -50,33 +47,33 @@ x-odkn:
 
 ## Description & Domain Context
 
-Etapa 03 del flujo. Lee `knowledge/data/documentos/manifiesto.csv`, asigna cada hoja de cálculo descargada del portal INE[^portal-ine] a una de **15 familias temáticas** mediante reglas sobre `page_slug`, ruta, nombre de archivo, página origen y texto del enlace, detecta formularios y diccionarios de base de datos sin series y genera el catálogo de entrada [familias_catalogo.csv](../resources/familias_catalogo.md) junto con `familias_resumen.json`.
+Etapa 03 del flujo. Lee `data/documentos/manifiesto.csv`, asigna cada hoja de cálculo descargada del portal INE[^portal-ine] a una de **15 familias temáticas** mediante reglas sobre `page_slug`, ruta, nombre de archivo, página origen y texto del enlace, detecta formularios y diccionarios de base de datos sin series y genera el catálogo de entrada [familias_catalogo.csv](../resources/familias_catalogo.md) junto con `familias_resumen.json`.
 
 * **Script:** [scripts/03_familias/ine_families.py](scripts/03_familias/ine_families.py)
-* **SHA-256:** `sha256:acc391d07cf28463fdd24f75dd0568036d78b6db719685ab67895ebec2c64e52`
+* **SHA-256:** `sha256:ccf672a47070f0801c14ed96a43c533e684625ed4e8f9cbdf0d604fe9f9180a7`
 * **Pruebas unitarias:** [scripts/03_familias/tests/test_ine_families.py](scripts/03_familias/tests/test_ine_families.py)
 * **Etapa previa:** [ine_wp_scraper.py](ine_wp_scraper.md)
 
 ## Operational Interaction & Example Queries
 
 ```bash
-# Clasificación estándar sobre knowledge/data/documentos
+# Clasificación estándar sobre data/documentos
 python3 knowledge/pipeline/scripts/03_familias/ine_families.py
 
 # Con rutas explícitas
 python3 knowledge/pipeline/scripts/03_familias/ine_families.py \
-  --docs knowledge/data/documentos \
-  --out knowledge/data/familias/catalogo.csv \
-  --resumen knowledge/data/familias/resumen_familias.json
+  --docs data/documentos \
+  --out data/familias/catalogo.csv \
+  --resumen data/familias/resumen_familias.json
 ```
 
 | Opción | Efecto |
 | :--- | :--- |
-| `--docs` | Directorio con `manifiesto.csv` (por defecto `knowledge/data/documentos`). |
-| `--out` | Ruta del catálogo CSV principal (`knowledge/data/familias/catalogo.csv`). |
-| `--resumen` | Ruta del resumen JSON (`knowledge/data/familias/resumen_familias.json`). |
-| `--copia-catalogo` | Copia espejo en `knowledge/data/familias_catalogo.csv`. |
-| `--copia-resumen` | Copia espejo en `knowledge/data/familias_resumen.json`. |
+| `--docs` | Directorio con `manifiesto.csv` (por defecto `data/documentos`). |
+| `--out` | Ruta del catálogo CSV principal (`data/familias/catalogo.csv`). |
+| `--resumen` | Ruta del resumen JSON (`data/familias/resumen_familias.json`). |
+| `--copia-catalogo` | Copia espejo en `data/familias_catalogo.csv`. |
+| `--copia-resumen` | Copia espejo en `data/familias_resumen.json`. |
 | `--incluir-duplicados` | No excluye archivos `.ods` equivalentes a un `.xlsx`. |
 
 ## Reglas de clasificación y exclusión

@@ -12,10 +12,7 @@ tags:
 generated:
   by: process:ine_anda_scraper.py/1.0
   at: '2026-11-18T19:41:18Z'
-verified:
-- by: process:ine_anda_scraper.py/1.0
-  at: '2026-11-18T19:41:18Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: anda-ine
@@ -33,7 +30,7 @@ x-odkn:
       en: materiales_relacionados.csv — INE ANDA related materials
   metadata:
   - path: /datasets/datapackage.yaml
-    sha256: 5564328eb6fdc95d379741045eb88cdf7e426e7bf8e005b110b0d242d88d690b
+    sha256: 0c177ef6ec375525dee48c533b64a9241eb7d5d9753e4503e3e464627a323b52
     standard: datapackage/2.0
     format: yaml
   contracts:

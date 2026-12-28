@@ -14,10 +14,7 @@ tags:
 generated:
   by: process:ine_anda_scraper.py/1.0
   at: '2026-11-18T19:41:18Z'
-verified:
-- by: process:ine_anda_scraper.py/1.0
-  at: '2026-11-18T19:41:18Z'
-status: stable
+status: draft
 stale_after: '2027-06-30T00:00:00Z'
 sources:
 - id: anda-ine

@@ -8,6 +8,7 @@ import {
   dataUrl,
   fetchCsvRaw,
   fetchJson,
+  fmtDec,
   fmtInt,
   renderSortableTable,
   safeHref,
@@ -19,6 +20,8 @@ function norm(s) {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 }
+
+const YEAR_COL_RE = /^(a[ñn]o|anio|inicio|fin|year|anio_inicio|anio_fin|a[ñn]o_inicio|a[ñn]o_fin)$/i;
 
 export async function mountDatos() {
   const datasets = await fetchJson('datasets_index.json');
@@ -51,9 +54,9 @@ export async function mountDatos() {
     (Plot, width) =>
       Plot.plot({
         width,
-        height: 205,
+        height: Math.max(210, datasets.length * 28 + 44),
         marginLeft: Math.min(240, Math.max(140, Math.floor(width * 0.36))),
-        marginRight: 48,
+        marginRight: 54,
         marginTop: 8,
         marginBottom: 28,
         style: PLOT_STYLE,
@@ -82,10 +85,42 @@ export async function mountDatos() {
     ['Plot', 'width'],
   );
 
-  const csvCache = new Map();
+  const tableCache = new Map();
   let activeCategory = 'todas';
+  let renderSeq = 0;
 
-  function openRowDetail(row) {
+  function resolveColumnType(ds, colName, sampleRows) {
+    const declared = ds.column_types?.[colName];
+    if (declared) return declared;
+    if (
+      (Array.isArray(ds.year_columns) && ds.year_columns.includes(colName)) ||
+      YEAR_COL_RE.test(colName.trim())
+    ) {
+      return 'year';
+    }
+    const sample = sampleRows
+      .slice(0, 20)
+      .map((r) => r[colName])
+      .filter((v) => v !== '' && v !== null && v !== undefined);
+    if (!sample.length) return 'text';
+    if (sample.every((v) => /^-?\d+$/.test(String(v).trim()))) return 'integer';
+    if (sample.every((v) => /^-?\d+(\.\d+)?$/.test(String(v).trim()))) return 'decimal';
+    return 'text';
+  }
+
+  function formatCellValue(val, colType) {
+    if (val === null || val === undefined || val === '') return '—';
+    if (colType === 'year') {
+      const s = String(val).trim();
+      const m = s.match(/^(\d{4})(?:\.0+)?$/);
+      return m ? m[1] : s;
+    }
+    if (colType === 'integer') return fmtInt(val);
+    if (colType === 'decimal') return fmtDec(val);
+    return String(val);
+  }
+
+  function openRowDetail(row, ds) {
     if (!(dialog instanceof HTMLDialogElement) || !dialogBody) return;
     dialogBody.innerHTML = '';
     const dl = document.createElement('dl');
@@ -94,7 +129,8 @@ export async function mountDatos() {
       const dt = document.createElement('dt');
       dt.textContent = k;
       const dd = document.createElement('dd');
-      const href = k.toLowerCase().includes('enlace') ? safeHref(v) : null;
+      const colType = resolveColumnType(ds, k, [row]);
+      const href = colType === 'url' || k.toLowerCase().includes('enlace') ? safeHref(v) : null;
       if (href) {
         const a = document.createElement('a');
         a.href = href;
@@ -103,7 +139,7 @@ export async function mountDatos() {
         a.textContent = 'Abrir enlace ↗';
         dd.appendChild(a);
       } else {
-        dd.textContent = String(v || '—');
+        dd.textContent = formatCellValue(v, colType);
       }
       dl.append(dt, dd);
     }
@@ -131,6 +167,7 @@ export async function mountDatos() {
 
   async function renderTable() {
     if (!(tableSelect instanceof HTMLSelectElement)) return;
+    const seq = ++renderSeq;
     const ds = datasets.find((d) => d.id === tableSelect.value) || datasets[0];
     if (!ds) return;
 
@@ -140,11 +177,13 @@ export async function mountDatos() {
       downloadLink.download = `${ds.id}.csv`;
     }
 
-    let rows = csvCache.get(ds.id);
+    let rows = tableCache.get(ds.id);
     if (!rows) {
-      rows = await fetchCsvRaw(ds.archivo);
-      csvCache.set(ds.id, rows);
+      // Prefer sanitized editorial JSON preview while downloadLink serves the untouched raw CSV
+      rows = ds.preview ? await fetchJson(ds.preview) : await fetchCsvRaw(ds.archivo);
+      tableCache.set(ds.id, rows);
     }
+    if (seq !== renderSeq) return;
 
     const q = searchInput instanceof HTMLInputElement ? norm(searchInput.value).trim() : '';
     const filtered = q
@@ -156,12 +195,13 @@ export async function mountDatos() {
     }
 
     const cols = (ds.columnas_principales || Object.keys(rows[0] || {})).map((colName) => {
-      const sample = filtered.slice(0, 20).map((r) => r[colName]).filter((v) => v !== '');
-      const isNum = sample.length > 0 && sample.every((v) => /^-?\d+(\.\d+)?$/.test(String(v).trim()));
+      const colType = resolveColumnType(ds, colName, filtered);
       return {
         key: colName,
         label: colName,
-        numeric: isNum,
+        type: colType,
+        numeric: colType === 'integer' || colType === 'decimal' || colType === 'year',
+        render: (r) => formatCellValue(r[colName], colType),
       };
     });
 
@@ -169,7 +209,7 @@ export async function mountDatos() {
       container: '#datos-table-container',
       caption: ds.titulo,
       rows: filtered.slice(0, 150),
-      onRowClick: openRowDetail,
+      onRowClick: (row) => openRowDetail(row, ds),
       columns: cols,
     });
   }

@@ -1,14 +1,17 @@
 ---
 import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 ---
 
 <InstitutionalLayout
   title="Series"
-  subtitle="Consulta interactiva de indicadores históricos por familia temática y período."
+  subtitle="Consulta interactiva de indicadores históricos por familia temática, territorio y período."
   activeRoute="/series/"
 >
   <aside class="alert" role="note">
-    Cada serie conserva su unidad original de medición (índices, valores monetarios, tasas o volúmenes); evite sumar valores entre indicadores con unidades distintas.
+    Cada serie conserva su unidad original de medición (índices, valores monetarios, tasas o volúmenes); evite sumar valores entre indicadores con unidades distintas. Las tablas transversales de un solo período (<a href={`${base}datos/?tabla=atencion_usuario`}>Atención al usuario</a> y <a href={`${base}datos/?tabla=matrices_insumo_producto`}>Matrices de insumo-producto</a>) están disponibles para consulta y descarga completa en <a href={`${base}datos/`}>Datos</a>.
   </aside>
 
   <section class="panel" aria-labelledby="sec-explorar">
@@ -16,7 +19,7 @@ import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
       <h2 id="sec-explorar">Explorar</h2>
     </div>
     <p class="panel-desc">
-      Seleccione una familia temática, filtre por nombre o departamento y elija la serie histórica a inspeccionar.
+      Seleccione una familia temática, filtre por departamento o ámbito territorial y elija la serie histórica a inspeccionar.
     </p>
 
     <div class="ojs-controls">
@@ -25,18 +28,23 @@ import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
         <select id="series-family-select" data-testid="series-family-select"></select>
       </div>
 
+      <div class="ojs-control-slot">
+        <label for="series-depto-select">Territorio</label>
+        <select id="series-depto-select" data-testid="series-depto-select"></select>
+      </div>
+
       <div class="ojs-control-slot wide">
         <label for="series-search-input">Filtrar</label>
         <input
           id="series-search-input"
           type="search"
-          placeholder="Buscar por indicador, departamento o unidad…"
+          placeholder="Buscar por indicador, producto o unidad…"
           autocomplete="off"
           data-testid="series-search-input"
         />
       </div>
 
-      <div class="ojs-control-slot wide" style="flex: 2 1 320px; max-width: 100%;">
+      <div class="ojs-control-slot wide" style="flex: 2 1 360px; max-width: 100%;">
         <label for="series-item-select">Serie</label>
         <select id="series-item-select" data-testid="series-item-select"></select>
       </div>
@@ -49,6 +57,7 @@ import InstitutionalLayout from '../../layouts/InstitutionalLayout.astro';
     <div class="panel-header">
       <h2 id="sec-tendencia">Tendencia</h2>
     </div>
+    <p id="series-full-title" class="series-full-title" data-testid="series-full-title"></p>
     <div id="series-meta" class="ojs-status"></div>
     <div id="series-line-chart" class="ojs-chart" data-testid="series-line-chart"></div>
   </section>

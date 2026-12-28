@@ -13,7 +13,7 @@
         "projection",
         "aggregation"
       ],
-      "max_bytes_hint": 12928012
+      "max_bytes_hint": 13010392
     },
     {
       "id": "familias-catalogo-csv",
@@ -65,7 +65,7 @@
         "projection",
         "aggregation"
       ],
-      "max_bytes_hint": 3300754
+      "max_bytes_hint": 3305914
     },
     {
       "id": "familia-construccion-vivienda-csv",
@@ -78,7 +78,7 @@
         "projection",
         "aggregation"
       ],
-      "max_bytes_hint": 27177254
+      "max_bytes_hint": 29014178
     },
     {
       "id": "familia-cuentas-nacionales-pib-csv",
@@ -117,7 +117,7 @@
         "projection",
         "aggregation"
       ],
-      "max_bytes_hint": 76846914
+      "max_bytes_hint": 76978792
     },
     {
       "id": "familia-encuestas-sociales-csv",
@@ -130,7 +130,7 @@
         "projection",
         "aggregation"
       ],
-      "max_bytes_hint": 4341480
+      "max_bytes_hint": 4179782
     },
     {
       "id": "familia-hidrocarburos-mineria-csv",
@@ -195,7 +195,7 @@
         "projection",
         "aggregation"
       ],
-      "max_bytes_hint": 2140702
+      "max_bytes_hint": 5637102
     },
     {
       "id": "familia-transporte-comunicaciones-csv",
@@ -208,7 +208,7 @@
         "projection",
         "aggregation"
       ],
-      "max_bytes_hint": 5705468
+      "max_bytes_hint": 4907082
     },
     {
       "id": "familia-turismo-servicios-csv",

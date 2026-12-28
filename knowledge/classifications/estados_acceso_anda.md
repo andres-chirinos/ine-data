@@ -1,7 +1,7 @@
 ---
 type: Classification
 title: "Estados de Acceso a Microdatos en ANDA INE"
-description: "Vocabulario controlado de cinco categorías que clasifica la accesibilidad a microdatos de los 121 estudios del catálogo ANDA del INE Bolivia."
+description: "Vocabulario controlado jerárquico (dos grupos raíz y cinco categorías operativas) que clasifica la accesibilidad a microdatos de los 121 estudios del catálogo ANDA del INE Bolivia."
 resource: "/classifications/estados_acceso_anda.csv"
 tags:
   - classification
@@ -12,7 +12,7 @@ tags:
 status: draft
 generated:
   by: "antigravity/odkn-v0.4"
-  at: "2026-12-13T04:20:00Z"
+  at: "2026-12-27T05:15:00Z"
 sources:
   - id: contrato-cls-dp
     resource: "/classifications/datapackage.yaml"
@@ -39,8 +39,8 @@ x-odkn:
       standard: tableschema/2.0
   distributions:
     - path: /classifications/estados_acceso_anda.csv
-      sha256: dac21ab18d3f11903054114fee26980640c87d413e411d510da8176dfefba2b9
-      byte_size: 941
+      sha256: 1dac20b1056479490d894cc546f89cd108a66e44e2b02f984a01eaa49c4630e1
+      byte_size: 1243
       media_type: text/csv
       format: csv
   lineage:
@@ -55,7 +55,7 @@ x-odkn:
 
 # Estados de Acceso a Microdatos en ANDA INE
 
-Lista controlada almacenada en [`estados_acceso_anda.csv`](estados_acceso_anda.csv) que tipifica el estado operativo de acceso de los 121 estudios del [Catálogo ANDA del INE](../datasets/catalogo_anda_ine.md) en dos grupos principales (`libre` y `pedible`).[^contrato-cls-dp]
+Lista controlada almacenada en [`estados_acceso_anda.csv`](estados_acceso_anda.csv) que tipifica el estado operativo de acceso de los 121 estudios del [Catálogo ANDA del INE](../datasets/catalogo_anda_ine.md) mediante dos grupos raíz (`libre` y `pedible`) y cinco categorías hoja (`libre_directo`, `libre_redatam`, `pedible_login_publico`, `pedible_solicitud_ine` y `pedible_licencia`).[^contrato-cls-dp]
 
 Los criterios determinísticos de asignación a partir de `form_model`, las bitácoras `wp-integrate` y el sondeo HTTP de `/get-microdata` se documentan en [ine_anda_scraper.py](../pipeline/ine_anda_scraper.md) y en la regla [Reglas de Clasificación de Acceso a Microdatos ANDA](../rules/acceso_microdatos_anda.md).[^scraper-anda]
 
